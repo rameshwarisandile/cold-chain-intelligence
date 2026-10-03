@@ -1,0 +1,5 @@
+alert_type,severity,shipment_code,title,status,triggered_at
+temperature_breach,high,COLD-20230904-0004,Temp Breach +8.5C,new,2026-09-29 09:15:00
+reefer_failure,critical,COLD-20230907-0007,Reefer Alarm Active,resolved,2026-09-29 12:30:00
+delivery_delay,medium,COLD-20230908-0008,Expected Delivery Missed,acknowledged,2026-09-28 12:00:00
+door_open,high,COLD-20230904-0004,Unauthorized Door Open,in_progress,2026-09-29 09:20:00

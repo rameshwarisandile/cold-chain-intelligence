@@ -1,0 +1,4 @@
+incident_code,shipment_code,type,severity,title,status,detected_at
+INC-20230904-0001,COLD-20230904-0004,temperature_breach,high,Temperature exceeded maximum limit,open,2026-09-29 09:15:00
+INC-20230907-0002,COLD-20230907-0007,reefer_failure,critical,Reefer unit stopped cooling,resolved,2026-09-29 12:30:00
+INC-20230908-0003,COLD-20230908-0008,delivery_delay,medium,Vehicle delayed due to traffic,open,2026-09-28 12:00:00

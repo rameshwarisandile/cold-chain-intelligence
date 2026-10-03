@@ -1,0 +1,11 @@
+shipment_code,product_name,category,quantity,unit,temp_min,temp_max,origin_city,destination_city,status,departure_time,expected_delivery
+COLD-20230901-0001,Pfizer COVID-19 Vaccine,Vaccines & Biologics,1000,units,2.0,8.0,Mumbai,Delhi,in_transit,2026-09-29 06:00:00,2026-10-01 12:00:00
+COLD-20230902-0002,Novartis Insulin Glargine,Insulin & Pharma,2000,units,2.0,8.0,Pune,Bengaluru,in_transit,2026-09-29 07:00:00,2026-10-01 14:00:00
+COLD-20230903-0003,Amul Full Cream Milk,Fresh Milk & Dairy,5000,liters,1.0,4.0,Anand,Mumbai,delivered,2026-09-28 08:00:00,2026-09-29 08:00:00
+COLD-20230904-0004,Gowardhan Paneer,Cheese & Processed Dairy,1500,kg,1.0,6.0,Pune,Delhi,at_risk,2026-09-29 09:00:00,2026-10-02 09:00:00
+COLD-20230905-0005,Alphonso Mangoes,Fresh Mangoes & Fruits,3000,kg,8.0,12.0,Nashik,Mumbai,loading,2026-09-29 10:00:00,2026-09-30 10:00:00
+COLD-20230906-0006,Fresh Spinach,Fresh Vegetables,2500,kg,2.0,7.0,Nagpur,Pune,created,2026-09-29 11:00:00,2026-09-30 11:00:00
+COLD-20230907-0007,Frozen Pomfret Fish,Frozen Seafood,1200,kg,-20.0,-15.0,Mumbai,Chennai,recovery,2026-09-29 12:00:00,2026-10-01 12:00:00
+COLD-20230908-0008,McCain French Fries,Frozen Food Products,4000,kg,-18.0,-12.0,Delhi,Jaipur,delayed,2026-09-28 12:00:00,2026-09-29 12:00:00
+COLD-20230909-0009,Covishield Vaccine,Vaccines & Biologics,500,units,2.0,8.0,Pune,Hyderabad,closed,2026-09-27 12:00:00,2026-09-28 12:00:00
+COLD-20230910-0010,Humalog Insulin,Insulin & Pharma,1800,units,2.0,8.0,Hyderabad,Chennai,in_transit,2026-09-29 13:00:00,2026-10-01 13:00:00
