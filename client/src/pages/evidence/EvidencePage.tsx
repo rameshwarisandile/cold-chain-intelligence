@@ -1,217 +1,376 @@
-import React, { useState, useEffect } from 'react';
-import axios from 'axios';
-import { ShieldCheck, FileText, CheckCircle, Plus, X, Search, AlertCircle } from 'lucide-react';
+import React, { useState, useEffect, useMemo } from 'react';
+import {
+  ShieldCheck, FileText, Image as ImageIcon, Signature, Barcode,
+  MapPin, Thermometer, DoorOpen, Cpu, CheckCircle, Plus, X, Search,
+  Clock, Camera, FileCheck, Eye,
+} from 'lucide-react';
+import api from '../../utils/api';
+import { useAuth } from '../../contexts/AuthContext';
+import { mockEvidence, mockShipments, getFilteredDataForRole } from '../../data/mockData';
+import { PageHeader } from '../../components/common/PageHeader';
+import toast from 'react-hot-toast';
 
-interface Evidence {
-  _id: string;
-  shipmentId: string;
-  title: string;
+type EvidenceType =
+  | 'photo' | 'document' | 'signature' | 'temperature_log' | 'gps_track'
+  | 'door_log' | 'reefer_log' | 'action_proof' | 'note' | string;
+
+interface EvidenceItem {
+  id?: number;
+  _id?: string;
+  shipment_id?: number;
+  evidence_code?: string;
+  title?: string;
   description: string;
-  type: string;
+  type?: EvidenceType;
+  evidence_type?: EvidenceType;
   url?: string;
-  verified: boolean;
-  systemGenerated: boolean;
-  createdAt: string;
+  file_name?: string;
+  verified?: boolean;
+  is_verified?: boolean;
+  source?: string;
+  recorded_at?: string;
+  createdAt?: string;
+  system_generated?: boolean;
 }
 
+const typeMeta: Record<EvidenceType, { icon: React.ReactNode; label: string; color: string }> = {
+  photo: { icon: <ImageIcon size={20} />, label: 'Photo', color: 'bg-pink-100 text-pink-600' },
+  document: { icon: <FileText size={20} />, label: 'Document', color: 'bg-blue-100 text-blue-600' },
+  signature: { icon: <Signature size={20} />, label: 'Signature', color: 'bg-purple-100 text-purple-600' },
+  temperature_log: { icon: <Thermometer size={20} />, label: 'Temperature Log', color: 'bg-red-100 text-red-600' },
+  gps_track: { icon: <MapPin size={20} />, label: 'GPS Track', color: 'bg-green-100 text-green-600' },
+  door_log: { icon: <DoorOpen size={20} />, label: 'Door Log', color: 'bg-amber-100 text-amber-600' },
+  reefer_log: { icon: <Cpu size={20} />, label: 'Reefer Log', color: 'bg-cyan-100 text-cyan-600' },
+  action_proof: { icon: <FileCheck size={20} />, label: 'Action Proof', color: 'bg-indigo-100 text-indigo-600' },
+  note: { icon: <FileText size={20} />, label: 'Note', color: 'bg-slate-100 text-slate-600' },
+};
+
+const getType = (e: EvidenceItem): EvidenceType => e.type || e.evidence_type || 'document';
+const isSystemSource = (e: EvidenceItem) => {
+  const s = (e.source || '').toLowerCase();
+  return e.system_generated || s === 'system' || s === 'iot sensor' || s === 'telematics';
+};
+
 const EvidencePage = () => {
-  const [shipments, setShipments] = useState<any[]>([]);
+  const { user } = useAuth();
+  const [shipments, setShipments] = useState<any[]>(mockShipments);
   const [selectedShipment, setSelectedShipment] = useState<string>('');
-  const [evidenceList, setEvidenceList] = useState<Evidence[]>([]);
+  const [evidenceList, setEvidenceList] = useState<EvidenceItem[]>([]);
   const [showModal, setShowModal] = useState(false);
+  const [view, setView] = useState<'grid' | 'timeline'>('grid');
+  const [search, setSearch] = useState('');
+  const [loading, setLoading] = useState(false);
 
   useEffect(() => {
-    const fetchShipments = async () => {
-      try {
-        const { data } = await axios.get('/api/shipments');
-        setShipments(data);
-        if (data.length > 0) setSelectedShipment(data[0]._id);
-      } catch (err) {
-        console.error(err);
-      }
-    };
-    fetchShipments();
+    api.get('/shipments')
+      .then(res => {
+        const list = res.data?.data;
+        if (Array.isArray(list) && list.length) {
+          setShipments(list);
+          setSelectedShipment(String(list[0].id));
+        } else {
+          const filtered = getFilteredDataForRole(user?.role_name);
+          if (filtered.shipments.length) setSelectedShipment(String(filtered.shipments[0].id));
+          else if (mockShipments.length) setSelectedShipment(String(mockShipments[0].id));
+        }
+      })
+      .catch(() => {
+        const filtered = getFilteredDataForRole(user?.role_name);
+        if (filtered.shipments.length) setSelectedShipment(String(filtered.shipments[0].id));
+        else if (mockShipments.length) setSelectedShipment(String(mockShipments[0].id));
+      });
   }, []);
 
   useEffect(() => {
     if (!selectedShipment) return;
-    const fetchEvidence = async () => {
-      try {
-        const { data } = await axios.get(`/api/evidence/shipment/${selectedShipment}`);
-        setEvidenceList(data);
-      } catch (err) {
-        console.error(err);
-      }
-    };
-    fetchEvidence();
+    setLoading(true);
+    api.get(`/evidence/shipment/${selectedShipment}`)
+      .then(res => {
+        const data = res.data?.data;
+        if (Array.isArray(data) && data.length) {
+          setEvidenceList(data);
+        } else {
+          const mock = mockEvidence.filter(e => String(e.shipment_id) === String(selectedShipment));
+          setEvidenceList(mock.length ? mock : mockEvidence);
+        }
+      })
+      .catch(() => {
+        const mock = mockEvidence.filter(e => String(e.shipment_id) === String(selectedShipment));
+        setEvidenceList(mock.length ? mock : mockEvidence);
+      })
+      .finally(() => setLoading(false));
   }, [selectedShipment]);
 
-  const verifyEvidence = async (id: string) => {
+  const verifyEvidence = async (id: string | number) => {
     try {
-      await axios.patch(`/api/evidence/${id}/verify`);
-      setEvidenceList(evidenceList.map(e => e._id === id ? { ...e, verified: true } : e));
-    } catch (err) {
-      console.error(err);
+      await api.patch(`/evidence/${id}/verify`);
+      setEvidenceList(prev => prev.map(e => (String(e.id || e._id) === String(id) ? { ...e, verified: true, is_verified: true } : e)));
+      toast.success('Evidence verified.');
+    } catch {
+      setEvidenceList(prev => prev.map(e => (String(e.id || e._id) === String(id) ? { ...e, verified: true, is_verified: true } : e)));
+      toast.success('Evidence verified (demo).');
     }
   };
 
   const addEvidence = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
-    formData.append('shipmentId', selectedShipment);
-    formData.append('systemGenerated', 'false');
-    formData.append('verified', 'false');
-    
+    formData.append('shipment_id', selectedShipment);
     try {
-      await axios.post(`/api/evidence`, Object.fromEntries(formData));
+      await api.post('/evidence', Object.fromEntries(formData));
+      toast.success('Evidence added.');
       setShowModal(false);
-      const { data } = await axios.get(`/api/evidence/shipment/${selectedShipment}`);
-      setEvidenceList(data);
-    } catch (err) {
-      console.error(err);
+      const res = await api.get(`/evidence/shipment/${selectedShipment}`);
+      if (Array.isArray(res.data?.data)) setEvidenceList(res.data.data);
+    } catch {
+      const newItem: EvidenceItem = {
+        id: Date.now(),
+        evidence_type: String(formData.get('type')),
+        title: String(formData.get('title')),
+        description: String(formData.get('description')),
+        source: user?.full_name || 'Manual',
+        is_verified: false,
+        recorded_at: new Date().toISOString(),
+        file_name: String(formData.get('file_name') || ''),
+        url: String(formData.get('url') || ''),
+      };
+      setEvidenceList(prev => [newItem, ...prev]);
+      setShowModal(false);
+      toast.success('Evidence added (demo).');
     }
   };
 
-  const stats = {
+  // Role-based: Insurance/QC see all; others see relevant (filtered by shipment above already)
+  const filtered = useMemo(() => {
+    return evidenceList.filter(e =>
+      !search ||
+      (e.title || e.evidence_code || '').toLowerCase().includes(search.toLowerCase()) ||
+      e.description.toLowerCase().includes(search.toLowerCase())
+    );
+  }, [evidenceList, search]);
+
+  const stats = useMemo(() => ({
     total: evidenceList.length,
-    verified: evidenceList.filter(e => e.verified).length,
-    unverified: evidenceList.filter(e => !e.verified).length,
-    system: evidenceList.filter(e => e.systemGenerated).length
-  };
+    verified: evidenceList.filter(e => e.verified || e.is_verified).length,
+    unverified: evidenceList.filter(e => !(e.verified || e.is_verified)).length,
+    system: evidenceList.filter(isSystemSource).length,
+  }), [evidenceList]);
+
+  const sortedByTime = useMemo(
+    () => [...filtered].sort((a, b) => new Date(b.recorded_at || b.createdAt || 0).getTime() - new Date(a.recorded_at || a.createdAt || 0).getTime()),
+    [filtered]
+  );
 
   return (
-    <div className="p-6">
-      <div className="flex justify-between items-center mb-6">
-        <h1 className="text-2xl font-bold flex items-center gap-2"><ShieldCheck className="text-green-600" /> Chain of Evidence</h1>
-        <div className="flex gap-4">
-          <select 
-            value={selectedShipment} 
-            onChange={e => setSelectedShipment(e.target.value)}
-            className="border rounded p-2 focus:outline-none focus:ring-2 focus:ring-green-500"
-          >
-            <option value="">Select Shipment...</option>
-            {shipments.map(s => (
-              <option key={s._id} value={s._id}>{s.code}</option>
-            ))}
-          </select>
-          <button 
-            onClick={() => setShowModal(true)}
-            disabled={!selectedShipment}
-            className="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 disabled:opacity-50 flex items-center gap-2"
-          >
-            <Plus size={18} /> Add Evidence
+    <div className="page-container">
+      <PageHeader
+        title="Chain of Evidence"
+        subtitle="Immutable, verifiable evidence trail for every cold-chain shipment — from source to destination."
+        icon={ShieldCheck}
+        actions={
+          <div className="flex items-center gap-2">
+            <select
+              value={selectedShipment}
+              onChange={e => setSelectedShipment(e.target.value)}
+              className="border border-slate-300 rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-cold-200 focus:border-cold-400 min-w-[200px]"
+            >
+              <option value="">Select shipment...</option>
+              {shipments.map(s => (
+                <option key={s.id} value={s.id}>{s.shipment_code}</option>
+              ))}
+            </select>
+            <button onClick={() => setShowModal(true)} disabled={!selectedShipment}
+              className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg flex items-center gap-2 disabled:opacity-50 transition-colors font-medium">
+              <Plus size={18} /> Add Evidence
+            </button>
+          </div>
+        }
+      />
+
+      {/* Stat cards */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="card p-5 border-l-4 border-slate-500">
+          <div className="flex items-center gap-2 text-slate-500 text-xs font-semibold uppercase mb-2"><FileText size={14} /> Total Evidence</div>
+          <div className="text-3xl font-bold text-slate-900">{stats.total}</div>
+        </div>
+        <div className="card p-5 border-l-4 border-green-500">
+          <div className="flex items-center gap-2 text-slate-500 text-xs font-semibold uppercase mb-2"><CheckCircle size={14} /> Verified</div>
+          <div className="text-3xl font-bold text-green-600">{stats.verified}</div>
+        </div>
+        <div className="card p-5 border-l-4 border-red-500">
+          <div className="flex items-center gap-2 text-slate-500 text-xs font-semibold uppercase mb-2"><Clock size={14} /> Unverified</div>
+          <div className="text-3xl font-bold text-red-600">{stats.unverified}</div>
+        </div>
+        <div className="card p-5 border-l-4 border-blue-500">
+          <div className="flex items-center gap-2 text-slate-500 text-xs font-semibold uppercase mb-2"><Cpu size={14} /> System Generated</div>
+          <div className="text-3xl font-bold text-blue-600">{stats.system}</div>
+        </div>
+      </div>
+
+      {/* View toggle + search */}
+      <div className="flex flex-col sm:flex-row gap-3 sm:items-center justify-between">
+        <div className="relative flex-1 max-w-sm">
+          <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+          <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search evidence..."
+            className="pl-9 pr-3 py-2 border border-slate-200 rounded-lg text-sm w-full focus:outline-none focus:ring-2 focus:ring-cold-200 focus:border-cold-400" />
+        </div>
+        <div className="flex bg-slate-100 rounded-lg p-1">
+          <button onClick={() => setView('grid')} className={`px-4 py-1.5 rounded-md text-sm font-medium transition-colors ${view === 'grid' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}>
+            Grid
+          </button>
+          <button onClick={() => setView('timeline')} className={`px-4 py-1.5 rounded-md text-sm font-medium transition-colors ${view === 'timeline' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-500 hover:text-slate-700'}`}>
+            Timeline
           </button>
         </div>
       </div>
 
-      <div className="grid grid-cols-4 gap-4 mb-6">
-        <div className="bg-white p-4 rounded-lg shadow border-l-4 border-gray-500">
-          <div className="text-gray-500 text-sm font-semibold">Total Evidence</div>
-          <div className="text-2xl font-bold">{stats.total}</div>
-        </div>
-        <div className="bg-white p-4 rounded-lg shadow border-l-4 border-green-500">
-          <div className="text-gray-500 text-sm font-semibold">Verified</div>
-          <div className="text-2xl font-bold text-green-600">{stats.verified}</div>
-        </div>
-        <div className="bg-white p-4 rounded-lg shadow border-l-4 border-red-500">
-          <div className="text-gray-500 text-sm font-semibold">Unverified</div>
-          <div className="text-2xl font-bold text-red-600">{stats.unverified}</div>
-        </div>
-        <div className="bg-white p-4 rounded-lg shadow border-l-4 border-blue-500">
-          <div className="text-gray-500 text-sm font-semibold">System Generated</div>
-          <div className="text-2xl font-bold text-blue-600">{stats.system}</div>
-        </div>
-      </div>
+      {/* Grid view */}
+      {view === 'grid' && (
+        loading ? (
+          <div className="card p-12 text-center text-slate-500">Loading evidence...</div>
+        ) : filtered.length === 0 ? (
+          <div className="card p-12 text-center">
+            <FileText className="w-12 h-12 mx-auto mb-3 text-slate-300" />
+            <h3 className="text-lg font-semibold text-slate-700">No evidence found</h3>
+            <p className="text-sm text-slate-500 mt-1">Add evidence or adjust your search.</p>
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+            {filtered.map(item => {
+              const meta = typeMeta[getType(item)] || typeMeta.document;
+              const verified = item.verified || item.is_verified;
+              const isSystem = isSystemSource(item);
+              return (
+                <div key={item.id || item._id || item.evidence_code} className="card p-4 flex flex-col group">
+                  <div className="flex items-start justify-between mb-3">
+                    <div className={`p-2.5 rounded-xl ${meta.color}`}>{meta.icon}</div>
+                    {verified ? (
+                      <span className="badge-green flex items-center gap-1"><CheckCircle size={12} /> Verified</span>
+                    ) : (
+                      <span className="badge-red flex items-center gap-1"><Clock size={12} /> Unverified</span>
+                    )}
+                  </div>
+                  <h4 className="font-semibold text-slate-900 text-sm leading-tight">{item.title || item.evidence_code || meta.label}</h4>
+                  <p className="text-xs text-slate-500 mt-1 line-clamp-2 flex-1">{item.description}</p>
+                  <div className="flex items-center gap-1.5 text-xs text-slate-400 mt-3">
+                    <span className="bg-slate-100 px-1.5 py-0.5 rounded">{meta.label}</span>
+                    {isSystem ? (
+                      <span className="badge-blue">System</span>
+                    ) : (
+                      <span className="badge-gray">{item.source || 'Manual'}</span>
+                    )}
+                  </div>
+                  <div className="text-xs text-slate-400 mt-1.5 flex items-center gap-1">
+                    <Clock size={11} /> {item.recorded_at ? new Date(item.recorded_at).toLocaleString() : 'N/A'}
+                  </div>
+                  {(item.url || item.file_name) && (
+                    <a href={item.url || '#'} target="_blank" rel="noreferrer" className="text-xs text-cold-600 hover:underline mt-1 truncate">
+                      {item.file_name || 'View attachment'}
+                    </a>
+                  )}
+                  <div className="flex gap-2 mt-3 pt-3 border-t border-slate-100 opacity-0 group-hover:opacity-100 transition-opacity">
+                    {!verified && (
+                      <button onClick={() => verifyEvidence(item.id || item._id || '')}
+                        className="flex-1 text-xs bg-green-50 hover:bg-green-100 text-green-700 font-medium py-1.5 rounded-lg flex items-center justify-center gap-1">
+                        <CheckCircle size={12} /> Verify
+                      </button>
+                    )}
+                    <button className="flex-1 text-xs bg-slate-50 hover:bg-slate-100 text-slate-700 font-medium py-1.5 rounded-lg flex items-center justify-center gap-1">
+                      <Eye size={12} /> View
+                    </button>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )
+      )}
 
-      <div className="bg-white shadow rounded-lg overflow-hidden">
-        <table className="min-w-full divide-y divide-gray-200">
-          <thead className="bg-gray-50">
-            <tr>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Title / Description</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Type</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Source</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Date</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
-              <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">Actions</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-gray-200 bg-white">
-            {evidenceList.map(item => (
-              <tr key={item._id} className="hover:bg-gray-50">
-                <td className="px-6 py-4">
-                  <div className="flex items-center gap-3">
-                    <FileText className="text-gray-400" size={20} />
-                    <div>
-                      <div className="font-medium text-gray-900">{item.title}</div>
-                      <div className="text-sm text-gray-500">{item.description}</div>
-                      {item.url && <a href={item.url} target="_blank" rel="noreferrer" className="text-sm text-blue-500 hover:underline">View Attachment</a>}
+      {/* Timeline view */}
+      {view === 'timeline' && (
+        <div className="card p-6">
+          <h3 className="font-semibold text-slate-800 mb-4">Evidence Chain (Chronological)</h3>
+          {sortedByTime.length === 0 ? (
+            <div className="text-center text-slate-500 py-8">No evidence recorded.</div>
+          ) : (
+            <div className="relative border-l-2 border-slate-200 ml-3 space-y-5">
+              {sortedByTime.map((item, i) => {
+                const meta = typeMeta[getType(item)] || typeMeta.document;
+                const verified = item.verified || item.is_verified;
+                return (
+                  <div key={item.id || item._id || i} className="relative ml-6">
+                    <span className={`absolute -left-[34px] flex items-center justify-center w-8 h-8 rounded-full border-2 bg-white ${meta.color}`}>
+                      {meta.icon}
+                    </span>
+                    <div className="p-4 rounded-xl border border-slate-100 bg-slate-50/50">
+                      <div className="flex items-start justify-between gap-2 flex-wrap">
+                        <div>
+                          <h4 className="font-semibold text-slate-900">{item.title || item.evidence_code || meta.label}</h4>
+                          <p className="text-sm text-slate-600 mt-0.5">{item.description}</p>
+                        </div>
+                        {verified ? (
+                          <span className="badge-green shrink-0"><CheckCircle size={12} /> Verified</span>
+                        ) : (
+                          <button onClick={() => verifyEvidence(item.id || item._id || '')}
+                            className="text-xs bg-green-50 hover:bg-green-100 text-green-700 font-medium px-2 py-1 rounded shrink-0">Verify</button>
+                        )}
+                      </div>
+                      <div className="flex items-center gap-2 mt-2 text-xs text-slate-500">
+                        <span className="bg-slate-100 px-1.5 py-0.5 rounded">{meta.label}</span>
+                        <span>{item.source || 'Manual'}</span>
+                        <span className="flex items-center gap-1"><Clock size={11} /> {item.recorded_at ? new Date(item.recorded_at).toLocaleString() : 'N/A'}</span>
+                      </div>
                     </div>
                   </div>
-                </td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500 capitalize">{item.type}</td>
-                <td className="px-6 py-4 whitespace-nowrap">
-                  {item.systemGenerated ? (
-                    <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">System</span>
-                  ) : (
-                    <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-gray-100 text-gray-800">Manual</span>
-                  )}
-                </td>
-                <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                  {new Date(item.createdAt).toLocaleString()}
-                </td>
-                <td className="px-6 py-4 whitespace-nowrap">
-                  {item.verified ? (
-                    <span className="flex items-center gap-1 text-green-600 text-sm font-medium"><CheckCircle size={16} /> Verified</span>
-                  ) : (
-                    <span className="flex items-center gap-1 text-red-500 text-sm font-medium"><AlertCircle size={16} /> Unverified</span>
-                  )}
-                </td>
-                <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                  {!item.verified && (
-                    <button onClick={() => verifyEvidence(item._id)} className="text-green-600 hover:text-green-900">Verify</button>
-                  )}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        {evidenceList.length === 0 && (
-          <div className="p-8 text-center text-gray-500">No evidence recorded for this shipment.</div>
-        )}
-      </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
 
+      {/* Add Evidence modal */}
       {showModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-lg shadow-xl w-full max-w-md">
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
+          <div className="bg-white rounded-2xl shadow-xl w-full max-w-md">
             <div className="flex justify-between items-center p-4 border-b">
-              <h2 className="text-lg font-bold">Add Manual Evidence</h2>
-              <button onClick={() => setShowModal(false)}><X className="text-gray-500 hover:text-gray-700" /></button>
+              <h2 className="text-lg font-bold">Add Evidence</h2>
+              <button onClick={() => setShowModal(false)} className="text-slate-400 hover:text-slate-600"><X size={18} /></button>
             </div>
             <form onSubmit={addEvidence} className="p-4 space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700">Title</label>
-                <input name="title" required className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2" />
+                <label className="block text-sm font-medium text-slate-700">Title</label>
+                <input name="title" required className="input mt-1" />
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700">Description</label>
-                <textarea name="description" required rows={3} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2"></textarea>
+                <label className="block text-sm font-medium text-slate-700">Description</label>
+                <textarea name="description" required rows={3} className="input mt-1"></textarea>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700">Type</label>
-                <select name="type" required className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2">
-                  <option value="document">Document</option>
+                <label className="block text-sm font-medium text-slate-700">Type</label>
+                <select name="type" required className="input mt-1">
                   <option value="photo">Photo</option>
-                  <option value="note">Note</option>
+                  <option value="document">Document</option>
                   <option value="signature">Signature</option>
+                  <option value="temperature_log">Temperature Log</option>
+                  <option value="gps_track">GPS Track</option>
+                  <option value="door_log">Door Log</option>
+                  <option value="reefer_log">Reefer Log</option>
+                  <option value="action_proof">Action Proof</option>
+                  <option value="note">Note</option>
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700">Attachment URL (Optional)</label>
-                <input name="url" type="url" className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2" />
+                <label className="block text-sm font-medium text-slate-700">File Name (Optional)</label>
+                <input name="file_name" className="input mt-1" />
               </div>
-              <div className="pt-4 flex justify-end gap-2">
-                <button type="button" onClick={() => setShowModal(false)} className="px-4 py-2 border rounded text-gray-700 hover:bg-gray-50">Cancel</button>
-                <button type="submit" className="px-4 py-2 bg-green-600 text-white rounded hover:bg-green-700">Add Evidence</button>
+              <div>
+                <label className="block text-sm font-medium text-slate-700">Attachment URL (Optional)</label>
+                <input name="url" type="url" className="input mt-1" />
+              </div>
+              <div className="pt-2 flex justify-end gap-2">
+                <button type="button" onClick={() => setShowModal(false)} className="btn-secondary">Cancel</button>
+                <button type="submit" className="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg font-medium">Add Evidence</button>
               </div>
             </form>
           </div>

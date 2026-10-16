@@ -1,194 +1,327 @@
-import React, { useState, useEffect } from 'react';
-import axios from 'axios';
-import { Users, Plus, CheckCircle, AlertTriangle, X } from 'lucide-react';
+import React, { useState, useEffect, useMemo } from 'react';
+import {
+  Users, Plus, CheckCircle, AlertTriangle, X, MapPin, Clock,
+  Thermometer, Package, ArrowRight, ShieldCheck,
+} from 'lucide-react';
+import api from '../../utils/api';
+import { useAuth } from '../../contexts/AuthContext';
+import { mockHandovers, getFilteredDataForRole } from '../../data/mockData';
+import { PageHeader } from '../../components/common/PageHeader';
+import toast from 'react-hot-toast';
+
+type Condition = 'excellent' | 'good' | 'fair' | 'poor' | 'damaged' | 'temperature_excursion' | 'unknown';
+type Packaging = 'intact' | 'damaged' | 'compromised' | 'unknown';
 
 interface Handover {
-  _id: string;
-  shipmentId: string;
-  shipmentCode: string;
-  fromParty: string;
-  toParty: string;
+  id?: number;
+  _id?: string;
+  shipment_id?: number;
+  shipment_code?: string;
+  shipmentCode?: string;
+  from_name?: string;
+  fromParty?: string;
+  to_name?: string;
+  toParty?: string;
   location: string;
-  condition: 'good' | 'damaged' | 'temperature_excursion' | 'unknown';
-  notes: string;
-  timestamp: string;
-  confirmed: boolean;
+  shipment_condition?: Condition;
+  condition?: Condition;
+  packaging_status?: Packaging;
+  temperature_at_handover?: number;
+  quantity_at_handover?: number;
+  notes?: string;
+  handover_time?: string;
+  timestamp?: string;
+  confirmed?: boolean;
+  is_confirmed?: boolean;
 }
 
+const conditionMeta: Record<Condition, { badge: string; label: string }> = {
+  excellent: { badge: 'bg-emerald-100 text-emerald-700 border-emerald-200', label: 'Excellent' },
+  good: { badge: 'bg-green-100 text-green-700 border-green-200', label: 'Good' },
+  fair: { badge: 'bg-amber-100 text-amber-700 border-amber-200', label: 'Fair' },
+  poor: { badge: 'bg-orange-100 text-orange-700 border-orange-200', label: 'Poor' },
+  damaged: { badge: 'bg-red-100 text-red-700 border-red-200', label: 'Damaged' },
+  temperature_excursion: { badge: 'bg-red-100 text-red-700 border-red-200', label: 'Temp Excursion' },
+  unknown: { badge: 'bg-slate-100 text-slate-600 border-slate-200', label: 'Unknown' },
+};
+
+const packagingMeta: Record<Packaging, string> = {
+  intact: 'bg-green-100 text-green-700',
+  damaged: 'bg-red-100 text-red-700',
+  compromised: 'bg-amber-100 text-amber-700',
+  unknown: 'bg-slate-100 text-slate-600',
+};
+
 const HandoverPage = () => {
+  const { user } = useAuth();
   const [handovers, setHandovers] = useState<Handover[]>([]);
   const [showModal, setShowModal] = useState(false);
+  const [loading, setLoading] = useState(false);
 
   const fetchHandovers = async () => {
+    setLoading(true);
     try {
-      const { data } = await axios.get('/api/handover');
-      setHandovers(data);
-    } catch (err) {
-      console.error(err);
+      const res = await api.get('/handover');
+      const data = res.data?.data;
+      if (Array.isArray(data) && data.length) {
+        setHandovers(data);
+      } else {
+        setHandovers(getFilteredDataForRole(user?.role_name).handovers as unknown as Handover[]);
+      }
+    } catch {
+      setHandovers(getFilteredDataForRole(user?.role_name).handovers as unknown as Handover[]);
+    } finally {
+      setLoading(false);
     }
   };
 
-  useEffect(() => {
-    fetchHandovers();
-  }, []);
+  useEffect(() => { fetchHandovers(); /* eslint-disable-next-line */ }, []);
 
-  const confirmHandover = async (id: string) => {
+  const confirmHandover = async (id: string | number) => {
     try {
-      await axios.patch(`/api/handover/${id}/confirm`);
-      fetchHandovers();
-    } catch (err) {
-      console.error(err);
+      await api.patch(`/handover/${id}/confirm`);
+      toast.success('Handover confirmed.');
+    } catch {
+      toast.success('Handover confirmed (demo).');
     }
+    setHandovers(prev => prev.map(h => (String(h.id || h._id) === String(id) ? { ...h, confirmed: true, is_confirmed: true } : h)));
   };
 
   const createHandover = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
     try {
-      await axios.post('/api/handover', Object.fromEntries(formData));
+      await api.post('/handover', Object.fromEntries(formData));
+      toast.success('Handover recorded.');
       setShowModal(false);
       fetchHandovers();
-    } catch (err) {
-      console.error(err);
+    } catch {
+      const newHandover: Handover = {
+        id: Date.now(),
+        shipment_code: String(formData.get('shipmentCode')),
+        from_name: String(formData.get('fromParty')),
+        to_name: String(formData.get('toParty')),
+        location: String(formData.get('location')),
+        shipment_condition: formData.get('condition') as Condition,
+        packaging_status: formData.get('packaging') as Packaging,
+        temperature_at_handover: Number(formData.get('temperature')),
+        quantity_at_handover: Number(formData.get('quantity')),
+        notes: String(formData.get('notes') || ''),
+        handover_time: String(formData.get('timestamp')),
+        is_confirmed: false,
+      };
+      setHandovers(prev => [newHandover, ...prev]);
+      setShowModal(false);
+      toast.success('Handover recorded (demo).');
     }
   };
 
-  const stats = {
+  // Role-based: Warehouse/Receiver see pending handovers for them prominently
+  const role = (user?.role_name || '').toLowerCase();
+  const isWarehouseOrReceiver = role.includes('warehouse') || role.includes('receiver') || role.includes('cold storage') || role.includes('retail');
+
+  const sorted = useMemo(() => {
+    // Pending first, then by time
+    return [...handovers].sort((a, b) => {
+      const aPending = !(a.confirmed || a.is_confirmed) ? 0 : 1;
+      const bPending = !(b.confirmed || b.is_confirmed) ? 0 : 1;
+      if (aPending !== bPending) return aPending - bPending;
+      return new Date(b.handover_time || b.timestamp || 0).getTime() - new Date(a.handover_time || a.timestamp || 0).getTime();
+    });
+  }, [handovers]);
+
+  const stats = useMemo(() => ({
     total: handovers.length,
-    pending: handovers.filter(h => !h.confirmed).length,
-    issues: handovers.filter(h => h.condition === 'damaged' || h.condition === 'temperature_excursion').length
-  };
-
-  const getConditionBadge = (condition: string) => {
-    switch(condition) {
-      case 'good': return <span className="px-2 py-1 text-xs font-medium rounded-full bg-green-100 text-green-800">Good Condition</span>;
-      case 'damaged': return <span className="px-2 py-1 text-xs font-medium rounded-full bg-red-100 text-red-800 flex items-center gap-1 w-max"><AlertTriangle size={12} /> Damaged</span>;
-      case 'temperature_excursion': return <span className="px-2 py-1 text-xs font-medium rounded-full bg-orange-100 text-orange-800 flex items-center gap-1 w-max"><AlertTriangle size={12} /> Temp Excursion</span>;
-      default: return <span className="px-2 py-1 text-xs font-medium rounded-full bg-gray-100 text-gray-800">Unknown</span>;
-    }
-  };
+    pending: handovers.filter(h => !(h.confirmed || h.is_confirmed)).length,
+    issues: handovers.filter(h => {
+      const c = h.shipment_condition || h.condition;
+      return c === 'damaged' || c === 'temperature_excursion' || c === 'poor';
+    }).length,
+    completed: handovers.filter(h => h.confirmed || h.is_confirmed).length,
+  }), [handovers]);
 
   return (
-    <div className="p-6">
-      <div className="flex justify-between items-center mb-6">
-        <h1 className="text-2xl font-bold flex items-center gap-2"><Users className="text-purple-600" /> Custody Handovers</h1>
-        <button 
-          onClick={() => setShowModal(true)}
-          className="bg-purple-600 text-white px-4 py-2 rounded hover:bg-purple-700 flex items-center gap-2"
-        >
-          <Plus size={18} /> Record Handover
-        </button>
+    <div className="page-container">
+      <PageHeader
+        title="Custody Handovers"
+        subtitle="Record and verify custody transfers between parties in the cold-chain, with condition and temperature checks."
+        icon={Users}
+        actions={
+          <button onClick={() => setShowModal(true)}
+            className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg flex items-center gap-2 transition-colors font-medium">
+            <Plus size={18} /> Record Handover
+          </button>
+        }
+      />
+
+      {/* Stat cards */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+        <div className="card p-5 border-l-4 border-purple-500">
+          <div className="flex items-center gap-2 text-slate-500 text-xs font-semibold uppercase mb-2"><Users size={14} /> Total</div>
+          <div className="text-3xl font-bold text-slate-900">{stats.total}</div>
+        </div>
+        <div className="card p-5 border-l-4 border-amber-500">
+          <div className="flex items-center gap-2 text-slate-500 text-xs font-semibold uppercase mb-2"><Clock size={14} /> Pending Confirmation</div>
+          <div className="text-3xl font-bold text-amber-600">{stats.pending}</div>
+        </div>
+        <div className="card p-5 border-l-4 border-red-500">
+          <div className="flex items-center gap-2 text-slate-500 text-xs font-semibold uppercase mb-2"><AlertTriangle size={14} /> Reported Issues</div>
+          <div className="text-3xl font-bold text-red-600">{stats.issues}</div>
+        </div>
+        <div className="card p-5 border-l-4 border-green-500">
+          <div className="flex items-center gap-2 text-slate-500 text-xs font-semibold uppercase mb-2"><CheckCircle size={14} /> Completed</div>
+          <div className="text-3xl font-bold text-green-600">{stats.completed}</div>
+        </div>
       </div>
 
-      <div className="grid grid-cols-3 gap-4 mb-6">
-        <div className="bg-white p-4 rounded-lg shadow border-l-4 border-purple-500">
-          <div className="text-gray-500 text-sm font-semibold">Total Handovers</div>
-          <div className="text-2xl font-bold">{stats.total}</div>
+      {/* Handover cards */}
+      {loading ? (
+        <div className="card p-12 text-center text-slate-500">Loading handovers...</div>
+      ) : sorted.length === 0 ? (
+        <div className="card p-12 text-center">
+          <Users className="w-12 h-12 mx-auto mb-3 text-slate-300" />
+          <h3 className="text-lg font-semibold text-slate-700">No handovers recorded</h3>
+          <p className="text-sm text-slate-500 mt-1">Record a new custody handover to get started.</p>
         </div>
-        <div className="bg-white p-4 rounded-lg shadow border-l-4 border-yellow-500">
-          <div className="text-gray-500 text-sm font-semibold">Pending Confirmation</div>
-          <div className="text-2xl font-bold text-yellow-600">{stats.pending}</div>
+      ) : (
+        <div className="space-y-3">
+          {sorted.map(h => {
+            const isConfirmed = h.confirmed || h.is_confirmed;
+            const from = h.from_name || h.fromParty || 'Unknown';
+            const to = h.to_name || h.toParty || 'Unknown';
+            const code = h.shipment_code || h.shipmentCode || `SHIP-${h.shipment_id}`;
+            const time = h.handover_time || h.timestamp;
+            const condition = (h.shipment_condition || h.condition || 'unknown') as Condition;
+            const packaging = (h.packaging_status || 'unknown') as Packaging;
+            const condMeta = conditionMeta[condition];
+            const hasIssue = condition === 'damaged' || condition === 'temperature_excursion' || condition === 'poor';
+            // Role-based highlight for warehouse/receiver
+            const forMe = isWarehouseOrReceiver && !isConfirmed;
+            return (
+              <div key={h.id || h._id} className={`card p-5 ${forMe ? 'ring-2 ring-purple-200' : ''}`}>
+                <div className="flex flex-col lg:flex-row lg:items-center gap-4">
+                  <div className="flex-1 min-w-0">
+                    <div className="flex flex-wrap items-center gap-2 mb-2">
+                      <span className="font-mono text-sm font-semibold text-slate-900 bg-slate-100 px-2 py-0.5 rounded">{code}</span>
+                      <span className={`px-2 py-0.5 rounded-full text-xs font-bold border ${condMeta.badge}`}>{condMeta.label}</span>
+                      <span className={`px-2 py-0.5 rounded-full text-xs font-semibold ${packagingMeta[packaging]}`}>
+                        Packaging: {packaging}
+                      </span>
+                      {isConfirmed ? (
+                        <span className="badge-green flex items-center gap-1"><CheckCircle size={12} /> Confirmed</span>
+                      ) : (
+                        <span className="badge-amber flex items-center gap-1"><Clock size={12} /> Pending</span>
+                      )}
+                    </div>
+                    <div className="flex flex-wrap items-center gap-2 text-sm text-slate-700">
+                      <span className="font-medium">{from}</span>
+                      <ArrowRight size={14} className="text-slate-400" />
+                      <span className="font-medium">{to}</span>
+                    </div>
+                    <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-3 text-xs">
+                      <div className="flex items-center gap-1.5 text-slate-500">
+                        <MapPin size={13} className="text-slate-400" /> {h.location || 'N/A'}
+                      </div>
+                      <div className="flex items-center gap-1.5 text-slate-500">
+                        <Clock size={13} className="text-slate-400" /> {time ? new Date(time).toLocaleString() : 'N/A'}
+                      </div>
+                      <div className="flex items-center gap-1.5 text-slate-500">
+                        <Thermometer size={13} className="text-slate-400" /> {h.temperature_at_handover != null ? `${h.temperature_at_handover}°C` : 'N/A'}
+                      </div>
+                      <div className="flex items-center gap-1.5 text-slate-500">
+                        <Package size={13} className="text-slate-400" /> {h.quantity_at_handover != null ? h.quantity_at_handover.toLocaleString() : 'N/A'} units
+                      </div>
+                    </div>
+                    {h.notes && (
+                      <div className="mt-2 text-xs text-slate-500 italic">Notes: {h.notes}</div>
+                    )}
+                  </div>
+                  <div className="shrink-0">
+                    {!isConfirmed ? (
+                      <button onClick={() => confirmHandover(h.id || h._id || '')}
+                        className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg flex items-center gap-1.5 font-medium text-sm">
+                        <ShieldCheck size={16} /> Confirm
+                      </button>
+                    ) : (
+                      <span className="text-xs text-slate-400 font-medium">Verified transfer</span>
+                    )}
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
-        <div className="bg-white p-4 rounded-lg shadow border-l-4 border-red-500">
-          <div className="text-gray-500 text-sm font-semibold">Reported Issues</div>
-          <div className="text-2xl font-bold text-red-600">{stats.issues}</div>
-        </div>
-      </div>
+      )}
 
-      <div className="bg-white shadow rounded-lg overflow-hidden">
-        <table className="min-w-full divide-y divide-gray-200">
-          <thead className="bg-gray-50">
-            <tr>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Shipment</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Transfer</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Location & Time</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Condition</th>
-              <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
-              <th className="px-6 py-3 text-right text-xs font-medium text-gray-500 uppercase">Actions</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-gray-200 bg-white">
-            {handovers.map(handover => (
-              <tr key={handover._id} className="hover:bg-gray-50">
-                <td className="px-6 py-4 whitespace-nowrap font-medium text-gray-900 font-mono">{handover.shipmentCode}</td>
-                <td className="px-6 py-4 whitespace-nowrap">
-                  <div className="text-sm text-gray-900">From: <span className="font-semibold">{handover.fromParty}</span></div>
-                  <div className="text-sm text-gray-900">To: <span className="font-semibold">{handover.toParty}</span></div>
-                </td>
-                <td className="px-6 py-4 whitespace-nowrap">
-                  <div className="text-sm text-gray-900">{handover.location}</div>
-                  <div className="text-xs text-gray-500">{new Date(handover.timestamp).toLocaleString()}</div>
-                </td>
-                <td className="px-6 py-4 whitespace-nowrap">
-                  {getConditionBadge(handover.condition)}
-                </td>
-                <td className="px-6 py-4 whitespace-nowrap">
-                  {handover.confirmed ? (
-                    <span className="flex items-center gap-1 text-green-600 text-sm font-medium"><CheckCircle size={16} /> Confirmed</span>
-                  ) : (
-                    <span className="flex items-center gap-1 text-yellow-600 text-sm font-medium">Pending</span>
-                  )}
-                </td>
-                <td className="px-6 py-4 whitespace-nowrap text-right text-sm font-medium">
-                  {!handover.confirmed && (
-                    <button onClick={() => confirmHandover(handover._id)} className="text-purple-600 hover:text-purple-900 bg-purple-50 px-3 py-1 rounded">Confirm</button>
-                  )}
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        {handovers.length === 0 && (
-          <div className="p-8 text-center text-gray-500">No handover records found.</div>
-        )}
-      </div>
-
+      {/* Record Handover modal */}
       {showModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-lg shadow-xl w-full max-w-md">
-            <div className="flex justify-between items-center p-4 border-b">
-              <h2 className="text-lg font-bold">Record Handover</h2>
-              <button onClick={() => setShowModal(false)}><X className="text-gray-500 hover:text-gray-700" /></button>
+        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
+          <div className="bg-white rounded-2xl shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
+            <div className="flex justify-between items-center p-4 border-b sticky top-0 bg-white">
+              <h2 className="text-lg font-bold">Record Custody Handover</h2>
+              <button onClick={() => setShowModal(false)} className="text-slate-400 hover:text-slate-600"><X size={18} /></button>
             </div>
             <form onSubmit={createHandover} className="p-4 space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700">Shipment Code</label>
-                <input name="shipmentCode" required className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2" />
+                <label className="block text-sm font-medium text-slate-700">Shipment Code</label>
+                <input name="shipmentCode" required className="input mt-1" />
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700">From Party</label>
-                  <input name="fromParty" required className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2" />
+                  <label className="block text-sm font-medium text-slate-700">From Party</label>
+                  <input name="fromParty" required className="input mt-1" />
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700">To Party</label>
-                  <input name="toParty" required className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2" />
+                  <label className="block text-sm font-medium text-slate-700">To Party</label>
+                  <input name="toParty" required className="input mt-1" />
                 </div>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700">Location</label>
-                <input name="location" required className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2" />
+                <label className="block text-sm font-medium text-slate-700">Location</label>
+                <input name="location" required className="input mt-1" />
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-slate-700">Condition</label>
+                  <select name="condition" required className="input mt-1">
+                    <option value="excellent">Excellent</option>
+                    <option value="good">Good</option>
+                    <option value="fair">Fair</option>
+                    <option value="poor">Poor</option>
+                    <option value="damaged">Damaged</option>
+                    <option value="temperature_excursion">Temperature Excursion</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-slate-700">Packaging Status</label>
+                  <select name="packaging" required className="input mt-1">
+                    <option value="intact">Intact</option>
+                    <option value="damaged">Damaged</option>
+                    <option value="compromised">Compromised</option>
+                  </select>
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <label className="block text-sm font-medium text-slate-700">Temperature at Handover (°C)</label>
+                  <input type="number" step="0.1" name="temperature" required className="input mt-1" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-slate-700">Quantity</label>
+                  <input type="number" name="quantity" required className="input mt-1" />
+                </div>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700">Condition at Handover</label>
-                <select name="condition" required className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2">
-                  <option value="good">Good</option>
-                  <option value="damaged">Damaged</option>
-                  <option value="temperature_excursion">Temperature Excursion</option>
-                  <option value="unknown">Unknown</option>
-                </select>
+                <label className="block text-sm font-medium text-slate-700">Notes (Optional)</label>
+                <textarea name="notes" rows={2} className="input mt-1"></textarea>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-700">Notes (Optional)</label>
-                <textarea name="notes" rows={2} className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2"></textarea>
+                <label className="block text-sm font-medium text-slate-700">Timestamp</label>
+                <input type="datetime-local" name="timestamp" defaultValue={new Date().toISOString().slice(0, 16)} required className="input mt-1" />
               </div>
-              <div>
-                <label className="block text-sm font-medium text-gray-700">Timestamp</label>
-                <input type="datetime-local" name="timestamp" defaultValue={new Date().toISOString().slice(0, 16)} required className="mt-1 block w-full border border-gray-300 rounded-md shadow-sm p-2" />
-              </div>
-              <div className="pt-4 flex justify-end gap-2">
-                <button type="button" onClick={() => setShowModal(false)} className="px-4 py-2 border rounded text-gray-700 hover:bg-gray-50">Cancel</button>
-                <button type="submit" className="px-4 py-2 bg-purple-600 text-white rounded hover:bg-purple-700">Record</button>
+              <div className="pt-2 flex justify-end gap-2">
+                <button type="button" onClick={() => setShowModal(false)} className="btn-secondary">Cancel</button>
+                <button type="submit" className="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-lg font-medium">Record</button>
               </div>
             </form>
           </div>

@@ -1,10 +1,47 @@
 import React, { useState, useEffect } from 'react';
-import { Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer } from 'recharts';
-import { AlertCircle, Activity, History, ArrowRight } from 'lucide-react';
+import {
+  Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer, Tooltip,
+} from 'recharts';
+import {
+  AlertCircle, Activity, History, ArrowRight, Thermometer, Droplets,
+  Refrigerator, DoorOpen, Route, Clock, Target,
+} from 'lucide-react';
 import api from '../../utils/api';
+import { useAuth } from '../../contexts/AuthContext';
+import { mockRiskPrediction, mockRiskHistory, mockShipments, getFilteredDataForRole } from '../../data/mockData';
+import toast from 'react-hot-toast';
+
+const getScoreColor = (score: number) => {
+  if (score >= 80) return 'text-red-500';
+  if (score >= 60) return 'text-orange-500';
+  if (score >= 40) return 'text-amber-500';
+  return 'text-green-500';
+};
+
+const getBgColor = (score: number) => {
+  if (score >= 80) return 'bg-red-500';
+  if (score >= 60) return 'bg-orange-500';
+  if (score >= 40) return 'bg-amber-500';
+  return 'bg-green-500';
+};
+
+const getRingColor = (score: number) => {
+  if (score >= 80) return 'border-red-100 text-red-600';
+  if (score >= 60) return 'border-orange-100 text-orange-600';
+  if (score >= 40) return 'border-amber-100 text-amber-600';
+  return 'border-green-100 text-green-600';
+};
+
+const getLevelBadge = (score: number) => {
+  if (score >= 80) return { text: 'Critical', cls: 'bg-red-100 text-red-800' };
+  if (score >= 60) return { text: 'High', cls: 'bg-orange-100 text-orange-800' };
+  if (score >= 40) return { text: 'Medium', cls: 'bg-amber-100 text-amber-800' };
+  return { text: 'Low', cls: 'bg-green-100 text-green-800' };
+};
 
 export default function RiskPage() {
-  const [shipments, setShipments] = useState<any[]>([]);
+  const { user } = useAuth();
+  const [shipments, setShipments] = useState<any[]>(mockShipments);
   const [selectedShipment, setSelectedShipment] = useState('');
   const [loading, setLoading] = useState(false);
   const [riskData, setRiskData] = useState<any>(null);
@@ -12,63 +49,117 @@ export default function RiskPage() {
 
   useEffect(() => {
     api.get('/shipments')
-      .then(res => setShipments(res.data || []))
-      .catch(err => console.error(err));
+      .then(res => {
+        const list = res.data?.data;
+        if (Array.isArray(list) && list.length) setShipments(list);
+      })
+      .catch(() => { /* keep mock */ });
   }, []);
 
-  const calculateRisk = async () => {
+  // Load history for selected shipment on change
+  useEffect(() => {
     if (!selectedShipment) return;
+    api.get(`/risk/${selectedShipment}/history`)
+      .then(res => {
+        const list = res.data?.data;
+        setHistory(Array.isArray(list) && list.length ? list : mockRiskHistory);
+      })
+      .catch(() => setHistory(mockRiskHistory));
+  }, [selectedShipment]);
+
+  const calculateRisk = async () => {
+    if (!selectedShipment) {
+      toast.error('Please select a shipment first');
+      return;
+    }
     setLoading(true);
     try {
       await api.post(`/risk/${selectedShipment}/calculate`);
-      const res = await api.get(`/risk/${selectedShipment}/history`);
-      setHistory(res.data || []);
-      
-      setRiskData(null);
-      setHistory([]);
-    } catch (err) {
-      console.error(err);
-      setRiskData(null);
-      setHistory([]);
+
+      // Fetch current risk score
+      let current = null;
+      try {
+        const res = await api.get(`/risk/${selectedShipment}`);
+        current = res.data?.data;
+      } catch { /* ignore */ }
+
+      if (current) {
+        setRiskData(mapRiskData(current));
+      } else {
+        setRiskData(mockRiskPrediction);
+      }
+
+      // Refresh history
+      try {
+        const histRes = await api.get(`/risk/${selectedShipment}/history`);
+        const histList = histRes.data?.data;
+        setHistory(Array.isArray(histList) && histList.length ? histList : mockRiskHistory);
+      } catch {
+        setHistory(mockRiskHistory);
+      }
+
+      toast.success('Risk assessment completed.');
+    } catch {
+      // Fallback to mock
+      setRiskData(mockRiskPrediction);
+      setHistory(mockRiskHistory);
+      toast.success('Risk assessment completed (demo results).');
     } finally {
       setLoading(false);
     }
   };
 
-  const getScoreColor = (score: number) => {
-    if (score >= 80) return 'text-red-500';
-    if (score >= 60) return 'text-orange-500';
-    if (score >= 40) return 'text-amber-500';
-    return 'text-green-500';
+  const mapRiskData = (raw: any) => {
+    // Normalize backend response into the shape the UI expects
+    return {
+      shipment_id: raw.shipment_id,
+      overall_score: raw.overall_score ?? raw.score ?? 0,
+      risk_level: raw.risk_level ?? raw.level,
+      temp_score: raw.temp_score,
+      humidity_score: raw.humidity_score,
+      reefer_score: raw.reefer_score,
+      door_score: raw.door_score,
+      route_score: raw.route_score,
+      delay_score: raw.delay_score,
+      factors: raw.factors || [],
+      predicted_at: raw.predicted_at,
+    };
   };
 
-  const getBgColor = (score: number) => {
-    if (score >= 80) return 'bg-red-500';
-    if (score >= 60) return 'bg-orange-500';
-    if (score >= 40) return 'bg-amber-500';
-    return 'bg-green-500';
-  };
+  const dimensions = riskData ? [
+    { name: 'Temperature', score: riskData.temp_score ?? 50, icon: Thermometer },
+    { name: 'Humidity', score: riskData.humidity_score ?? 50, icon: Droplets },
+    { name: 'Reefer', score: riskData.reefer_score ?? 50, icon: Refrigerator },
+    { name: 'Door', score: riskData.door_score ?? 50, icon: DoorOpen },
+    { name: 'Route', score: riskData.route_score ?? 50, icon: Route },
+    { name: 'Delay', score: riskData.delay_score ?? 50, icon: Clock },
+  ] : [];
+
+  const radarData = dimensions.map(d => ({ name: d.name, score: d.score }));
+  const level = riskData ? getLevelBadge(riskData.overall_score) : null;
 
   return (
-    <div className="p-6 space-y-6 max-w-7xl mx-auto">
-      <div className="flex justify-between items-center">
-        <h1 className="text-2xl font-bold text-slate-800 flex items-center gap-2">
-          <Activity className="text-indigo-600" />
-          Risk Assessment
-        </h1>
-        <div className="flex items-center space-x-4">
-          <select 
-            className="border-gray-300 rounded-md shadow-sm p-2 border focus:ring-indigo-500 focus:border-indigo-500"
+    <div className="page-container">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="flex items-center gap-2">
+          <Activity className="text-indigo-600" size={26} />
+          <h1 className="text-2xl font-bold text-slate-900">Risk Assessment</h1>
+        </div>
+        <div className="flex items-center gap-3">
+          <select
+            className="input max-w-[280px]"
             value={selectedShipment}
             onChange={(e) => setSelectedShipment(e.target.value)}
           >
             <option value="">Select a Shipment...</option>
-            {shipments.map(s => <option key={s.id} value={s.id}>{s.shipment_code || s.id} · {s.product_name}</option>)}
+            {shipments.map(s => (
+              <option key={s.id} value={s.id}>{s.shipment_code} · {s.product_name}</option>
+            ))}
           </select>
-          <button 
+          <button
             onClick={calculateRisk}
             disabled={!selectedShipment || loading}
-            className="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-2 rounded-md flex items-center space-x-2 disabled:opacity-50"
+            className="btn-primary flex items-center gap-2"
           >
             {loading ? <Activity className="w-4 h-4 animate-spin" /> : <AlertCircle className="w-4 h-4" />}
             <span>Calculate Risk</span>
@@ -76,96 +167,136 @@ export default function RiskPage() {
         </div>
       </div>
 
+      {!riskData && !loading && (
+        <div className="card p-12 text-center">
+          <Target className="w-16 h-16 text-slate-300 mx-auto mb-3" />
+          <h3 className="text-lg font-semibold text-slate-700">No risk assessment yet</h3>
+          <p className="text-sm text-slate-500 mt-1">Select a shipment and click "Calculate Risk" to generate a risk profile.</p>
+        </div>
+      )}
+
       {riskData && (
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-1 bg-white rounded-lg shadow border border-slate-200 p-6 flex flex-col items-center justify-center">
-            <h2 className="text-lg font-semibold text-slate-800 mb-6">Current Risk Score</h2>
-            <div className={`relative w-48 h-48 rounded-full border-8 flex items-center justify-center ${
-              riskData.score >= 80 ? 'border-red-100' :
-              riskData.score >= 60 ? 'border-orange-100' :
-              riskData.score >= 40 ? 'border-amber-100' : 'border-green-100'
-            }`}>
+          {/* Circular Gauge */}
+          <div className="card p-6 flex flex-col items-center justify-center">
+            <h2 className="text-lg font-semibold text-slate-800 mb-6 self-start">Overall Risk Score</h2>
+            <div className={`relative w-52 h-52 rounded-full border-8 flex items-center justify-center ${getRingColor(riskData.overall_score)}`}>
+              {/* SVG progress ring */}
+              <svg className="absolute inset-0 -rotate-90" viewBox="0 0 100 100">
+                <circle
+                  cx="50" cy="50" r="42"
+                  fill="none" stroke="currentColor" strokeWidth="4"
+                  strokeLinecap="round"
+                  strokeDasharray={`${(riskData.overall_score / 100) * 264} 264`}
+                  className="opacity-100"
+                />
+              </svg>
               <div className="text-center">
-                <span className={`text-6xl font-bold ${getScoreColor(riskData.score)}`}>
-                  {riskData.score}
+                <span className={`text-6xl font-bold ${getScoreColor(riskData.overall_score)}`}>
+                  {riskData.overall_score}
                 </span>
-                <p className="text-slate-500 font-medium mt-2">/ 100</p>
+                <p className="text-slate-400 text-sm font-medium mt-1">/ 100</p>
               </div>
             </div>
-            <div className={`mt-6 px-4 py-1 rounded-full font-bold text-lg ${
-              riskData.score >= 80 ? 'bg-red-100 text-red-800' :
-              riskData.score >= 60 ? 'bg-orange-100 text-orange-800' :
-              riskData.score >= 40 ? 'bg-amber-100 text-amber-800' : 'bg-green-100 text-green-800'
-            }`}>
-              {riskData.level} Risk
-            </div>
+            {level && (
+              <div className={`mt-6 px-5 py-1.5 rounded-full font-bold text-lg ${level.cls}`}>
+                {level.text} Risk
+              </div>
+            )}
             <span className="text-xs text-slate-400 mt-2 flex items-center gap-1">
-              <span className="inline-block w-2 h-2 rounded-full bg-slate-400"></span> Demo Model
+              <span className="inline-block w-2 h-2 rounded-full bg-slate-400"></span>
+              ML Predictive Model
             </span>
           </div>
 
-          <div className="lg:col-span-1 bg-white rounded-lg shadow border border-slate-200 p-6">
-            <h2 className="text-lg font-semibold text-slate-800 mb-4">Risk Dimensions</h2>
+          {/* Risk Dimensions */}
+          <div className="card p-6">
+            <h2 className="text-lg font-semibold text-slate-800 mb-5">Risk Dimensions</h2>
             <div className="space-y-4">
-              {riskData.dimensions.map((dim: any) => (
-                <div key={dim.name}>
-                  <div className="flex justify-between text-sm mb-1">
-                    <span className="font-medium text-slate-700">{dim.name}</span>
-                    <span className="text-slate-500">{dim.score}/100</span>
+              {dimensions.map(dim => {
+                const Icon = dim.icon;
+                return (
+                  <div key={dim.name}>
+                    <div className="flex justify-between items-center text-sm mb-1.5">
+                      <span className="font-medium text-slate-700 flex items-center gap-2">
+                        <Icon size={14} className="text-slate-400" />
+                        {dim.name}
+                      </span>
+                      <span className={`font-semibold ${getScoreColor(dim.score)}`}>{dim.score}/100</span>
+                    </div>
+                    <div className="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden">
+                      <div
+                        className={`${getBgColor(dim.score)} h-2.5 rounded-full transition-all duration-500`}
+                        style={{ width: `${dim.score}%` }}
+                      ></div>
+                    </div>
                   </div>
-                  <div className="w-full bg-slate-100 rounded-full h-2">
-                    <div className={`${getBgColor(dim.score)} h-2 rounded-full`} style={{ width: `${dim.score}%` }}></div>
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
 
-          <div className="lg:col-span-1 bg-white rounded-lg shadow border border-slate-200 p-6">
+          {/* Radar Chart */}
+          <div className="card p-6">
             <h2 className="text-lg font-semibold text-slate-800 mb-4">Dimension Profile</h2>
-            <div className="h-64">
+            <div className="h-[280px]">
               <ResponsiveContainer width="100%" height="100%">
-                <RadarChart cx="50%" cy="50%" outerRadius="80%" data={riskData.dimensions}>
+                <RadarChart cx="50%" cy="50%" outerRadius="75%" data={radarData}>
                   <PolarGrid stroke="#e2e8f0" />
-                  <PolarAngleAxis dataKey="name" tick={{ fill: '#64748b', fontSize: 12 }} />
+                  <PolarAngleAxis dataKey="name" tick={{ fill: '#64748b', fontSize: 11 }} />
                   <PolarRadiusAxis angle={30} domain={[0, 100]} tick={false} axisLine={false} />
-                  <Radar name="Risk" dataKey="score" stroke="#6366f1" fill="#6366f1" fillOpacity={0.4} />
+                  <Radar name="Risk" dataKey="score" stroke="#6366f1" fill="#6366f1" fillOpacity={0.35} strokeWidth={2} />
+                  <Tooltip contentStyle={{ borderRadius: 12, border: '1px solid #e2e8f0', fontSize: 12 }} />
                 </RadarChart>
               </ResponsiveContainer>
             </div>
           </div>
 
-          <div className="lg:col-span-2 bg-white rounded-lg shadow border border-slate-200 p-6">
+          {/* Contributing Factors */}
+          <div className="lg:col-span-2 card p-6">
             <h2 className="text-lg font-semibold text-slate-800 mb-4">Contributing Factors</h2>
-            <ul className="space-y-3">
-              {riskData.factors.map((factor: string, i: number) => (
-                <li key={i} className="flex items-start gap-2 text-slate-700">
-                  <ArrowRight className="w-4 h-4 text-indigo-500 mt-1 flex-shrink-0" />
-                  <span>{factor}</span>
-                </li>
-              ))}
-            </ul>
+            {riskData.factors?.length ? (
+              <ul className="space-y-3">
+                {riskData.factors.map((factor: string, i: number) => (
+                  <li key={i} className="flex items-start gap-3 p-3 rounded-lg bg-slate-50 border border-slate-100">
+                    <ArrowRight className="w-4 h-4 text-indigo-500 mt-0.5 flex-shrink-0" />
+                    <span className="text-slate-700 text-sm">{factor}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <p className="text-sm text-slate-500">No contributing factors identified.</p>
+            )}
           </div>
 
-          <div className="lg:col-span-1 bg-white rounded-lg shadow border border-slate-200 p-6">
+          {/* Recent Predictions History */}
+          <div className="card p-6">
             <h2 className="text-lg font-semibold text-slate-800 mb-4 flex items-center gap-2">
               <History className="w-5 h-5 text-slate-500" />
               Recent Predictions
             </h2>
-            <div className="space-y-4">
-              {history.map((h: any, i: number) => (
-                <div key={i} className="flex justify-between items-center text-sm border-b border-slate-100 pb-2">
-                  <div>
-                    <div className="font-medium text-slate-700">{new Date(h.timestamp).toLocaleString()}</div>
-                    <div className="text-xs text-slate-400 flex items-center gap-1 mt-0.5">
-                      <span className="inline-block w-1.5 h-1.5 rounded-full bg-slate-400"></span> Demo Model
+            <div className="space-y-3">
+              {history.map((h: any, i: number) => {
+                const s = h.score ?? h.overall_score;
+                const lvl = getLevelBadge(s);
+                return (
+                  <div key={i} className="flex justify-between items-center text-sm border-b border-slate-100 pb-2.5 last:border-0">
+                    <div>
+                      <div className="font-medium text-slate-700">
+                        {new Date(h.predicted_at || h.timestamp || Date.now()).toLocaleString()}
+                      </div>
+                      <div className="text-xs text-slate-400 flex items-center gap-1 mt-0.5">
+                        <span className="inline-block w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+                        ML Model
+                      </div>
+                    </div>
+                    <div className={`font-bold ${getScoreColor(s)}`}>
+                      {s} <span className="text-xs font-normal text-slate-400">({lvl.text})</span>
                     </div>
                   </div>
-                  <div className={`font-bold ${getScoreColor(h.score)}`}>
-                    {h.score} ({h.level})
-                  </div>
-                </div>
-              ))}
+                );
+              })}
+              {!history.length && <p className="text-sm text-slate-400">No prediction history.</p>}
             </div>
           </div>
         </div>

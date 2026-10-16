@@ -9,11 +9,15 @@
 .home-links, .home-actions { display:flex; align-items:center; gap:25px; }
 .home-links a, .nav-login { color:#123e65; font-size:11px; font-weight:700; text-decoration:none; display:flex; align-items:center; gap:4px; white-space:nowrap; }
 .home-links a:hover, .nav-login:hover { color:var(--cyan); }
-.home-search { color:#8aa0b1; border:1px solid #dbe6ed; border-radius:20px; width:156px; padding:8px 11px; font-size:8px; white-space:nowrap; }
-.home-search span { float:right; font-size:15px; color:#63849a; margin-top:-4px; }
+.home-search { display:flex; align-items:center; color:#8aa0b1; border:1px solid #dbe6ed; border-radius:20px; width:190px; padding:0 8px 0 11px; background:#fff; }
+.home-search input { width:100%; border:0; outline:0; background:transparent; color:#123e65; font:500 9px 'Manrope',sans-serif; padding:8px 0; }
+.home-search input::placeholder { color:#8aa0b1; }
+.home-search button { display:grid; place-items:center; border:0; background:transparent; cursor:pointer; padding:0 2px; }
+.home-search span { font-size:15px; line-height:1; color:#63849a; }
 .nav-cta, .primary-button { color:#fff; background:linear-gradient(100deg,#008fce,#04b9e8); border-radius:8px; padding:11px 17px; font-size:10px; font-weight:800; text-decoration:none; display:inline-flex; align-items:center; gap:7px; box-shadow:0 8px 20px rgba(0,163,220,.2); }
 .home-menu, .mobile-login { display:none; }
-.home-hero { min-height: 530px; background-size:cover; background-position:center; position:relative; color:#fff; padding: 78px clamp(20px, 6vw, 76px) 90px; display:flex; align-items:flex-start; gap:5vw; }
+.home-hero { min-height: 530px; background-size:cover; background-position:center; position:relative; color:#fff; padding: 78px clamp(20px, 6vw, 76px) 90px; display:flex; align-items:flex-start; gap:5vw; animation: hero-image-drift 9s ease-in-out infinite alternate; will-change: background-position; }
+@keyframes hero-image-drift { 0% { background-position: 46% 50%; } 100% { background-position: 58% 44%; } }
 .hero-copy { max-width:610px; position:relative; z-index:2; }
 .hero-eyebrow, .section-kicker { color:#04b5ed; font-size:10px; font-weight:800; letter-spacing:.04em; text-transform:uppercase; }
 .hero-eyebrow { border:1px solid rgba(0,194,244,.65); border-radius:20px; display:inline-block; color:#dcf8ff; padding:6px 13px; background:rgba(4,180,232,.15); }

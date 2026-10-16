@@ -1,13 +1,14 @@
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { ArrowRight, ChevronDown, CircleCheck, Container, Eye, Gauge, Menu, Play, ShieldCheck, Ship, Snowflake, Truck, TrainFront, X } from 'lucide-react';
 import { useState } from 'react';
+import type { FormEvent } from 'react';
 import './HomePage.css';
 
 const images = {
   hero: 'https://images.unsplash.com/photo-1494412651409-8963ce7935a7?auto=format&fit=crop&w=2200&q=85',
-  train: 'https://images.unsplash.com/photo-1474487548417-781cb71495f3?auto=format&fit=crop&w=1100&q=85',
-  truck: 'https://images.unsplash.com/photo-1586191582119-9c1c3f7f14d5?auto=format&fit=crop&w=1100&q=85',
-  port: 'https://images.unsplash.com/photo-1566847438217-76e82d383f84?auto=format&fit=crop&w=1100&q=85',
+  train: 'https://images.pexels.com/photos/17153790/pexels-photo-17153790.jpeg?auto=compress&cs=tinysrgb&w=1100',
+  truck: 'https://images.pexels.com/photos/20922619/pexels-photo-20922619.jpeg?auto=compress&cs=tinysrgb&w=1100',
+  cargo: 'https://images.pexels.com/photos/20821680/pexels-photo-20821680.jpeg?auto=compress&cs=tinysrgb&w=1100',
 };
 
 const workflow = [
@@ -24,6 +25,14 @@ const solutions = ['Real-time Monitoring', 'AI Anomaly Detection', 'Risk Predict
 
 export default function HomePage() {
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [search, setSearch] = useState('');
+  const navigate = useNavigate();
+
+  const handleSearch = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const query = search.trim();
+    navigate(query ? `/shipments?search=${encodeURIComponent(query)}` : '/shipments');
+  };
 
   return (
     <div className="home-page">
@@ -34,10 +43,10 @@ export default function HomePage() {
           <a href="#solutions">Solutions <ChevronDown size={12} /></a>
           <a href="#workflow">Features <ChevronDown size={12} /></a>
           <a href="#how-it-works">How It Works</a>
-          <a href="#about">About <ChevronDown size={12} /></a>
+          <Link to="/about">About <ChevronDown size={12} /></Link>
           <Link to="/login" className="mobile-login">Login</Link>
         </nav>
-        <div className="home-actions"><div className="home-search">Search shipments, routes, etc. <span>⌕</span></div><Link to="/login" className="nav-login">Login</Link><Link to="/register" className="nav-cta">Get Started</Link></div>
+        <div className="home-actions"><form className="home-search" onSubmit={handleSearch}><input aria-label="Search shipments and routes" value={search} onChange={event => setSearch(event.target.value)} placeholder="Search shipments, routes..." /><button type="submit" aria-label="Search"><span>⌕</span></button></form><Link to="/login" className="nav-login">Login</Link><Link to="/register" className="nav-cta">Get Started</Link></div>
         <button className="home-menu" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle menu">{mobileOpen ? <X /> : <Menu />}</button>
       </header>
 
@@ -52,7 +61,7 @@ export default function HomePage() {
 
         <section className="split-section" id="solutions"><div className="challenge-block"><div className="section-kicker">THE CHALLENGE</div><h2>Cold Chain Failures Don't Start With Damage.</h2><p>Small disruptions during transit can lead to major losses. Here are some of the real operational challenges:</p><div className="chip-grid">{challenges.map((item, i) => <div key={item}><span>{[Snowflake, Truck, Container, Eye, Gauge, ShieldCheck, ShieldCheck, Container][i] && (() => { const Icon = [Snowflake, Truck, Container, Eye, Gauge, ShieldCheck, ShieldCheck, Container][i]; return <Icon />; })()}</span>{item}</div>)}</div><div className="failure-flow"><b>!</b> Problem <ArrowRight /> <b>◷</b> Delayed Detection <ArrowRight /> <b>◇</b> Product Damage <ArrowRight /> <b>₹</b> Financial Loss</div></div><div className="solution-block"><div className="section-kicker">OUR SOLUTION</div><h2>From Signal to Action.</h2><p>CHILLNET connects your entire cold-chain journey with intelligent monitoring, AI insights and end-to-end control.</p><div className="chip-grid solution-grid">{solutions.map((item, i) => <div key={item}><span>{[Gauge, Snowflake, Eye, Container, ShieldCheck, CircleCheck, Container, Ship][i] && (() => { const Icon = [Gauge, Snowflake, Eye, Container, ShieldCheck, CircleCheck, Container, Ship][i]; return <Icon />; })()}</span>{item}</div>)}</div></div></section>
 
-        <section className="transport-section" id="how-it-works"><div className="section-kicker">ONE JOURNEY. EVERY MODE.</div><h2>See every handoff, wherever it travels.</h2><p className="section-intro">From the first cold room to final delivery, CHILLNET keeps every condition, decision and handover connected.</p><div className="transport-grid"><article style={{ backgroundImage: `linear-gradient(0deg, rgba(2,18,36,.85), transparent 70%), url(${images.train})` }}><TrainFront /><span>Rail &amp; Multimodal</span><strong>Every leg, one clear view.</strong></article><article style={{ backgroundImage: `linear-gradient(0deg, rgba(2,18,36,.85), transparent 70%), url(${images.truck})` }}><Truck /><span>Road Transport</span><strong>Protect the load in motion.</strong></article><article style={{ backgroundImage: `linear-gradient(0deg, rgba(2,18,36,.85), transparent 70%), url(${images.port})` }}><Ship /><span>Port &amp; Cold Storage</span><strong>Prove every handover.</strong></article></div></section>
+        <section className="transport-section" id="how-it-works"><div className="section-kicker">ONE JOURNEY. EVERY MODE.</div><h2>See every handoff, wherever it travels.</h2><p className="section-intro">From the first cold room to final delivery, CHILLNET keeps every condition, decision and handover connected.</p><div className="transport-grid"><article style={{ backgroundImage: `linear-gradient(0deg, rgba(2,18,36,.85), transparent 70%), url(${images.train})` }}><TrainFront /><span>Rail &amp; Multimodal</span><strong>Every leg, one clear view.</strong></article><article style={{ backgroundImage: `linear-gradient(0deg, rgba(2,18,36,.85), transparent 70%), url(${images.truck})` }}><Truck /><span>Road Transport</span><strong>Protect the load in motion.</strong></article><article style={{ backgroundImage: `linear-gradient(0deg, rgba(2,18,36,.85), transparent 70%), url(${images.cargo})` }}><Ship /><span>Cargo Ship &amp; Cold Storage</span><strong>Prove every handover.</strong></article></div></section>
 
         <section className="stats-band"><div><Truck /><strong>128<span>+</span></strong><small>Active Shipments</small></div><div><ShieldCheck /><strong>14</strong><small>At-Risk Shipments</small></div><div><CircleCheck /><strong>3</strong><small>Incidents Resolved</small></div><div><Gauge /><strong>92<span>%</span></strong><small>Avg. Protection Score</small></div><div className="stats-cta"><strong>Turn cold-chain data into shipment protection.</strong><Link to="/login" className="primary-button">Launch CHILLNET <ArrowRight size={15} /></Link></div></section>
       </main>

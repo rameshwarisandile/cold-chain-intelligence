@@ -9,7 +9,17 @@ INSERT INTO roles (name, description, permissions) VALUES
 ('Driver', 'View assigned shipments, update status, rescue actions', JSON_ARRAY('own_shipments', 'monitoring', 'actions', 'handover')),
 ('Warehouse Manager', 'Manage handover, shipment condition, evidence', JSON_ARRAY('handover', 'evidence', 'monitoring')),
 ('Supplier', 'View own shipments and information', JSON_ARRAY('own_shipments')),
-('Receiver', 'View delivery and handover information', JSON_ARRAY('handover', 'own_shipments'));
+('Receiver', 'View delivery and handover information', JSON_ARRAY('handover', 'own_shipments')),
+('Farmers & Suppliers', 'Ship perishable agricultural products', JSON_ARRAY('own_shipments', 'monitoring')),
+('Transporters & Drivers', 'Transport goods safely and respond to transit alerts', JSON_ARRAY('own_shipments', 'monitoring', 'actions', 'handover')),
+('Cold Storage & Warehouse Operators', 'Manage temperature-controlled storage and handovers', JSON_ARRAY('handover', 'evidence', 'monitoring')),
+('Logistics & Distribution Companies', 'Coordinate complete shipment movement and delivery', JSON_ARRAY('shipments', 'monitoring', 'alerts', 'incidents', 'reports', 'analytics')),
+('Pharmaceutical Companies', 'Move medicines, vaccines and temperature-sensitive products', JSON_ARRAY('own_shipments', 'monitoring', 'evidence')),
+('Food & Beverage Companies', 'Ship dairy, seafood, frozen food and other perishables', JSON_ARRAY('own_shipments', 'monitoring', 'evidence')),
+('Retailers & Supermarkets / Receivers', 'Receive and verify the condition of delivered goods', JSON_ARRAY('handover', 'own_shipments', 'evidence')),
+('Quality Control / Quality Assurance Teams', 'Verify shipment condition and compliance', JSON_ARRAY('monitoring', 'evidence', 'reports')),
+('Insurance Companies & Claims Teams', 'Assess damage, loss and shipment claims', JSON_ARRAY('evidence', 'reports', 'incidents')),
+('Management & Supply Chain Managers', 'Monitor performance, risks, incidents and loss trends', JSON_ARRAY('shipments', 'monitoring', 'alerts', 'incidents', 'reports', 'analytics'));
 
 -- Section 2: Organizations
 INSERT INTO organizations (name, type, city, state) VALUES

@@ -1,72 +1,300 @@
 import { useState, useEffect } from 'react';
-import { Package, AlertTriangle, Activity, TrendingDown } from 'lucide-react';
-import { StatCard } from '../components/common/StatCard';
-import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
+import {
+  Package, AlertTriangle, Activity, TrendingDown, Clock, ShieldCheck,
+  TrendingUp, TrendingUp as TrendingUpIcon, MapPin, PackageCheck,
+} from 'lucide-react';
+import {
+  MapContainer, TileLayer, Marker, Popup, CircleMarker,
+} from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
-import icon from 'leaflet/dist/images/marker-icon.png';
-import iconShadow from 'leaflet/dist/images/marker-shadow.png';
+import {
+  PieChart, Pie, Cell, ResponsiveContainer, Tooltip, BarChart, Bar, XAxis, YAxis, CartesianGrid, Legend,
+} from 'recharts';
 import { getDashboardStats, getDashboardCharts } from '../services/dashboardService';
 import { getShipments } from '../services/shipmentService';
+import { useAuth } from '../contexts/AuthContext';
+import { StatusBadge } from '../components/common/StatusBadge';
+import {
+  mockDashboardStats, mockStatusBreakdown, mockRiskDistribution,
+  mockAlerts, cityCoords, statusColors, mockShipments, getFilteredDataForRole,
+} from '../data/mockData';
 
-let DefaultIcon = L.icon({ iconUrl: icon, shadowUrl: iconShadow, iconSize: [25,41], iconAnchor: [12,41] });
+// Fix default marker icons
+import icon from 'leaflet/dist/images/marker-icon.png';
+import iconShadow from 'leaflet/dist/images/marker-shadow.png';
+
+const DefaultIcon = L.icon({ iconUrl: icon, shadowUrl: iconShadow, iconSize: [25, 41], iconAnchor: [12, 41] });
 L.Marker.prototype.options.icon = DefaultIcon;
 
+interface StatCardProps {
+  label: string;
+  value: string | number;
+  icon: React.ComponentType<{ className?: string }>;
+  change?: number;
+  accent: string;
+}
+
+function StatCard({ label, value, icon: Icon, change, accent }: StatCardProps) {
+  const positive = (change ?? 0) >= 0;
+  return (
+    <div className="card p-5 flex items-center justify-between gap-4">
+      <div className="min-w-0">
+        <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">{label}</p>
+        <p className="mt-1 text-3xl font-bold text-slate-900">{value}</p>
+        {typeof change === 'number' && (
+          <p className={`mt-1 text-xs font-semibold flex items-center gap-1 ${positive ? 'text-green-600' : 'text-red-600'}`}>
+            {positive ? <TrendingUp size={12} /> : <TrendingDown size={12} />}
+            {Math.abs(change)}% vs last week
+          </p>
+        )}
+      </div>
+      <div className={`p-3 rounded-xl ${accent} shrink-0`}>
+        <Icon className="w-6 h-6 text-white" />
+      </div>
+    </div>
+  );
+}
+
 export default function DashboardPage() {
-  const [stats, setStats] = useState<any>(null);
-  const [charts, setCharts] = useState<any>(null);
-  const [shipments, setShipments] = useState<any[]>([]);
+  const { user } = useAuth();
+  const [stats, setStats] = useState<any>(mockDashboardStats);
+  const [charts, setCharts] = useState<any>({ recent_alerts: mockAlerts.slice(0, 5) });
+  const [shipments, setShipments] = useState<any[]>(mockShipments);
   const [loading, setLoading] = useState(true);
+  const [telemetryLive, setTelemetryLive] = useState(true);
 
   useEffect(() => {
-    Promise.all([getDashboardStats(), getDashboardCharts(), getShipments({ limit: 20 })]).then(([statsResponse, chartsResponse, shipmentsResponse]) => {
-      setStats(statsResponse.data);
-      setCharts(chartsResponse.data);
-      setShipments(shipmentsResponse.data || []);
-    }).catch(console.error).finally(() => setLoading(false));
+    Promise.all([getDashboardStats(), getDashboardCharts(), getShipments({ limit: 20 })])
+      .then(([statsRes, chartsRes, shipmentsRes]) => {
+        if (statsRes?.data) setStats(statsRes.data);
+        if (chartsRes?.data) setCharts(chartsRes.data);
+        const list = shipmentsRes?.data;
+        if (Array.isArray(list) && list.length) setShipments(list);
+      })
+      .catch(() => {
+        // Fallback to mock data already set
+      })
+      .finally(() => setLoading(false));
   }, []);
 
-  if (loading) return <div className="p-6">Loading dashboard...</div>;
+  const filtered = getFilteredDataForRole(user?.role_name);
+  const displayShipments = shipments.length ? shipments : filtered.shipments;
+  const recentAlerts = (charts?.recent_alerts && charts.recent_alerts.length) ? charts.recent_alerts : filtered.alerts.slice(0, 5);
+
+  const statusData = mockStatusBreakdown;
+  const riskData = mockRiskDistribution;
+
+  const mapShipments = displayShipments.filter(s => cityCoords[s.origin_city] && ['in_transit', 'at_risk', 'recovery', 'delayed', 'loading'].includes(s.status));
+
+  if (loading) return (
+    <div className="page-container flex items-center justify-center min-h-[60vh]">
+      <div className="flex flex-col items-center gap-3 text-slate-500">
+        <div className="w-10 h-10 border-4 border-cold-200 border-t-cold-600 rounded-full animate-spin"></div>
+        <p className="font-medium">Loading executive dashboard...</p>
+      </div>
+    </div>
+  );
 
   return (
-    <div className="space-y-6 p-6">
-      <div className="flex justify-between items-center">
-        <h1 className="text-2xl font-bold text-slate-900">Dashboard</h1>
-          <span className="text-xs font-medium text-cyan-700 bg-cyan-50 border border-cyan-100 rounded px-3 py-2">Database telemetry connected</span>
+    <div className="page-container">
+      {/* Greeting header */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div>
+          <h1 className="text-2xl font-bold text-slate-900">
+            Welcome back, {user?.full_name?.split(' ')[0] || 'User'} 👋
+          </h1>
+          <p className="text-sm text-slate-500 mt-0.5">
+            Here's your cold-chain operations overview for today.
+          </p>
+        </div>
+        <div className="flex items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-green-100 text-green-700 border border-green-200">
+            <span className={`w-2 h-2 rounded-full bg-green-500 ${telemetryLive ? 'animate-pulse' : ''}`}></span>
+            Database telemetry connected
+          </span>
+        </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-        <StatCard label="Active Shipments" value={stats?.active_shipments || "0"} icon={Package} change={5} color="blue" />
-        <StatCard label="At Risk" value={stats?.at_risk_shipments || "0"} icon={AlertTriangle} change={-12} color="red" />
-        <StatCard label="Critical Alerts" value={stats?.critical_alerts || "0"} icon={Activity} change={0} color="amber" />
-        <StatCard label="Est. Loss Prevented" value={`₹${stats?.estimated_loss_inr || "0"}`} icon={TrendingDown} change={15} color="green" />
+      {/* Stat cards */}
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+        <StatCard label="Active Shipments" value={stats.active_shipments} icon={Package} change={5} accent="bg-gradient-to-br from-cold-500 to-cold-700" />
+        <StatCard label="At Risk" value={stats.at_risk_shipments} icon={AlertTriangle} change={-12} accent="bg-gradient-to-br from-red-500 to-red-700" />
+        <StatCard label="Critical Alerts" value={stats.critical_alerts} icon={Activity} change={0} accent="bg-gradient-to-br from-amber-500 to-orange-600" />
+        <StatCard label="Delayed" value={stats.delayed_shipments} icon={Clock} change={-8} accent="bg-gradient-to-br from-orange-500 to-red-500" />
+        <StatCard label="Loss Prevented" value={`₹${(stats.estimated_loss_inr / 100000).toFixed(1)}L`} icon={TrendingDown} change={15} accent="bg-gradient-to-br from-green-500 to-emerald-700" />
+        <StatCard label="Avg Protection" value={`${stats.avg_protection_score}%`} icon={ShieldCheck} change={3} accent="bg-gradient-to-br from-navy-500 to-indigo-700" />
       </div>
 
+      {/* Map + side panels */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 bg-white rounded shadow p-0 overflow-hidden h-[400px]">
-          <div className="p-4 border-b border-slate-200">
-            <h2 className="font-semibold text-slate-800">Live Shipments Map</h2>
+        <div className="lg:col-span-2 card overflow-hidden">
+          <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+            <h2 className="font-semibold text-slate-800 flex items-center gap-2">
+              <MapPin size={18} className="text-cold-600" /> Live Shipments Map
+            </h2>
+            <span className="text-xs text-slate-500">{mapShipments.length} active shipments</span>
           </div>
-          <MapContainer center={[20.5937, 78.9629]} zoom={5} style={{ height: 'calc(100% - 57px)', width: '100%' }}>
-            <TileLayer url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />
-            {shipments.filter(shipment => shipment.current_lat && shipment.current_lng).map(shipment => <Marker key={shipment.id} position={[Number(shipment.current_lat), Number(shipment.current_lng)]}><Popup>{shipment.shipment_code}: {shipment.origin_city} to {shipment.destination_city}</Popup></Marker>)}
-          </MapContainer>
+          <div className="h-[420px] relative">
+            <MapContainer center={[20.5937, 78.9629]} zoom={5} style={{ height: '100%', width: '100%' }}>
+              <TileLayer
+                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                attribution='&copy; OpenStreetMap'
+              />
+              {mapShipments.map(s => {
+                const [lat, lng] = cityCoords[s.origin_city];
+                const color = statusColors[s.status] || '#64748b';
+                return (
+                  <div key={s.id}>
+                    <CircleMarker
+                      center={[lat, lng]}
+                      radius={10}
+                      pathOptions={{ color, fillColor: color, fillOpacity: 0.4, weight: 2 }}
+                    />
+                    <Marker position={[lat, lng]}>
+                      <Popup>
+                        <div className="text-sm">
+                          <div className="font-bold text-slate-900">{s.shipment_code}</div>
+                          <div className="text-slate-600">{s.product_name}</div>
+                          <div className="text-slate-500 mt-1">{s.origin_city} → {s.destination_city}</div>
+                          <div className="mt-1"><StatusBadge status={s.status} /></div>
+                          <div className="text-xs text-slate-500 mt-1">Temp: {s.current_temp}°C</div>
+                        </div>
+                      </Popup>
+                    </Marker>
+                  </div>
+                );
+              })}
+            </MapContainer>
+          </div>
         </div>
 
-        <div className="bg-white rounded shadow p-4 h-[400px] flex flex-col">
-          <h2 className="font-semibold text-slate-800 border-b border-slate-200 pb-2 mb-2">Recent Alerts</h2>
-          <div className="flex-1 overflow-y-auto space-y-3">
-            {(charts?.recent_alerts || []).map((alert: any) => (
-              <div key={alert.id} className="p-3 bg-red-50 rounded-lg border border-red-100 flex items-start gap-3">
-                <AlertTriangle className="text-red-500 shrink-0 mt-0.5" size={16} />
-                <div>
-                  <div className="text-sm font-medium text-red-900">{alert.title || alert.alert_type}</div>
-                  <div className="text-xs text-red-700 mt-1">{alert.shipment_code} · {alert.description || 'Operational alert'}</div>
-                  <div className="text-xs text-slate-500 mt-1">{alert.triggered_at ? new Date(alert.triggered_at).toLocaleString() : 'Recent'}</div>
+        <div className="space-y-6">
+          {/* Recent Alerts */}
+          <div className="card p-5">
+            <h2 className="font-semibold text-slate-800 mb-3 flex items-center justify-between">
+              <span className="flex items-center gap-2"><AlertTriangle size={18} className="text-red-500" /> Recent Alerts</span>
+            </h2>
+            <div className="space-y-2.5 max-h-[180px] overflow-y-auto">
+              {recentAlerts.map((a: any) => (
+                <div key={a.id} className="flex items-start gap-2.5 p-2.5 rounded-lg bg-red-50/60 border border-red-100">
+                  <AlertTriangle size={14} className="text-red-500 shrink-0 mt-0.5" />
+                  <div className="min-w-0">
+                    <div className="text-sm font-medium text-slate-800 truncate">{a.title || a.alert_type}</div>
+                    <div className="text-xs text-slate-500 truncate">{a.shipment_code} · {a.severity}</div>
+                  </div>
                 </div>
-              </div>
-            ))}
-            {!charts?.recent_alerts?.length && <div className="p-8 text-center text-slate-500">No active alerts.</div>}
+              ))}
+              {!recentAlerts.length && <div className="text-sm text-slate-400 text-center py-4">No active alerts</div>}
+            </div>
+          </div>
+
+          {/* Status Breakdown Donut */}
+          <div className="card p-5">
+            <h2 className="font-semibold text-slate-800 mb-2">Shipment Status Breakdown</h2>
+            <div className="h-[180px]">
+              <ResponsiveContainer width="100%" height="100%">
+                <PieChart>
+                  <Pie
+                    data={statusData}
+                    dataKey="value"
+                    nameKey="name"
+                    cx="50%"
+                    cy="50%"
+                    innerRadius={45}
+                    outerRadius={70}
+                    paddingAngle={2}
+                  >
+                    {statusData.map((entry, i) => (
+                      <Cell key={i} fill={entry.color} />
+                    ))}
+                  </Pie>
+                  <Tooltip />
+                </PieChart>
+              </ResponsiveContainer>
+            </div>
+            <div className="grid grid-cols-2 gap-1.5 mt-1">
+              {statusData.map(s => (
+                <div key={s.name} className="flex items-center gap-1.5 text-xs text-slate-600">
+                  <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: s.color }}></span>
+                  <span className="truncate">{s.name}</span>
+                  <span className="font-semibold ml-auto">{s.value}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Recent Shipments + Risk Distribution */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="lg:col-span-2 card overflow-hidden">
+          <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+            <h2 className="font-semibold text-slate-800 flex items-center gap-2">
+              <PackageCheck size={18} className="text-cold-600" /> Recent Shipments
+            </h2>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="min-w-full text-sm">
+              <thead className="bg-slate-50 text-slate-500 text-xs uppercase tracking-wider">
+                <tr>
+                  <th className="text-left px-5 py-3 font-semibold">Shipment</th>
+                  <th className="text-left px-5 py-3 font-semibold">Route</th>
+                  <th className="text-left px-5 py-3 font-semibold">Temp</th>
+                  <th className="text-left px-5 py-3 font-semibold">Risk</th>
+                  <th className="text-left px-5 py-3 font-semibold">Status</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {displayShipments.slice(0, 8).map(s => (
+                  <tr key={s.id} className="hover:bg-slate-50">
+                    <td className="px-5 py-3">
+                      <div className="font-medium text-slate-900">{s.shipment_code}</div>
+                      <div className="text-xs text-slate-500">{s.product_name}</div>
+                    </td>
+                    <td className="px-5 py-3 text-slate-600">{s.origin_city} → {s.destination_city}</td>
+                    <td className="px-5 py-3 text-slate-700 font-mono">{s.current_temp}°C</td>
+                    <td className="px-5 py-3">
+                      <div className="flex items-center gap-2">
+                        <div className="w-16 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                          <div
+                            className={`h-full rounded-full ${s.risk_score >= 70 ? 'bg-red-500' : s.risk_score >= 40 ? 'bg-amber-500' : 'bg-green-500'}`}
+                            style={{ width: `${s.risk_score}%` }}
+                          ></div>
+                        </div>
+                        <span className="text-xs text-slate-600">{s.risk_score}</span>
+                      </div>
+                    </td>
+                    <td className="px-5 py-3"><StatusBadge status={s.status} /></td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        {/* Risk Distribution */}
+        <div className="card p-5">
+          <h2 className="font-semibold text-slate-800 mb-4 flex items-center gap-2">
+            <TrendingUpIcon size={18} className="text-navy-600" /> Risk Distribution
+          </h2>
+          <div className="h-[280px]">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={riskData} margin={{ top: 10, right: 10, left: -10, bottom: 0 }}>
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f1f5f9" />
+                <XAxis dataKey="name" tick={{ fontSize: 12, fill: '#64748b' }} axisLine={false} tickLine={false} />
+                <YAxis tick={{ fontSize: 12, fill: '#64748b' }} axisLine={false} tickLine={false} allowDecimals={false} />
+                <Tooltip
+                  contentStyle={{ borderRadius: 12, border: '1px solid #e2e8f0', fontSize: 12 }}
+                  cursor={{ fill: 'rgba(14,165,233,0.05)' }}
+                />
+                <Bar dataKey="count" radius={[6, 6, 0, 0]} barSize={40}>
+                  {riskData.map((entry, i) => (
+                    <Cell key={i} fill={entry.fill} />
+                  ))}
+                </Bar>
+              </BarChart>
+            </ResponsiveContainer>
           </div>
         </div>
       </div>

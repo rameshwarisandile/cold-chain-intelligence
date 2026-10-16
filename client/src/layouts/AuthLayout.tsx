@@ -1,4 +1,4 @@
-import { Activity, CircleCheck, Eye, ShieldCheck, Snowflake, Thermometer } from 'lucide-react';
+import { Activity, CircleCheck, Eye, House, ShieldCheck, Snowflake, Thermometer } from 'lucide-react';
 import { Link, Outlet, useLocation } from 'react-router-dom';
 import './AuthLayout.css';
 
@@ -29,7 +29,7 @@ export const AuthLayout = () => {
         </div>
       </section>
       <section className="auth-panel">
-        <div className="auth-panel-top">{isRegister ? <>Already have an account? <Link to="/login">Login →</Link></> : <>Don't have an account? <Link to="/register">Create Account →</Link></>}</div>
+        <div className="auth-panel-top"><Link className="auth-home-link" to="/"><House size={14} /> Back to Home</Link><span>{isRegister ? <>Already have an account? <Link to="/login">Login →</Link></> : <>Don't have an account? <Link to="/register">Create Account →</Link></>}</span></div>
         <div className="auth-card"><div className="auth-tabs"><Link className={!isRegister ? 'active' : ''} to="/login">Login</Link><Link className={isRegister ? 'active' : ''} to="/register">Register</Link></div><div className="auth-logo-center"><Link to="/" className="auth-brand"><span className="auth-brand-mark"><Snowflake size={24} /></span><span><strong>CHILLNET</strong><small>Cold Chain Intelligence Platform</small></span></Link></div><Outlet /></div>
       </section>
     </div>

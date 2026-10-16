@@ -12,7 +12,7 @@ export const RegisterPage: React.FC = () => {
   const [fullName, setFullName] = useState('');
   const [phone, setPhone] = useState('');
   const [organization, setOrganization] = useState('');
-  const [roleId, setRoleId] = useState('4');
+  const [roleName, setRoleName] = useState('Farmers & Suppliers');
   const [roles, setRoles] = useState<any[]>([]);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
@@ -38,7 +38,7 @@ export const RegisterPage: React.FC = () => {
     }
     setSubmitting(true);
     try {
-      await register({ email: email.trim().toLowerCase(), password, full_name: fullName.trim(), phone: phone.trim() || null, organization_id: null, role_id: Number(roleId), organization_name: organization.trim() || null });
+      await register({ email: email.trim().toLowerCase(), password, full_name: fullName.trim(), phone: phone.trim() || null, organization_id: null, role_name: roleName, organization_name: organization.trim() || null });
       navigate('/dashboard', { replace: true });
     } catch (error: any) {
       const message = error?.response?.data?.message || (error?.request ? 'Backend is unavailable. Start the server on port 3001.' : error?.message) || 'Unable to register';
@@ -55,7 +55,7 @@ export const RegisterPage: React.FC = () => {
       <label className="auth-field"><Mail /><input type="email" required placeholder="Email address" value={email} onChange={e => setEmail(e.target.value)} /></label>
       <label className="auth-field"><Phone /><input placeholder="Phone number" value={phone} onChange={e => setPhone(e.target.value)} /></label>
       <label className="auth-field"><Building2 /><input placeholder="Organization" value={organization} onChange={e => setOrganization(e.target.value)} /></label>
-      <label className="auth-field full"><UserRound /><select value={roleId} onChange={e => setRoleId(e.target.value)}>{(roles.length ? roles.filter(role => role.name !== 'Admin') : [{ id: 2, name: 'Logistics Manager' }, { id: 3, name: 'Fleet Manager' }, { id: 4, name: 'Driver' }, { id: 5, name: 'Warehouse Manager' }, { id: 6, name: 'Supplier' }, { id: 7, name: 'Receiver' }]).map(role => <option key={role.id} value={role.id}>{role.name}</option>)}</select></label>
+      <label className="auth-field full"><UserRound /><select value={roleName} onChange={e => setRoleName(e.target.value)}>{(roles.length ? roles : [{ name: 'Farmers & Suppliers' }, { name: 'Transporters & Drivers' }, { name: 'Cold Storage & Warehouse Operators' }, { name: 'Logistics & Distribution Companies' }, { name: 'Pharmaceutical Companies' }, { name: 'Food & Beverage Companies' }, { name: 'Retailers & Supermarkets / Receivers' }, { name: 'Quality Control / Quality Assurance Teams' }, { name: 'Insurance Companies & Claims Teams' }, { name: 'Management & Supply Chain Managers' }]).map(role => <option key={role.name} value={role.name}>{role.name}</option>)}</select></label>
       <label className="auth-field"><LockKeyhole /><input type={showPassword ? 'text' : 'password'} required placeholder="Password" value={password} onChange={e => setPassword(e.target.value)} /><button type="button" onClick={() => setShowPassword(!showPassword)} aria-label="Show password">{showPassword ? <EyeOff size={16} /> : <Eye size={16} />}</button></label>
       <label className="auth-field"><LockKeyhole /><input type={showConfirm ? 'text' : 'password'} required placeholder="Confirm password" value={confirmPassword} onChange={e => setConfirmPassword(e.target.value)} /><button type="button" onClick={() => setShowConfirm(!showConfirm)} aria-label="Show confirm password">{showConfirm ? <EyeOff size={16} /> : <Eye size={16} />}</button></label>
       <div className="auth-role-note full"><strong>Role Access</strong><br />Your role determines which features and data you can access in the platform.</div>

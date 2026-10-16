@@ -1,4 +1,4 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { Plus, Search, RefreshCw, SlidersHorizontal, Eye } from 'lucide-react';
 import { StatusBadge } from '../../components/common/StatusBadge';
@@ -6,8 +6,9 @@ import { getShipments } from '../../services/shipmentService';
 
 export default function ShipmentListPage() {
   const navigate = useNavigate();
+  const location = useLocation();
   const [shipments, setShipments] = useState<any[]>([]);
-  const [search, setSearch] = useState('');
+  const [search, setSearch] = useState(() => new URLSearchParams(location.search).get('search') || '');
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [status, setStatus] = useState('');

@@ -3,8 +3,28 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import pool from '../config/database';
 
+const businessRoles = [
+  { name: 'Farmers & Suppliers', description: 'Ship perishable agricultural products', permissions: ['own_shipments', 'monitoring'] },
+  { name: 'Transporters & Drivers', description: 'Transport goods safely and respond to transit alerts', permissions: ['own_shipments', 'monitoring', 'actions', 'handover'] },
+  { name: 'Cold Storage & Warehouse Operators', description: 'Manage temperature-controlled storage and handovers', permissions: ['handover', 'evidence', 'monitoring'] },
+  { name: 'Logistics & Distribution Companies', description: 'Coordinate complete shipment movement and delivery', permissions: ['shipments', 'monitoring', 'alerts', 'incidents', 'reports', 'analytics'] },
+  { name: 'Pharmaceutical Companies', description: 'Move medicines, vaccines and temperature-sensitive products', permissions: ['own_shipments', 'monitoring', 'evidence'] },
+  { name: 'Food & Beverage Companies', description: 'Ship dairy, seafood, frozen food and other perishables', permissions: ['own_shipments', 'monitoring', 'evidence'] },
+  { name: 'Retailers & Supermarkets / Receivers', description: 'Receive and verify the condition of delivered goods', permissions: ['handover', 'own_shipments', 'evidence'] },
+  { name: 'Quality Control / Quality Assurance Teams', description: 'Verify shipment condition and compliance', permissions: ['monitoring', 'evidence', 'reports'] },
+  { name: 'Insurance Companies & Claims Teams', description: 'Assess damage, loss and shipment claims', permissions: ['evidence', 'reports', 'incidents'] },
+  { name: 'Management & Supply Chain Managers', description: 'Monitor performance, risks, incidents and loss trends', permissions: ['shipments', 'monitoring', 'alerts', 'incidents', 'reports', 'analytics'] },
+];
+
+const ensureBusinessRoles = async () => {
+  for (const role of businessRoles) {
+    await pool.execute('INSERT IGNORE INTO roles (name, description, permissions) VALUES (?, ?, ?)', [role.name, role.description, JSON.stringify(role.permissions)]);
+  }
+};
+
 export const register = async (req: Request, res: Response, next: NextFunction) => {
   try {
+    await ensureBusinessRoles();
     const { phone, password, organization_id, organization_name } = req.body;
     const fullName = String(req.body.full_name || '').trim();
     const email = String(req.body.email || '').trim().toLowerCase();
@@ -104,7 +124,10 @@ export const resetPassword = async (req: Request, res: Response, next: NextFunct
 
 export const getRoles = async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const [rows] = await pool.execute('SELECT id, name FROM roles');
+    await ensureBusinessRoles();
+    const roleNames = businessRoles.map(role => role.name);
+    const placeholders = roleNames.map(() => '?').join(', ');
+    const [rows] = await pool.execute(`SELECT id, name, description FROM roles WHERE name IN (${placeholders}) ORDER BY id`, roleNames);
     res.json({ success: true, data: rows });
   } catch (error) { next(error); }
 };
