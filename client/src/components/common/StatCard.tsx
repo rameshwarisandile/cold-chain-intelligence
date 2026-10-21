@@ -3,7 +3,7 @@ import React from 'react';
 interface StatCardProps {
   label: string;
   value: string | number;
-  icon: React.ComponentType<{ className?: string }>;
+  icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
   change?: string | number;
   color?: string;
 }
@@ -12,18 +12,18 @@ export const StatCard: React.FC<StatCardProps> = ({ label, value, icon, change, 
   const Icon = icon;
 
   return (
-    <div className="bg-white rounded-lg shadow p-5 flex items-center justify-between">
-      <div>
-        <p className="text-sm font-medium text-gray-500 truncate">{label}</p>
-        <p className={`mt-1 text-3xl font-semibold ${color}`}>{value}</p>
+    <div className="card flex items-center justify-between gap-4 p-5">
+      <div className="min-w-0">
+        <p className="truncate text-xs font-semibold uppercase tracking-wide text-slate-500">{label}</p>
+        <p className={`mt-1 text-2xl font-semibold tracking-tight ${color}`}>{value}</p>
         {change && (
-          <p className="mt-1 text-sm font-medium text-green-600">
+          <p className="mt-1 text-sm font-medium text-emerald-700">
             {change}
           </p>
         )}
       </div>
-      <div className="p-3 bg-gray-50 rounded-full">
-        <Icon className="w-6 h-6" />
+      <div className="icon-tile rounded-lg p-3">
+        <Icon className="h-5 w-5" strokeWidth={1.8} />
       </div>
     </div>
   );

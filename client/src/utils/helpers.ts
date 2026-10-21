@@ -8,26 +8,23 @@ export const formatHumidity = (v: number) => `${v.toFixed(1)}%`;
 
 export const getStatusColor = (status: string) => {
   const map: Record<string, string> = {
-    created: 'bg-slate-100 text-slate-800', loading: 'bg-blue-100 text-blue-800',
-    in_transit: 'bg-cold-100 text-cold-800', at_risk: 'bg-red-100 text-red-800',
-    recovery: 'bg-amber-100 text-amber-800', delayed: 'bg-orange-100 text-orange-800',
-    delivered: 'bg-green-100 text-green-800', closed: 'bg-gray-100 text-gray-600',
-    new: 'bg-red-100 text-red-800', acknowledged: 'bg-amber-100 text-amber-800',
-    in_progress: 'bg-blue-100 text-blue-800', resolved: 'bg-green-100 text-green-800',
-    dismissed: 'bg-gray-100 text-gray-600', open: 'bg-red-100 text-red-800',
+    created: 'bg-slate-100 text-slate-700', loading: 'bg-cyan-50 text-cyan-800',
+    in_transit: 'bg-cold-100 text-cold-800', at_risk: 'bg-rose-50 text-rose-800',
+    recovery: 'bg-teal-50 text-teal-800', delayed: 'bg-amber-50 text-amber-800',
+    delivered: 'bg-emerald-50 text-emerald-800', closed: 'bg-slate-100 text-slate-600',
+    new: 'bg-rose-50 text-rose-800', acknowledged: 'bg-amber-50 text-amber-800',
+    in_progress: 'bg-cyan-50 text-cyan-800', resolved: 'bg-emerald-50 text-emerald-800',
+    dismissed: 'bg-slate-100 text-slate-600', open: 'bg-rose-50 text-rose-800',
     investigating: 'bg-amber-100 text-amber-800',
-    low: 'bg-green-100 text-green-800', medium: 'bg-amber-100 text-amber-800',
-    high: 'bg-orange-100 text-orange-800', critical: 'bg-red-100 text-red-800',
-    trusted: 'bg-green-100 text-green-800', review: 'bg-amber-100 text-amber-800',
-    suspicious: 'bg-red-100 text-red-800'
+    low: 'bg-emerald-50 text-emerald-800', medium: 'bg-amber-50 text-amber-800',
+    high: 'bg-orange-50 text-orange-800', critical: 'bg-rose-50 text-rose-800',
+    trusted: 'bg-emerald-50 text-emerald-800', review: 'bg-amber-50 text-amber-800',
+    suspicious: 'bg-rose-50 text-rose-800'
   };
   return map[status] || 'bg-gray-100 text-gray-800';
 };
 
-export const getSeverityIcon = (severity: string) => {
-  const map: Record<string, string> = { low: '🟢', medium: '🟡', high: '🟠', critical: '🔴' };
-  return map[severity] || '⚪';
-};
+
 
 export const getRiskColor = (score: number) => {
   if (score >= 80) return 'text-green-600';

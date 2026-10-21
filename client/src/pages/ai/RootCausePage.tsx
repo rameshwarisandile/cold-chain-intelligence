@@ -133,14 +133,14 @@ export default function RootCausePage() {
   return (
     <div className="page-container">
       {/* Disclaimer banner */}
-      <div className="card p-5 bg-gradient-to-r from-slate-900 via-navy-900 to-slate-900 border-slate-700 text-white">
+      <div className="card flex items-start gap-3 border-slate-200 bg-white p-5">
         <div className="flex items-start gap-3">
-          <div className="p-2 rounded-lg bg-amber-500/20 border border-amber-500/30">
-            <Info className="w-5 h-5 text-amber-400" />
+          <div className="rounded-lg border border-amber-200 bg-amber-50 p-2">
+            <Info className="h-5 w-5 text-amber-700" />
           </div>
           <div>
-            <h3 className="font-bold text-base">ANALYSIS DISCLAIMER</h3>
-            <p className="text-slate-300 text-sm mt-0.5">
+            <h3 className="text-sm font-semibold text-slate-900">Analysis note</h3>
+            <p className="mt-0.5 text-sm text-slate-600">
               Causes shown are AI-generated correlations based on sensor data patterns. Manually verify before taking corrective action.
             </p>
           </div>

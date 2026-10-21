@@ -28,7 +28,7 @@ export default function ShipmentListPage() {
   const formatEta = (value?: string) => value ? new Date(value).toLocaleString([], { day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit' }) : 'Not scheduled';
 
   return (
-    <div className="space-y-6">
+    <div className="page-container">
       <div className="flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-end">
         <div><p className="text-xs font-semibold tracking-widest text-cold-700 uppercase">Operations / Cold chain</p><h1 className="text-3xl font-bold text-slate-900 mt-1">Shipments</h1><p className="text-sm text-slate-500 mt-1">Manage, monitor and protect temperature-sensitive shipments across their complete logistics journey.</p></div>
         <Link to="/shipments/create" className="btn-primary flex items-center gap-2"><Plus size={16} /> Create Shipment</Link>

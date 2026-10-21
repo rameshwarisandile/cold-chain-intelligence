@@ -142,14 +142,14 @@ export default function WhatIfPage() {
 
   return (
     <div className="page-container">
-      <div className="card p-5 bg-gradient-to-r from-slate-900 via-navy-900 to-slate-900 border-slate-700 text-white">
+      <div className="card flex items-start gap-3 p-5">
         <div className="flex items-start gap-3">
-          <div className="p-2 rounded-lg bg-amber-500/20 border border-amber-500/30">
-            <AlertTriangle className="w-5 h-5 text-amber-400" />
+          <div className="rounded-lg border border-amber-200 bg-amber-50 p-2">
+            <AlertTriangle className="h-5 w-5 text-amber-700" />
           </div>
           <div>
-            <h3 className="font-bold text-base">SIMULATION ESTIMATE</h3>
-            <p className="text-slate-300 text-sm mt-0.5">
+            <h3 className="text-sm font-semibold text-slate-900">Simulation estimate</h3>
+            <p className="mt-0.5 text-sm text-slate-600">
               These results are scenario-based calculations for planning purposes only. Not a validated scientific prediction.
             </p>
           </div>
@@ -232,7 +232,7 @@ export default function WhatIfPage() {
           <button
             onClick={handleSimulate}
             disabled={loading}
-            className="w-full mt-8 bg-gradient-to-r from-cold-600 to-navy-600 hover:from-cold-700 hover:to-navy-700 text-white py-3 rounded-xl flex justify-center items-center font-semibold transition-all shadow-lg shadow-cold-500/30 disabled:opacity-50"
+            className="btn-primary mt-8 w-full disabled:opacity-50"
           >
             <Zap className={`w-5 h-5 mr-2 ${loading ? 'animate-pulse' : ''}`} />
             {loading ? 'Running…' : 'Run Simulation'}

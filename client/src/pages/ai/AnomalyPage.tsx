@@ -110,17 +110,17 @@ export default function AnomalyPage() {
   return (
     <div className="page-container">
       {/* AI banner */}
-      <div className="card p-5 bg-gradient-to-r from-slate-900 via-navy-900 to-slate-900 border-slate-700 text-white">
+      <div className="card flex items-start gap-4 border-slate-200 bg-white p-5">
         <div className="flex items-start gap-4">
-          <div className="p-3 rounded-xl bg-cold-500/20 border border-cold-500/30">
-            <ShieldAlert className="w-7 h-7 text-cold-400" />
+          <div className="rounded-lg border border-cold-100 bg-cold-50 p-3">
+            <ShieldAlert className="h-6 w-6 text-cold-700" />
           </div>
           <div>
-            <h2 className="font-bold text-lg flex items-center gap-2">
+            <h2 className="flex items-center gap-2 text-lg font-semibold text-slate-900">
               AI Anomaly Detection Engine
-              <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-cold-500/30 text-cold-200 uppercase tracking-wide">Z-Score Model</span>
+              <span className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-500">Z-Score Model</span>
             </h2>
-            <p className="text-sm text-slate-300 mt-1">
+            <p className="mt-1 text-sm text-slate-500">
               Statistical anomaly detection on live telemetry streams. Results are model-based estimates — verify before action.
             </p>
           </div>
@@ -159,13 +159,14 @@ export default function AnomalyPage() {
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
         {statCards.map(card => {
           const Icon = card.icon;
+          const tone = card.label === 'Critical' ? 'text-rose-700 bg-rose-50 border-rose-100' : card.label === 'High' ? 'text-orange-700 bg-orange-50 border-orange-100' : card.label === 'Medium' ? 'text-amber-700 bg-amber-50 border-amber-100' : card.label === 'Low' ? 'text-emerald-700 bg-emerald-50 border-emerald-100' : 'text-slate-700 bg-slate-50 border-slate-200';
           return (
-            <div key={card.label} className={`card p-4 bg-gradient-to-br ${card.color} text-white border-0`}>
+            <div key={card.label} className="card p-4">
               <div className="flex items-center justify-between">
-                <Icon size={22} className="text-white/80" />
+                <span className={`rounded-lg border p-2 ${tone}`}><Icon size={17}/></span>
               </div>
-              <div className="mt-3 text-3xl font-bold">{card.value}</div>
-              <div className="text-xs font-medium text-white/70 uppercase tracking-wide mt-0.5">{card.label}</div>
+              <div className="mt-3 text-2xl font-semibold text-slate-900">{card.value}</div>
+              <div className="mt-0.5 text-xs font-medium uppercase tracking-wide text-slate-500">{card.label}</div>
             </div>
           );
         })}

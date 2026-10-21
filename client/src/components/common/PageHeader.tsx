@@ -3,7 +3,7 @@ import React from 'react';
 interface PageHeaderProps {
   title: string;
   subtitle?: string;
-  icon?: React.ComponentType<{ className?: string }>;
+  icon?: React.ComponentType<{ className?: string; strokeWidth?: number }>;
   actions?: React.ReactNode;
   statusChip?: { label: string; color?: 'green' | 'amber' | 'red' | 'blue' | 'indigo' | 'cold' };
 }
@@ -19,19 +19,20 @@ const chipColors: Record<string, string> = {
 
 export const PageHeader: React.FC<PageHeaderProps> = ({ title, subtitle, icon: Icon, actions, statusChip }) => {
   return (
-    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+    <div className="flex flex-col gap-4 border-b border-slate-200/80 pb-5 sm:flex-row sm:items-end sm:justify-between">
       <div className="flex items-start gap-3">
         {Icon && (
-          <div className="p-2.5 rounded-xl bg-gradient-to-br from-cold-500 to-navy-600 text-white shadow-md shadow-cold-500/30">
-            <Icon className="w-6 h-6" />
+          <div className="icon-tile mt-0.5 rounded-lg p-2.5">
+            <Icon className="h-5 w-5" strokeWidth={1.8} />
           </div>
         )}
-        <div>
-          <h1 className="text-2xl font-bold text-slate-900 tracking-tight">{title}</h1>
-          {subtitle && <p className="text-sm text-slate-500 mt-0.5">{subtitle}</p>}
+        <div className="min-w-0">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-slate-400">CHILLNET / Operations</p>
+          <h1 className="mt-1 text-2xl font-semibold tracking-tight text-slate-950">{title}</h1>
+          {subtitle && <p className="mt-1 max-w-3xl text-sm leading-5 text-slate-500">{subtitle}</p>}
         </div>
       </div>
-      <div className="flex items-center gap-3 flex-wrap">
+      <div className="flex shrink-0 flex-wrap items-center gap-2">
         {statusChip && (
           <span className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold border ${chipColors[statusChip.color || 'cold']}`}>
             <span className="w-1.5 h-1.5 rounded-full bg-current animate-pulse"></span>

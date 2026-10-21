@@ -3,10 +3,10 @@ import { Bell, Lock, Globe } from 'lucide-react';
 
 export default function SettingsPage() {
   return (
-    <div className="p-6 max-w-4xl mx-auto space-y-6">
-      <h1 className="text-2xl font-bold text-gray-900">Settings</h1>
+    <div className="page-container max-w-4xl">
+      <div><p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">Account / Preferences</p><h1 className="mt-1 text-2xl font-semibold text-slate-950">Settings</h1><p className="mt-1 text-sm text-slate-500">Review notification, regional and account security preferences.</p></div>
       
-      <div className="bg-white rounded-lg shadow divide-y">
+      <div className="card divide-y divide-slate-100 overflow-hidden">
         <div className="p-6 flex items-start space-x-4">
           <Bell className="w-6 h-6 text-gray-400 mt-1" />
           <div className="flex-1">
@@ -42,7 +42,7 @@ export default function SettingsPage() {
           <div className="flex-1">
             <h3 className="text-lg font-medium">Security</h3>
             <p className="text-gray-500 text-sm mb-4">Update your password and security settings.</p>
-            <button className="border border-gray-300 text-gray-700 px-4 py-2 rounded hover:bg-gray-50">
+              <button className="btn-secondary">
               Change Password
             </button>
           </div>

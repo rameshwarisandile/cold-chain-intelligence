@@ -1,5 +1,6 @@
 import { Router } from 'express';
 import { authenticate } from '../middleware/auth';
+import { requireFeatureAccess } from '../middleware/featureAccess';
 import * as authCtrl from '../controllers/authController';
 import * as shipCtrl from '../controllers/shipmentController';
 import * as monCtrl from '../controllers/monitoringController';
@@ -28,12 +29,12 @@ import * as predictionCtrl from '../controllers/predictionController';
 const router = Router();
 
 // Dataset-backed cold-chain intelligence
-router.get('/datasets/overview', authenticate, datasetCtrl.getDatasetOverview);
-router.get('/datasets/facilities', authenticate, datasetCtrl.getFacilities);
-router.get('/datasets/routes', authenticate, datasetCtrl.getRoutes);
-router.get('/predictions/temperature/model', authenticate, predictionCtrl.getModelReport);
-router.post('/predictions/temperature', authenticate, predictionCtrl.predictTemperature);
-router.post('/predictions/exposure', authenticate, predictionCtrl.predictExposure);
+router.get('/datasets/overview', authenticate, requireFeatureAccess, datasetCtrl.getDatasetOverview);
+router.get('/datasets/facilities', authenticate, requireFeatureAccess, datasetCtrl.getFacilities);
+router.get('/datasets/routes', authenticate, requireFeatureAccess, datasetCtrl.getRoutes);
+router.get('/predictions/temperature/model', authenticate, requireFeatureAccess, predictionCtrl.getModelReport);
+router.post('/predictions/temperature', authenticate, requireFeatureAccess, predictionCtrl.predictTemperature);
+router.post('/predictions/exposure', authenticate, requireFeatureAccess, predictionCtrl.predictExposure);
 
 // Auth
 router.post('/auth/register', authCtrl.register);
@@ -44,6 +45,9 @@ router.post('/auth/change-password', authenticate, authCtrl.changePassword);
 router.post('/auth/forgot-password', authCtrl.forgotPassword);
 router.post('/auth/reset-password', authCtrl.resetPassword);
 router.get('/auth/roles', authCtrl.getRoles);
+
+// All operational APIs below this point require both authentication and a role grant.
+router.use(authenticate, requireFeatureAccess);
 
 // Dashboard
 router.get('/dashboard/stats', authenticate, dashboardCtrl.getDashboardStats);

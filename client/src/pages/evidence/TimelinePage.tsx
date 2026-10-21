@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import {
   MapContainer, TileLayer, Marker, Popup, Polyline, CircleMarker,
 } from 'react-leaflet';
@@ -392,35 +393,38 @@ const TimelinePage = () => {
 
       {/* Add Event modal */}
       {showModal && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
-          <div className="bg-white rounded-2xl shadow-xl w-full max-w-md">
-            <div className="flex justify-between items-center p-4 border-b">
-              <h2 className="text-lg font-bold">Add Manual Event</h2>
-              <button onClick={() => setShowModal(false)} className="text-slate-400 hover:text-slate-600">
-                <X size={18} />
-              </button>
-            </div>
-            <form onSubmit={addEvent} className="p-4 space-y-4">
-              <input type="hidden" name="type" value="manual" />
-              <div>
-                <label className="block text-sm font-medium text-slate-700">Title</label>
-                <input name="title" required className="input mt-1" />
+        createPortal(
+          <div className="fixed inset-0 z-[1000] flex items-start justify-center overflow-y-auto bg-slate-950/55 p-3 backdrop-blur-[2px] sm:items-center sm:p-6" onMouseDown={event => { if (event.target === event.currentTarget) setShowModal(false); }}>
+            <section role="dialog" aria-modal="true" aria-labelledby="timeline-event-title" className="my-auto flex max-h-[calc(100dvh-1.5rem)] w-full max-w-lg flex-col overflow-hidden rounded-2xl border border-cyan-100 bg-white shadow-[0_24px_80px_rgba(9,36,57,0.3)] sm:max-h-[calc(100dvh-3rem)]">
+              <div className="flex shrink-0 items-center justify-between border-b border-slate-200 bg-[#102a43] px-5 py-4 text-white sm:px-6">
+                <div><p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-cyan-200">Shipment timeline</p><h2 id="timeline-event-title" className="mt-1 text-lg font-semibold">Add manual event</h2></div>
+                <button type="button" onClick={() => setShowModal(false)} aria-label="Close dialog" className="rounded-lg p-2 text-slate-300 transition-colors hover:bg-white/10 hover:text-white">
+                  <X size={18} />
+                </button>
               </div>
-              <div>
-                <label className="block text-sm font-medium text-slate-700">Description</label>
-                <textarea name="description" required rows={3} className="input mt-1"></textarea>
-              </div>
-              <div>
-                <label className="block text-sm font-medium text-slate-700">Timestamp</label>
-                <input type="datetime-local" name="timestamp" defaultValue={new Date().toISOString().slice(0, 16)} required className="input mt-1" />
-              </div>
-              <div className="pt-2 flex justify-end gap-2">
-                <button type="button" onClick={() => setShowModal(false)} className="btn-secondary">Cancel</button>
-                <button type="submit" className="btn-primary">Add Event</button>
-              </div>
-            </form>
-          </div>
-        </div>
+              <form onSubmit={addEvent} className="min-h-0 space-y-4 overflow-y-auto p-5 sm:p-6">
+                <input type="hidden" name="type" value="manual" />
+                <div>
+                  <label className="block text-sm font-medium text-slate-700">Title</label>
+                  <input name="title" required className="input mt-1" />
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-slate-700">Description</label>
+                  <textarea name="description" required rows={3} className="input mt-1"></textarea>
+                </div>
+                <div>
+                  <label className="block text-sm font-medium text-slate-700">Timestamp</label>
+                  <input type="datetime-local" name="timestamp" defaultValue={new Date().toISOString().slice(0, 16)} required className="input mt-1" />
+                </div>
+                <div className="flex justify-end gap-2 border-t border-slate-100 pt-4">
+                  <button type="button" onClick={() => setShowModal(false)} className="btn-secondary">Cancel</button>
+                  <button type="submit" className="btn-primary">Add event</button>
+                </div>
+              </form>
+            </section>
+          </div>,
+          document.body
+        )
       )}
     </div>
   );

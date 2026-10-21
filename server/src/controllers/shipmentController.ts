@@ -9,6 +9,17 @@ export const getShipments = async (req: AuthRequest, res: Response, next: NextFu
     
     let where = 'WHERE 1=1';
     const params: any[] = [];
+    const [roleRows] = await pool.execute('SELECT r.name FROM users u JOIN roles r ON r.id = u.role_id WHERE u.id = ?', [req.user!.userId]) as any;
+    const role = String(roleRows[0]?.name || '').toLowerCase();
+    if (role.includes('driver') || role.includes('transporter')) {
+      where += ' AND s.driver_id = ?'; params.push(req.user!.userId);
+    } else if (role.includes('supplier') || role.includes('farmer') || role.includes('pharmaceutical') || role.includes('food & beverage')) {
+      where += ' AND (s.supplier_id = ? OR s.created_by = ?)'; params.push(req.user!.userId, req.user!.userId);
+    } else if (role.includes('receiver') || role.includes('retailer')) {
+      where += ' AND (s.receiver_id = ? OR EXISTS (SELECT 1 FROM handovers h WHERE h.shipment_id = s.id AND h.to_user_id = ?))'; params.push(req.user!.userId, req.user!.userId);
+    } else if (role.includes('warehouse') || role.includes('cold storage')) {
+      where += ' AND EXISTS (SELECT 1 FROM handovers h WHERE h.shipment_id = s.id AND (h.from_user_id = ? OR h.to_user_id = ?))'; params.push(req.user!.userId, req.user!.userId);
+    }
     
     if (status) { where += ' AND s.status = ?'; params.push(status); }
     if (search) { where += ' AND (s.shipment_code LIKE ? OR s.product_name LIKE ?)'; params.push(`%${search}%`, `%${search}%`); }
@@ -113,6 +124,14 @@ export const updateTransportLeg = async (req: AuthRequest, res: Response, next: 
 
 export const getShipmentById = async (req: AuthRequest, res: Response, next: NextFunction) => {
   try {
+    const [roleRows] = await pool.execute('SELECT r.name FROM users u JOIN roles r ON r.id = u.role_id WHERE u.id = ?', [req.user!.userId]) as any;
+    const role = String(roleRows[0]?.name || '').toLowerCase();
+    let accessClause = '';
+    const accessParams: any[] = [];
+    if (role.includes('driver') || role.includes('transporter')) { accessClause = ' AND s.driver_id = ?'; accessParams.push(req.user!.userId); }
+    else if (role.includes('supplier') || role.includes('farmer') || role.includes('pharmaceutical') || role.includes('food & beverage')) { accessClause = ' AND (s.supplier_id = ? OR s.created_by = ?)'; accessParams.push(req.user!.userId, req.user!.userId); }
+    else if (role.includes('receiver') || role.includes('retailer')) { accessClause = ' AND (s.receiver_id = ? OR EXISTS (SELECT 1 FROM handovers h WHERE h.shipment_id = s.id AND h.to_user_id = ?))'; accessParams.push(req.user!.userId, req.user!.userId); }
+    else if (role.includes('warehouse') || role.includes('cold storage')) { accessClause = ' AND EXISTS (SELECT 1 FROM handovers h WHERE h.shipment_id = s.id AND (h.from_user_id = ? OR h.to_user_id = ?))'; accessParams.push(req.user!.userId, req.user!.userId); }
     const [rows] = await pool.execute(
       `SELECT s.*, pc.name as category_name, v.vehicle_number,
        u1.full_name as driver_name, u2.full_name as manager_name,
@@ -123,8 +142,8 @@ export const getShipmentById = async (req: AuthRequest, res: Response, next: Nex
        LEFT JOIN users u1 ON s.driver_id = u1.id
        LEFT JOIN users u2 ON s.manager_id = u2.id
        LEFT JOIN users u3 ON s.supplier_id = u3.id
-       WHERE s.id = ?`,
-      [req.params.id]
+       WHERE s.id = ?${accessClause}`,
+      [req.params.id, ...accessParams]
     ) as any;
     if (!rows.length) return res.status(404).json({ success: false, message: 'Shipment not found' });
     res.json({ success: true, data: rows[0] });

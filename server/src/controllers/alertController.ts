@@ -9,6 +9,19 @@ export const getAlerts = async (req: AuthRequest, res: Response, next: NextFunct
     
     let where = 'WHERE 1=1';
     const params: any[] = [];
+    const [roleRows] = await pool.execute('SELECT r.name FROM users u JOIN roles r ON r.id = u.role_id WHERE u.id = ?', [req.user!.userId]) as any;
+    const role = String(roleRows[0]?.name || '').toLowerCase();
+    if (role.includes('driver') || role.includes('transporter')) {
+      where += ' AND s.driver_id = ?'; params.push(req.user!.userId);
+    } else if (role.includes('supplier') || role.includes('farmer') || role.includes('pharmaceutical') || role.includes('food & beverage')) {
+      where += ' AND (s.supplier_id = ? OR s.created_by = ?)'; params.push(req.user!.userId, req.user!.userId);
+    } else if (role.includes('receiver') || role.includes('retailer')) {
+      where += ' AND (s.receiver_id = ? OR EXISTS (SELECT 1 FROM handovers h WHERE h.shipment_id = s.id AND h.to_user_id = ?))'; params.push(req.user!.userId, req.user!.userId);
+    } else if (role.includes('warehouse') || role.includes('cold storage')) {
+      where += ' AND EXISTS (SELECT 1 FROM handovers h WHERE h.shipment_id = s.id AND (h.from_user_id = ? OR h.to_user_id = ?))'; params.push(req.user!.userId, req.user!.userId);
+    } else if (role.includes('insurance')) {
+      where += ' AND a.severity IN ("critical", "high")';
+    }
     
     if (status) { where += ' AND a.status = ?'; params.push(status); }
     if (severity) { where += ' AND a.severity = ?'; params.push(severity); }
@@ -23,7 +36,7 @@ export const getAlerts = async (req: AuthRequest, res: Response, next: NextFunct
       [...params, Number(limit), offset]
     );
     
-    const [[{ total }]] = await pool.execute(`SELECT COUNT(*) as total FROM alerts a ${where}`, params) as any;
+    const [[{ total }]] = await pool.execute(`SELECT COUNT(*) as total FROM alerts a JOIN shipments s ON s.id = a.shipment_id ${where}`, params) as any;
     
     res.json({ success: true, data: rows, pagination: { total, page: Number(page), limit: Number(limit), pages: Math.ceil(total / Number(limit)) } });
   } catch (error) { next(error); }

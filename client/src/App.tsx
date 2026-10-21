@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, Navigate, Outlet, useLocation } from 'react-router-dom';
 import { useAuth, AuthProvider } from './contexts/AuthContext';
 import { AuthLayout } from './layouts/AuthLayout';
 import { LoginPage } from './pages/auth/LoginPage';
@@ -43,12 +43,21 @@ import ProfilePage from './pages/ProfilePage';
 import SettingsPage from './pages/SettingsPage';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
+import { canAccessPath } from './utils/roleAccess';
 
 function ProtectedRoute() {
   const { isAuthenticated, isLoading } = useAuth();
   const location = useLocation();
   if (isLoading) return <div className="p-6 text-center">Loading...</div>;
   return isAuthenticated ? <AppLayout /> : <Navigate to="/login" replace state={{ from: location }} />;
+}
+
+function RoleAccessRoute() {
+  const { user } = useAuth();
+  const location = useLocation();
+  return canAccessPath(user, location.pathname)
+    ? <Outlet />
+    : <Navigate to="/dashboard" replace />;
 }
 
 function App() {
@@ -65,6 +74,7 @@ function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route element={<ProtectedRoute />}>
+          <Route element={<RoleAccessRoute />}>
           <Route path="dashboard" element={<DashboardPage />} />
           <Route path="shipments" element={<ShipmentListPage />} />
           <Route path="shipments/create" element={<ShipmentCreatePage />} />
@@ -98,6 +108,7 @@ function App() {
           
           <Route path="profile" element={<ProfilePage />} />
           <Route path="settings" element={<SettingsPage />} />
+          </Route>
           </Route>
         </Routes>
       </BrowserRouter>
