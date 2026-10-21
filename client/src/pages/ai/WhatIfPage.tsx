@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useMemo, useState, type ComponentType } from 'react';
 import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend, Cell,
 } from 'recharts';
@@ -15,6 +15,15 @@ interface Params {
   delayHours: number;
   doorOpenMinutes: number;
   reeferEfficiency: number;
+}
+
+interface SimResults {
+  currentRisk: number;
+  simulatedRisk: number;
+  recoveryTime: string;
+  affectedQuantity: number;
+  lossExposure: number;
+  chartData: { name: string; Current: number; Simulated: number }[];
 }
 
 const PRESETS: Record<string, Params> = {
@@ -38,6 +47,13 @@ const getRiskBg = (score: number) => {
   return 'bg-green-50 border-green-200';
 };
 
+const getRiskLabel = (score: number) => {
+  if (score >= 80) return { text: 'Critical Risk', cls: 'bg-red-100 text-red-700' };
+  if (score >= 60) return { text: 'High Risk', cls: 'bg-orange-100 text-orange-700' };
+  if (score >= 40) return { text: 'Medium Risk', cls: 'bg-amber-100 text-amber-700' };
+  return { text: 'Low Risk', cls: 'bg-green-100 text-green-700' };
+};
+
 interface SliderConfig {
   key: keyof Params;
   label: string;
@@ -45,27 +61,31 @@ interface SliderConfig {
   max: number;
   step: number;
   unit: string;
-  icon: React.ComponentType<{ className?: string }>;
-  accent: string;
+  icon: ComponentType<{ className?: string }>;
 }
 
 const SLIDERS: SliderConfig[] = [
-  { key: 'tempIncrease', label: 'Temperature Increase', min: 0, max: 10, step: 0.5, unit: '°C', icon: Thermometer, accent: 'accent-red-500' },
-  { key: 'delayHours', label: 'Delay Duration', min: 0, max: 48, step: 1, unit: 'hrs', icon: Timer, accent: 'accent-amber-500' },
-  { key: 'doorOpenMinutes', label: 'Door Open', min: 0, max: 60, step: 5, unit: 'min', icon: DoorOpen, accent: 'accent-orange-500' },
-  { key: 'reeferEfficiency', label: 'Reefer Efficiency', min: 50, max: 100, step: 5, unit: '%', icon: Refrigerator, accent: 'accent-cold-500' },
+  { key: 'tempIncrease', label: 'Temperature Increase', min: 0, max: 10, step: 0.5, unit: '°C', icon: Thermometer },
+  { key: 'delayHours', label: 'Delay Duration', min: 0, max: 48, step: 1, unit: 'hrs', icon: Timer },
+  { key: 'doorOpenMinutes', label: 'Door Open', min: 0, max: 60, step: 5, unit: 'min', icon: DoorOpen },
+  { key: 'reeferEfficiency', label: 'Reefer Efficiency', min: 50, max: 100, step: 5, unit: '%', icon: Refrigerator },
 ];
 
-export default function WhatIfPage() {
-  const [params, setParams] = useState<Params>({
-    tempIncrease: 0,
-    delayHours: 0,
-    doorOpenMinutes: 0,
-    reeferEfficiency: 100,
-  });
+const paramsMatch = (a: Params, b: Params) =>
+  a.tempIncrease === b.tempIncrease &&
+  a.delayHours === b.delayHours &&
+  a.doorOpenMinutes === b.doorOpenMinutes &&
+  a.reeferEfficiency === b.reeferEfficiency;
 
+export default function WhatIfPage() {
+  const [params, setParams] = useState<Params>(PRESETS['All Good']);
   const [loading, setLoading] = useState(false);
-  const [results, setResults] = useState<any>(null);
+  const [results, setResults] = useState<SimResults | null>(null);
+
+  const activePreset = useMemo(
+    () => Object.keys(PRESETS).find(name => paramsMatch(params, PRESETS[name])) || null,
+    [params],
+  );
 
   const handleSimulate = async () => {
     setLoading(true);
@@ -77,7 +97,10 @@ export default function WhatIfPage() {
       }
 
       const currentRisk = 45;
-      const simRisk = Math.min(100, 45 + (params.tempIncrease * 5) + (params.delayHours * 0.5) + (params.doorOpenMinutes * 0.5) + ((100 - params.reeferEfficiency) * 0.5));
+      const simRisk = Math.min(
+        100,
+        45 + (params.tempIncrease * 5) + (params.delayHours * 0.5) + (params.doorOpenMinutes * 0.5) + ((100 - params.reeferEfficiency) * 0.5),
+      );
 
       const affectedQty = Math.min(100, Math.round((simRisk / 100) * 80));
       const spoilageProb = Math.min(100, Math.round(simRisk * 0.8));
@@ -85,7 +108,7 @@ export default function WhatIfPage() {
       setResults({
         currentRisk,
         simulatedRisk: Math.round(simRisk),
-        recoveryTime: Math.max(0, Math.round((simRisk - currentRisk) * 1.5)) + ' hours',
+        recoveryTime: `${Math.max(0, Math.round((simRisk - currentRisk) * 1.5))} hours`,
         affectedQuantity: affectedQty,
         lossExposure: Math.round(simRisk * 15000),
         chartData: [
@@ -114,9 +137,11 @@ export default function WhatIfPage() {
     setResults(null);
   };
 
+  const delta = results ? results.simulatedRisk - results.currentRisk : 0;
+  const riskMeta = results ? getRiskLabel(results.simulatedRisk) : null;
+
   return (
     <div className="page-container">
-      {/* Banner */}
       <div className="card p-5 bg-gradient-to-r from-slate-900 via-navy-900 to-slate-900 border-slate-700 text-white">
         <div className="flex items-start gap-3">
           <div className="p-2 rounded-lg bg-amber-500/20 border border-amber-500/30">
@@ -142,22 +167,27 @@ export default function WhatIfPage() {
         }
       />
 
-      {/* Scenario Presets */}
       <div className="flex flex-wrap gap-2">
-        {Object.keys(PRESETS).map(name => (
-          <button
-            key={name}
-            onClick={() => applyPreset(name)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:border-cold-400 hover:bg-cold-50 text-sm font-medium text-slate-700 transition-colors"
-          >
-            <Sparkles className="w-3.5 h-3.5 text-cold-500" />
-            {name}
-          </button>
-        ))}
+        {Object.keys(PRESETS).map(name => {
+          const active = activePreset === name;
+          return (
+            <button
+              key={name}
+              onClick={() => applyPreset(name)}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg border text-sm font-medium transition-all ${
+                active
+                  ? 'border-cold-500 bg-cold-50 text-cold-800 shadow-sm shadow-cold-500/20'
+                  : 'border-slate-200 bg-white hover:border-cold-400 hover:bg-cold-50 text-slate-700'
+              }`}
+            >
+              <Sparkles className={`w-3.5 h-3.5 ${active ? 'text-cold-600' : 'text-cold-500'}`} />
+              {name}
+            </button>
+          );
+        })}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {/* LEFT: Parameters */}
         <div className="lg:col-span-1 card p-6">
           <h2 className="text-lg font-semibold text-slate-800 mb-1">Scenario Parameters</h2>
           <p className="text-sm text-slate-500 mb-6">Adjust each variable to model a potential scenario.</p>
@@ -174,21 +204,22 @@ export default function WhatIfPage() {
                       <Icon className="w-4 h-4 text-slate-400" />
                       {cfg.label}
                     </label>
-                    <span className="text-base font-bold text-cold-700">
+                    <span className="text-base font-bold text-cold-700 tabular-nums">
                       {value}{cfg.unit}
                     </span>
                   </div>
-                  <div className="relative">
-                    <input
-                      type="range" min={cfg.min} max={cfg.max} step={cfg.step}
-                      value={value}
-                      onChange={e => setParams({ ...params, [cfg.key]: parseFloat(e.target.value) })}
-                      className={`w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer ${cfg.accent}`}
-                      style={{
-                        background: `linear-gradient(to right, #0ea5e9 0%, #0ea5e9 ${pct}%, #e2e8f0 ${pct}%, #e2e8f0 100%)`,
-                      }}
-                    />
-                  </div>
+                  <input
+                    type="range"
+                    min={cfg.min}
+                    max={cfg.max}
+                    step={cfg.step}
+                    value={value}
+                    onChange={e => setParams({ ...params, [cfg.key]: parseFloat(e.target.value) })}
+                    className="range-slider"
+                    style={{
+                      background: `linear-gradient(to right, #0ea5e9 0%, #0ea5e9 ${pct}%, #e2e8f0 ${pct}%, #e2e8f0 100%)`,
+                    }}
+                  />
                   <div className="flex justify-between text-[11px] text-slate-400 mt-1">
                     <span>{cfg.min}{cfg.unit}</span>
                     <span>{cfg.max}{cfg.unit}</span>
@@ -203,16 +234,14 @@ export default function WhatIfPage() {
             disabled={loading}
             className="w-full mt-8 bg-gradient-to-r from-cold-600 to-navy-600 hover:from-cold-700 hover:to-navy-700 text-white py-3 rounded-xl flex justify-center items-center font-semibold transition-all shadow-lg shadow-cold-500/30 disabled:opacity-50"
           >
-            {loading ? <Zap className="w-5 h-5 animate-pulse mr-2" /> : <Zap className="w-5 h-5 mr-2" />}
-            Run Simulation
+            <Zap className={`w-5 h-5 mr-2 ${loading ? 'animate-pulse' : ''}`} />
+            {loading ? 'Running…' : 'Run Simulation'}
           </button>
         </div>
 
-        {/* RIGHT: Results */}
         <div className="lg:col-span-2 space-y-6">
           {results ? (
             <>
-              {/* Risk delta hero card */}
               <div className={`card p-6 border-2 ${getRiskBg(results.simulatedRisk)}`}>
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                   <div>
@@ -228,24 +257,18 @@ export default function WhatIfPage() {
                         <div className={`text-4xl font-bold ${getRiskColor(results.simulatedRisk)}`}>{results.simulatedRisk}</div>
                       </div>
                       <div className="ml-2 mb-2 px-2.5 py-1 rounded-full text-xs font-bold bg-white border border-slate-200 text-slate-600">
-                        Δ {results.simulatedRisk - results.currentRisk >= 0 ? '+' : ''}{results.simulatedRisk - results.currentRisk}
+                        Δ {delta >= 0 ? '+' : ''}{delta}
                       </div>
                     </div>
                   </div>
-                  <div className={`px-4 py-2 rounded-full font-bold text-sm ${
-                    results.simulatedRisk >= 80 ? 'bg-red-100 text-red-700' :
-                    results.simulatedRisk >= 60 ? 'bg-orange-100 text-orange-700' :
-                    results.simulatedRisk >= 40 ? 'bg-amber-100 text-amber-700' :
-                    'bg-green-100 text-green-700'
-                  }`}>
-                    {results.simulatedRisk >= 80 ? 'Critical Risk' :
-                     results.simulatedRisk >= 60 ? 'High Risk' :
-                     results.simulatedRisk >= 40 ? 'Medium Risk' : 'Low Risk'}
-                  </div>
+                  {riskMeta && (
+                    <div className={`px-4 py-2 rounded-full font-bold text-sm ${riskMeta.cls}`}>
+                      {riskMeta.text}
+                    </div>
+                  )}
                 </div>
               </div>
 
-              {/* Stat cards */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="card p-4">
                   <div className="flex items-center gap-2 text-slate-500 text-sm mb-2">
@@ -267,7 +290,6 @@ export default function WhatIfPage() {
                 </div>
               </div>
 
-              {/* Comparison chart */}
               <div className="card p-6">
                 <h3 className="text-lg font-semibold text-slate-800 mb-4">Impact Comparison</h3>
                 <div className="h-[320px]">
@@ -280,7 +302,7 @@ export default function WhatIfPage() {
                       <Legend wrapperStyle={{ fontSize: 12 }} />
                       <Bar dataKey="Current" fill="#94a3b8" radius={[6, 6, 0, 0]} barSize={28} />
                       <Bar dataKey="Simulated" radius={[6, 6, 0, 0]} barSize={28}>
-                        {results.chartData.map((_: any, i: number) => (
+                        {results.chartData.map((_, i) => (
                           <Cell key={i} fill={i === 0 ? '#f43f5e' : '#f97316'} />
                         ))}
                       </Bar>
@@ -291,7 +313,9 @@ export default function WhatIfPage() {
             </>
           ) : (
             <div className="h-full min-h-[500px] card flex flex-col items-center justify-center text-slate-400 border-2 border-dashed">
-              <Zap className="w-16 h-16 mb-4 text-slate-300" />
+              <div className="w-16 h-16 rounded-2xl bg-cold-50 flex items-center justify-center mb-4">
+                <Zap className="w-8 h-8 text-cold-400" />
+              </div>
               <p className="text-lg font-medium text-slate-500">Ready to simulate</p>
               <p className="text-sm text-slate-400 mt-1">Adjust parameters or pick a preset, then run the simulation.</p>
             </div>

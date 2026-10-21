@@ -1,10 +1,11 @@
-import { useState, useEffect } from 'react';
+﻿import { useState, useEffect } from 'react';
 import {
   Package, AlertTriangle, Activity, TrendingDown, Clock, ShieldCheck,
   TrendingUp, TrendingUp as TrendingUpIcon, MapPin, PackageCheck,
 } from 'lucide-react';
 import {
   MapContainer, TileLayer, Marker, Popup, CircleMarker,
+  Polyline,
 } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
@@ -13,10 +14,11 @@ import {
 } from 'recharts';
 import { getDashboardStats, getDashboardCharts } from '../services/dashboardService';
 import { getShipments } from '../services/shipmentService';
+import { getGpsTracking } from '../services/monitoringService';
 import { useAuth } from '../contexts/AuthContext';
 import { StatusBadge } from '../components/common/StatusBadge';
 import {
-  mockDashboardStats, mockStatusBreakdown, mockRiskDistribution,
+  mockDashboardStats,
   mockAlerts, cityCoords, statusColors, mockShipments, getFilteredDataForRole,
 } from '../data/mockData';
 
@@ -61,16 +63,28 @@ export default function DashboardPage() {
   const [stats, setStats] = useState<any>(mockDashboardStats);
   const [charts, setCharts] = useState<any>({ recent_alerts: mockAlerts.slice(0, 5) });
   const [shipments, setShipments] = useState<any[]>(mockShipments);
+  const [gpsTracks, setGpsTracks] = useState<Record<string, [number, number][]>>({});
   const [loading, setLoading] = useState(true);
   const [telemetryLive, setTelemetryLive] = useState(true);
 
   useEffect(() => {
     Promise.all([getDashboardStats(), getDashboardCharts(), getShipments({ limit: 20 })])
-      .then(([statsRes, chartsRes, shipmentsRes]) => {
+      .then(async ([statsRes, chartsRes, shipmentsRes]) => {
         if (statsRes?.data) setStats(statsRes.data);
         if (chartsRes?.data) setCharts(chartsRes.data);
         const list = shipmentsRes?.data;
-        if (Array.isArray(list) && list.length) setShipments(list);
+        if (Array.isArray(list) && list.length) {
+          setShipments(list);
+          const tracks = await Promise.all(list.map(async (shipment: any) => {
+            if (!['in_transit', 'at_risk', 'recovery', 'delayed', 'loading'].includes(shipment.status)) return [String(shipment.id), []] as const;
+            try {
+              const response = await getGpsTracking(Number(shipment.id));
+              const points = (response?.data || []).filter((point: any) => Number.isFinite(Number(point.latitude)) && Number.isFinite(Number(point.longitude))).map((point: any) => [Number(point.latitude), Number(point.longitude)] as [number, number]);
+              return [String(shipment.id), points] as const;
+            } catch { return [String(shipment.id), []] as const; }
+          }));
+          setGpsTracks(Object.fromEntries(tracks));
+        }
       })
       .catch(() => {
         // Fallback to mock data already set
@@ -82,10 +96,19 @@ export default function DashboardPage() {
   const displayShipments = shipments.length ? shipments : filtered.shipments;
   const recentAlerts = (charts?.recent_alerts && charts.recent_alerts.length) ? charts.recent_alerts : filtered.alerts.slice(0, 5);
 
-  const statusData = mockStatusBreakdown;
-  const riskData = mockRiskDistribution;
+  const statusColorsByLabel: Record<string, string> = { in_transit: '#0ea5e9', at_risk: '#ef4444', delayed: '#f97316', recovery: '#f59e0b', delivered: '#22c55e', loading: '#6366f1', created: '#94a3b8', closed: '#64748b' };
+  const statusData = Object.entries(displayShipments.reduce((counts: Record<string, number>, shipment: any) => {
+    counts[shipment.status] = (counts[shipment.status] || 0) + 1;
+    return counts;
+  }, {})).map(([name, value]) => ({ name: name.replace(/_/g, ' ').replace(/^./, letter => letter.toUpperCase()), value, color: statusColorsByLabel[name] || '#64748b' }));
+  const riskData = [
+    { name: 'Low', count: displayShipments.filter(s => Number(s.risk_score || 0) < 25).length, fill: '#22c55e' },
+    { name: 'Medium', count: displayShipments.filter(s => Number(s.risk_score || 0) >= 25 && Number(s.risk_score || 0) < 50).length, fill: '#f59e0b' },
+    { name: 'High', count: displayShipments.filter(s => Number(s.risk_score || 0) >= 50 && Number(s.risk_score || 0) < 75).length, fill: '#f97316' },
+    { name: 'Critical', count: displayShipments.filter(s => Number(s.risk_score || 0) >= 75).length, fill: '#ef4444' },
+  ];
 
-  const mapShipments = displayShipments.filter(s => cityCoords[s.origin_city] && ['in_transit', 'at_risk', 'recovery', 'delayed', 'loading'].includes(s.status));
+  const mapShipments = displayShipments.filter(s => (cityCoords[s.origin_city] || s.current_lat != null && s.current_lng != null || gpsTracks[String(s.id)]?.length) && ['in_transit', 'at_risk', 'recovery', 'delayed', 'loading'].includes(s.status));
 
   if (loading) return (
     <div className="page-container flex items-center justify-center min-h-[60vh]">
@@ -99,30 +122,23 @@ export default function DashboardPage() {
   return (
     <div className="page-container">
       {/* Greeting header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+      <div className="rounded-3xl p-6 md:p-8 text-white shadow-xl bg-gradient-to-r from-[#0b1b3b] via-[#173d76] to-[#1573a8] flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
         <div>
-          <h1 className="text-2xl font-bold text-slate-900">
-            Welcome back, {user?.full_name?.split(' ')[0] || 'User'} 👋
-          </h1>
-          <p className="text-sm text-slate-500 mt-0.5">
-            Here's your cold-chain operations overview for today.
-          </p>
+          <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-3 py-1 text-xs font-semibold text-cyan-100"><span className={`h-2 w-2 rounded-full bg-emerald-400 ${telemetryLive ? 'animate-pulse' : ''}`} />Live telemetry | {new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'short' })}</span>
+          <h1 className="text-3xl md:text-4xl font-bold text-white mt-3">Welcome back, <span className="text-cyan-300">{user?.full_name?.split(' ')[0] || 'User'}</span></h1>
+          <p className="text-sm md:text-base text-blue-100 mt-2 max-w-xl">Your cold chain is {stats.avg_protection_score}% protected. {stats.at_risk_shipments} shipments need attention right now.</p>
         </div>
-        <div className="flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold bg-green-100 text-green-700 border border-green-200">
-            <span className={`w-2 h-2 rounded-full bg-green-500 ${telemetryLive ? 'animate-pulse' : ''}`}></span>
-            Database telemetry connected
-          </span>
+        <div className="grid grid-cols-3 gap-2 sm:gap-3 min-w-[min(100%,360px)]">
+          {[[stats.active_shipments, 'IN TRANSIT', 'text-cyan-300'], [Math.max(0, stats.active_shipments - stats.at_risk_shipments), 'RECOVERED', 'text-emerald-300'], [stats.critical_alerts, 'INCIDENTS', 'text-amber-300']].map(([value, label, color]) => <div key={String(label)} className="rounded-2xl bg-white/10 border border-white/10 px-3 py-4 text-center"><div className={`text-2xl font-bold ${color}`}>{value}</div><div className="text-[10px] tracking-widest text-blue-100 mt-1">{label}</div></div>)}
         </div>
       </div>
-
       {/* Stat cards */}
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
         <StatCard label="Active Shipments" value={stats.active_shipments} icon={Package} change={5} accent="bg-gradient-to-br from-cold-500 to-cold-700" />
         <StatCard label="At Risk" value={stats.at_risk_shipments} icon={AlertTriangle} change={-12} accent="bg-gradient-to-br from-red-500 to-red-700" />
         <StatCard label="Critical Alerts" value={stats.critical_alerts} icon={Activity} change={0} accent="bg-gradient-to-br from-amber-500 to-orange-600" />
         <StatCard label="Delayed" value={stats.delayed_shipments} icon={Clock} change={-8} accent="bg-gradient-to-br from-orange-500 to-red-500" />
-        <StatCard label="Loss Prevented" value={`₹${(stats.estimated_loss_inr / 100000).toFixed(1)}L`} icon={TrendingDown} change={15} accent="bg-gradient-to-br from-green-500 to-emerald-700" />
+        <StatCard label="Loss Prevented" value={`â‚¹${(stats.estimated_loss_inr / 100000).toFixed(1)}L`} icon={TrendingDown} change={15} accent="bg-gradient-to-br from-green-500 to-emerald-700" />
         <StatCard label="Avg Protection" value={`${stats.avg_protection_score}%`} icon={ShieldCheck} change={3} accent="bg-gradient-to-br from-navy-500 to-indigo-700" />
       </div>
 
@@ -131,9 +147,9 @@ export default function DashboardPage() {
         <div className="lg:col-span-2 card overflow-hidden">
           <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
             <h2 className="font-semibold text-slate-800 flex items-center gap-2">
-              <MapPin size={18} className="text-cold-600" /> Live Shipments Map
+              <MapPin size={18} className="text-cold-600" /> Shipment GPS Map
             </h2>
-            <span className="text-xs text-slate-500">{mapShipments.length} active shipments</span>
+            <span className="text-xs text-slate-500">{mapShipments.length} active shipments Â· saved GPS tracks where available</span>
           </div>
           <div className="h-[420px] relative">
             <MapContainer center={[20.5937, 78.9629]} zoom={5} style={{ height: '100%', width: '100%' }}>
@@ -142,10 +158,16 @@ export default function DashboardPage() {
                 attribution='&copy; OpenStreetMap'
               />
               {mapShipments.map(s => {
-                const [lat, lng] = cityCoords[s.origin_city];
+                const route = gpsTracks[String(s.id)] || [];
+                const lastPoint = route.at(-1);
+                const cityPoint = cityCoords[s.origin_city];
+                const lat = lastPoint?.[0] ?? (Number(s.current_lat) || cityPoint?.[0]);
+                const lng = lastPoint?.[1] ?? (Number(s.current_lng) || cityPoint?.[1]);
+                const hasGpsPosition = route.length > 0 || s.current_lat != null && s.current_lng != null;
                 const color = statusColors[s.status] || '#64748b';
                 return (
                   <div key={s.id}>
+                    {route.length > 1 && <Polyline positions={route} pathOptions={{ color, weight: 3, opacity: 0.75 }} />}
                     <CircleMarker
                       center={[lat, lng]}
                       radius={10}
@@ -156,9 +178,10 @@ export default function DashboardPage() {
                         <div className="text-sm">
                           <div className="font-bold text-slate-900">{s.shipment_code}</div>
                           <div className="text-slate-600">{s.product_name}</div>
-                          <div className="text-slate-500 mt-1">{s.origin_city} → {s.destination_city}</div>
+                          <div className="text-xs text-slate-500">{hasGpsPosition ? 'Last recorded GPS position' : 'Origin city; no GPS point recorded'}</div>
+                          <div className="text-slate-500 mt-1">{s.origin_city} â†’ {s.destination_city}</div>
                           <div className="mt-1"><StatusBadge status={s.status} /></div>
-                          <div className="text-xs text-slate-500 mt-1">Temp: {s.current_temp}°C</div>
+                          <div className="text-xs text-slate-500 mt-1">Temp: {s.current_temp}Â°C</div>
                         </div>
                       </Popup>
                     </Marker>
@@ -181,7 +204,7 @@ export default function DashboardPage() {
                   <AlertTriangle size={14} className="text-red-500 shrink-0 mt-0.5" />
                   <div className="min-w-0">
                     <div className="text-sm font-medium text-slate-800 truncate">{a.title || a.alert_type}</div>
-                    <div className="text-xs text-slate-500 truncate">{a.shipment_code} · {a.severity}</div>
+                    <div className="text-xs text-slate-500 truncate">{a.shipment_code} Â· {a.severity}</div>
                   </div>
                 </div>
               ))}
@@ -252,8 +275,8 @@ export default function DashboardPage() {
                       <div className="font-medium text-slate-900">{s.shipment_code}</div>
                       <div className="text-xs text-slate-500">{s.product_name}</div>
                     </td>
-                    <td className="px-5 py-3 text-slate-600">{s.origin_city} → {s.destination_city}</td>
-                    <td className="px-5 py-3 text-slate-700 font-mono">{s.current_temp}°C</td>
+                    <td className="px-5 py-3 text-slate-600">{s.origin_city} â†’ {s.destination_city}</td>
+                    <td className="px-5 py-3 text-slate-700 font-mono">{s.current_temp}Â°C</td>
                     <td className="px-5 py-3">
                       <div className="flex items-center gap-2">
                         <div className="w-16 h-1.5 bg-slate-100 rounded-full overflow-hidden">

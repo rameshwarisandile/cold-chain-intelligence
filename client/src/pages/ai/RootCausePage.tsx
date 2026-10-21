@@ -4,7 +4,7 @@ import {
   Wrench, Thermometer, User, ClipboardList, Package,
 } from 'lucide-react';
 import api from '../../utils/api';
-import { mockRcaRecords, mockShipments } from '../../data/mockData';
+import { mockShipments } from '../../data/mockData';
 import { PageHeader } from '../../components/common/PageHeader';
 import toast from 'react-hot-toast';
 
@@ -19,6 +19,13 @@ interface RcaRecord {
   causes: RcaCause[];
   timeline: RcaTimeline[];
 }
+
+const normalizeRca = (row: any): RcaRecord => {
+  let causes = row.causes || row.possible_causes || [];
+  if (typeof causes === 'string') { try { causes = JSON.parse(causes); } catch { causes = []; } }
+  const normalized = Array.isArray(causes) ? causes.map((cause: any) => ({ text: cause.text || cause.cause || 'Contributing factor', confidence: Math.max(0, Math.min(100, Number(cause.confidence) || 0)), category: cause.category || 'Equipment' })) : [];
+  return { id: String(row.id), triggerEvent: row.triggerEvent || row.trigger_event || 'Shipment investigation', confidence: Math.max(0, Math.min(100, Number(row.confidence ?? Math.max(0, ...normalized.map((cause: RcaCause) => cause.confidence))))), status: row.status || 'draft', analysis_text: row.analysis_text, causes: normalized, timeline: Array.isArray(row.timeline) ? row.timeline : [] };
+};
 
 const CATEGORY_META: Record<string, { label: string; icon: React.ComponentType<{ className?: string }>; color: string; bg: string }> = {
   Equipment: { label: 'Equipment', icon: Wrench, color: 'text-blue-700', bg: 'from-blue-50 to-blue-100 border-blue-200' },
@@ -60,7 +67,7 @@ const ConfidenceRing: React.FC<{ score: number; size?: number }> = ({ score, siz
 
 export default function RootCausePage() {
   const [shipments, setShipments] = useState<any[]>(mockShipments);
-  const [selectedShipment, setSelectedShipment] = useState('');
+  const [selectedShipment, setSelectedShipment] = useState(String(mockShipments[0]?.id || ''));
   const [loading, setLoading] = useState(false);
   const [rcaRecords, setRcaRecords] = useState<RcaRecord[]>([]);
 
@@ -68,10 +75,19 @@ export default function RootCausePage() {
     api.get('/shipments')
       .then(res => {
         const list = res.data?.data;
-        if (Array.isArray(list) && list.length) setShipments(list);
+        if (Array.isArray(list) && list.length) { setShipments(list); setSelectedShipment(String(list[0].id)); }
       })
       .catch(() => { /* keep mock */ });
   }, []);
+
+  useEffect(() => {
+    if (!selectedShipment) return;
+    setLoading(true);
+    api.get(`/rca/${selectedShipment}`).then(res => {
+      const data = res.data?.data;
+      setRcaRecords(Array.isArray(data) ? data.map(normalizeRca) : []);
+    }).catch(() => setRcaRecords([])).finally(() => setLoading(false));
+  }, [selectedShipment]);
 
   const runAnalysis = async () => {
     if (!selectedShipment) {
@@ -84,20 +100,23 @@ export default function RootCausePage() {
       const res = await api.get(`/rca/${selectedShipment}`);
       const data = res.data?.data;
       if (Array.isArray(data) && data.length) {
-        setRcaRecords(data);
+        setRcaRecords(data.map(normalizeRca));
       } else {
-        setRcaRecords(mockRcaRecords as RcaRecord[]);
+        setRcaRecords([]);
       }
     } catch {
-      setRcaRecords(mockRcaRecords as RcaRecord[]);
+      toast.error('Unable to analyze this shipment. Check the connection and try again.');
     } finally {
       setLoading(false);
     }
   };
 
-  const markResolved = (id: string) => {
-    toast.success(`RCA record ${id} marked as verified & resolved.`);
-    setRcaRecords(prev => prev.map(r => r.id === id ? { ...r, status: 'resolved' } : r));
+  const markResolved = async (id: string) => {
+    try {
+      await api.patch(`/rca/${id}/status`, { status: 'confirmed' });
+      toast.success('Analysis confirmed.');
+      setRcaRecords(prev => prev.map(r => r.id === id ? { ...r, status: 'confirmed' } : r));
+    } catch { toast.error('Could not update analysis status.'); }
   };
 
   // Group causes by category (fishbone style)
@@ -173,7 +192,7 @@ export default function RootCausePage() {
                     <div className="flex items-center gap-2 mt-1">
                       <span className="text-xs text-slate-500 font-mono">{rca.id}</span>
                       <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full uppercase tracking-wide ${
-                        rca.status === 'resolved' ? 'bg-green-100 text-green-700'
+                    ['resolved', 'confirmed'].includes(rca.status || '') ? 'bg-green-100 text-green-700'
                         : rca.status === 'investigating' ? 'bg-amber-100 text-amber-700'
                         : 'bg-slate-100 text-slate-600'
                       }`}>{rca.status || 'pending'}</span>
@@ -279,11 +298,11 @@ export default function RootCausePage() {
                 </span>
                 <button
                   onClick={() => markResolved(rca.id)}
-                  disabled={rca.status === 'resolved'}
+                  disabled={['resolved', 'confirmed'].includes(rca.status || '')}
                   className="flex items-center gap-2 text-sm btn-success bg-green-600 hover:bg-green-700 text-white disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   <Check className="w-4 h-4" />
-                  {rca.status === 'resolved' ? 'Verified & Resolved' : 'Verify & Mark Resolved'}
+                  {['resolved', 'confirmed'].includes(rca.status || '') ? 'Confirmed' : 'Confirm Analysis'}
                 </button>
               </div>
             </div>

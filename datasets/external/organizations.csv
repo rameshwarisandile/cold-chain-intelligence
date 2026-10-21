@@ -1,0 +1,34 @@
+id,name,type,address,city,state,pincode,phone,email,source_facility_id
+1,CHILLNET Transport Ltd,logistics,"Regional Operations Office, Mumbai",Mumbai,Maharashtra,400001,+91-00000-10000,contact@chillnettransportltd.example,
+2,BlueDart Express,logistics,"Regional Operations Office, Delhi",Delhi,Delhi,110001,+91-00000-10001,contact@bluedartexpress.example,
+3,Gati KWE,logistics,"Regional Operations Office, Bengaluru",Bengaluru,Karnataka,560001,+91-00000-10002,contact@gatikwe.example,
+4,V-Trans India,logistics,"Regional Operations Office, Chennai",Chennai,Tamil Nadu,600001,+91-00000-10003,contact@vtransindia.example,
+5,Snowman Logistics,logistics,"Regional Operations Office, Pune",Pune,Maharashtra,411001,+91-00000-10004,contact@snowmanlogistics.example,
+6,Serum Institute of India,supplier,"Dispatch Yard, Pune",Pune,Maharashtra,411001,+91-00000-10005,contact@seruminstituteofindia.example,
+7,Dr. Reddy's Labs,supplier,"Dispatch Yard, Hyderabad",Hyderabad,Telangana,500001,+91-00000-10006,contact@drreddyslabs.example,
+8,Amul Dairy,supplier,"Dispatch Yard, Anand",Anand,Gujarat,388001,+91-00000-10007,contact@amuldairy.example,
+9,Apollo Hospitals,receiver,"Receiving Dock, Chennai",Chennai,Tamil Nadu,600001,+91-00000-10008,contact@apollohospitals.example,
+10,Fortis Healthcare,receiver,"Receiving Dock, Delhi",Delhi,Delhi,110001,+91-00000-10009,contact@fortishealthcare.example,
+11,Reliance Fresh,receiver,"Receiving Dock, Mumbai",Mumbai,Maharashtra,400001,+91-00000-10010,contact@reliancefresh.example,
+12,BigBasket,receiver,"Receiving Dock, Bengaluru",Bengaluru,Karnataka,560001,+91-00000-10011,contact@bigbasket.example,
+13,Kisan Fresh Producer Company,supplier,"Dispatch Yard, Nashik",Nashik,Maharashtra,422001,+91-00000-10012,contact@kisanfreshproducercompan.example,
+14,Konkan Seafood Exporters Pvt Ltd,supplier,"Dispatch Yard, Mumbai",Mumbai,Maharashtra,400001,+91-00000-10013,contact@konkanseafoodexporterspv.example,
+15,Nagpur Greens Farmers Cooperative,supplier,"Dispatch Yard, Nagpur",Nagpur,Maharashtra,440001,+91-00000-10014,contact@nagpurgreensfarmerscoope.example,
+16,Parag Milk Foods,supplier,"Dispatch Yard, Pune",Pune,Maharashtra,411001,+91-00000-10015,contact@paragmilkfoods.example,
+17,McCain Foods India,supplier,"Dispatch Yard, Delhi",Delhi,Delhi,110001,+91-00000-10016,contact@mccainfoodsindia.example,
+18,FreshKart Retail,receiver,"Receiving Dock, Jaipur",Jaipur,Rajasthan,302001,+91-00000-10017,contact@freshkartretail.example,
+19,City Care Hospital Pharmacy,receiver,"Receiving Dock, Hyderabad",Hyderabad,Telangana,500001,+91-00000-10018,contact@citycarehospitalpharmacy.example,
+20,CoolRoad Fleet Services,fleet,"Fleet Depot, Pune",Pune,Maharashtra,411001,+91-00000-10019,contact@coolroadfleetservices.example,
+21,Rapid Reefer Fleet,fleet,"Fleet Depot, Delhi",Delhi,Delhi,110001,+91-00000-10020,contact@rapidreeferfleet.example,
+22,South Reefer Fleet,fleet,"Fleet Depot, Chennai",Chennai,Tamil Nadu,600001,+91-00000-10021,contact@southreeferfleet.example,
+23,Savla Foods and Cold Storage Private Limited,warehouse,"Cold Storage Facility, Mumbai",Mumbai,Maharashtra,400001,+91-00000-10022,contact@savlafoodsandcoldstorage.example,CSF-114
+24,Kool Solutions India Private Limited,warehouse,"Cold Storage Facility, Mumbai",Mumbai,Maharashtra,400001,+91-00000-10023,contact@koolsolutionsindiaprivat.example,CSF-150
+25,Rishi Ice and Cold Storage Private Limited,warehouse,"Cold Storage Facility, Navi Mumbai",Navi Mumbai,Maharashtra,400703,+91-00000-10024,contact@rishiiceandcoldstoragepr.example,CSF-138
+26,Western Hill Foods Ltd,warehouse,"Cold Storage Facility, Pune",Pune,Maharashtra,411001,+91-00000-10025,contact@westernhillfoodsltd.example,CSF-118
+27,Rajshree Integrated Cold Chain Projects,warehouse,"Cold Storage Facility, Noida",Noida,Uttar Pradesh,201301,+91-00000-10026,contact@rajshreeintegratedcoldch.example,CSF-241
+28,Gubba Cold Private Limited,warehouse,"Cold Storage Facility, Hyderabad",Hyderabad,Telangana,500001,+91-00000-10027,contact@gubbacoldprivatelimited.example,CSF-232
+29,Farmico Cold Chain and Logistics Limited,warehouse,"Cold Storage Facility, Nagpur",Nagpur,Maharashtra,440001,+91-00000-10028,contact@farmicocoldchainandlogis.example,CSF-139
+30,Sagar Multipurpose Storage Private Limited,warehouse,"Cold Storage Facility, Kolkata",Kolkata,West Bengal,700001,+91-00000-10029,contact@sagarmultipurposestorage.example,CSF-293
+31,Atharvass Traders Private Limited,warehouse,"Cold Storage Facility, Bengaluru",Bengaluru,Karnataka,560001,+91-00000-10030,contact@atharvasstradersprivatel.example,CSF-085
+32,SKM Animal Feeds and Foods (India) Limited,warehouse,"Cold Storage Facility, Chennai",Chennai,Tamil Nadu,600001,+91-00000-10031,contact@skmanimalfeedsandfoodsin.example,CSF-211
+33,Mewar Foods Private Limited,warehouse,"Cold Storage Facility, Jaipur",Jaipur,Rajasthan,302001,+91-00000-10032,contact@mewarfoodsprivatelimited.example,CSF-208

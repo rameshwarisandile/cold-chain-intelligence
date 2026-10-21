@@ -1,0 +1,876 @@
+{
+  "objective": "Forecast India's annual mean surface temperature (\u00b0C).",
+  "target": "annual_mean_c",
+  "task": "time_series_forecast",
+  "algorithm": "persistence",
+  "selected_model": "persistence",
+  "selection_rule": "Lowest MAE on the 2001\u20132021 time-based holdout.",
+  "feature_names": [
+    "intercept",
+    "year_c",
+    "lag1",
+    "lag2",
+    "lag1_monsoon"
+  ],
+  "coefficients": {
+    "intercept": 23.925111,
+    "year_c": 0.004192,
+    "lag1": 0.103437,
+    "lag2": -0.251435,
+    "lag1_monsoon": 0.181324
+  },
+  "baseline_naive": "Persistence: predicted_t = observed_{t-1}",
+  "baseline_trend": {
+    "coefficients": {
+      "intercept": 25.23881,
+      "year_c": 0.00416
+    },
+    "test": {
+      "n": 21,
+      "mae": 0.337,
+      "rmse": 0.3774,
+      "r2": -3.2676
+    }
+  },
+  "split": {
+    "method": "time_based",
+    "train_years": [
+      1903,
+      2000
+    ],
+    "test_years": [
+      2001,
+      2021
+    ],
+    "train_n": 98,
+    "test_n": 21
+  },
+  "metrics": {
+    "candidates_test": {
+      "persistence": {
+        "n": 21,
+        "mae": 0.1371,
+        "rmse": 0.1829,
+        "r2": -0.0021
+      },
+      "trailing_5yr_mean": {
+        "n": 21,
+        "mae": 0.1455,
+        "rmse": 0.1937,
+        "r2": -0.1247
+      },
+      "linear_year_trend": {
+        "n": 21,
+        "mae": 0.337,
+        "rmse": 0.3774,
+        "r2": -3.2676
+      },
+      "ols_lags": {
+        "n": 21,
+        "mae": 0.3439,
+        "rmse": 0.3761,
+        "r2": -3.2388
+      }
+    },
+    "naive_test": {
+      "n": 21,
+      "mae": 0.1371,
+      "rmse": 0.1829,
+      "r2": -0.0021
+    },
+    "ols_train": {
+      "n": 98,
+      "mae": 0.1417,
+      "rmse": 0.188,
+      "r2": 0.3556
+    },
+    "ols_test": {
+      "n": 21,
+      "mae": 0.3439,
+      "rmse": 0.3761,
+      "r2": -3.2388
+    },
+    "selected_test": {
+      "n": 21,
+      "mae": 0.1371,
+      "rmse": 0.1829,
+      "r2": -0.0021
+    }
+  },
+  "test_residual_std": 0.1819,
+  "last_observed_value": 25.93,
+  "notes": [
+    "rolling_10yr_mean_c and anomaly_vs_1961_90_c were excluded to avoid leakage from the current-year target.",
+    "heat_risk_level is a derived label from temperature anomaly and is not used as a training target.",
+    "Test metrics, not training MAE, are the evidence of forecast skill.",
+    "Prediction intervals use \u00b11.96 * test residual standard deviation and assume roughly homoscedastic errors."
+  ],
+  "last_observed_year": 2021,
+  "historical": [
+    {
+      "year": 1901,
+      "annual_mean_c": 25.42,
+      "kind": "observed"
+    },
+    {
+      "year": 1902,
+      "annual_mean_c": 25.42,
+      "kind": "observed"
+    },
+    {
+      "year": 1903,
+      "annual_mean_c": 25.01,
+      "kind": "observed"
+    },
+    {
+      "year": 1904,
+      "annual_mean_c": 24.93,
+      "kind": "observed"
+    },
+    {
+      "year": 1905,
+      "annual_mean_c": 24.84,
+      "kind": "observed"
+    },
+    {
+      "year": 1906,
+      "annual_mean_c": 25.18,
+      "kind": "observed"
+    },
+    {
+      "year": 1907,
+      "annual_mean_c": 25.02,
+      "kind": "observed"
+    },
+    {
+      "year": 1908,
+      "annual_mean_c": 25.0,
+      "kind": "observed"
+    },
+    {
+      "year": 1909,
+      "annual_mean_c": 24.96,
+      "kind": "observed"
+    },
+    {
+      "year": 1910,
+      "annual_mean_c": 24.84,
+      "kind": "observed"
+    },
+    {
+      "year": 1911,
+      "annual_mean_c": 25.08,
+      "kind": "observed"
+    },
+    {
+      "year": 1912,
+      "annual_mean_c": 25.2,
+      "kind": "observed"
+    },
+    {
+      "year": 1913,
+      "annual_mean_c": 24.95,
+      "kind": "observed"
+    },
+    {
+      "year": 1914,
+      "annual_mean_c": 25.07,
+      "kind": "observed"
+    },
+    {
+      "year": 1915,
+      "annual_mean_c": 25.44,
+      "kind": "observed"
+    },
+    {
+      "year": 1916,
+      "annual_mean_c": 25.08,
+      "kind": "observed"
+    },
+    {
+      "year": 1917,
+      "annual_mean_c": 24.54,
+      "kind": "observed"
+    },
+    {
+      "year": 1918,
+      "annual_mean_c": 24.96,
+      "kind": "observed"
+    },
+    {
+      "year": 1919,
+      "annual_mean_c": 25.15,
+      "kind": "observed"
+    },
+    {
+      "year": 1920,
+      "annual_mean_c": 25.14,
+      "kind": "observed"
+    },
+    {
+      "year": 1921,
+      "annual_mean_c": 25.45,
+      "kind": "observed"
+    },
+    {
+      "year": 1922,
+      "annual_mean_c": 25.18,
+      "kind": "observed"
+    },
+    {
+      "year": 1923,
+      "annual_mean_c": 25.16,
+      "kind": "observed"
+    },
+    {
+      "year": 1924,
+      "annual_mean_c": 25.3,
+      "kind": "observed"
+    },
+    {
+      "year": 1925,
+      "annual_mean_c": 24.97,
+      "kind": "observed"
+    },
+    {
+      "year": 1926,
+      "annual_mean_c": 25.14,
+      "kind": "observed"
+    },
+    {
+      "year": 1927,
+      "annual_mean_c": 25.01,
+      "kind": "observed"
+    },
+    {
+      "year": 1928,
+      "annual_mean_c": 25.31,
+      "kind": "observed"
+    },
+    {
+      "year": 1929,
+      "annual_mean_c": 25.15,
+      "kind": "observed"
+    },
+    {
+      "year": 1930,
+      "annual_mean_c": 25.01,
+      "kind": "observed"
+    },
+    {
+      "year": 1931,
+      "annual_mean_c": 25.45,
+      "kind": "observed"
+    },
+    {
+      "year": 1932,
+      "annual_mean_c": 25.25,
+      "kind": "observed"
+    },
+    {
+      "year": 1933,
+      "annual_mean_c": 24.91,
+      "kind": "observed"
+    },
+    {
+      "year": 1934,
+      "annual_mean_c": 25.06,
+      "kind": "observed"
+    },
+    {
+      "year": 1935,
+      "annual_mean_c": 25.05,
+      "kind": "observed"
+    },
+    {
+      "year": 1936,
+      "annual_mean_c": 25.11,
+      "kind": "observed"
+    },
+    {
+      "year": 1937,
+      "annual_mean_c": 25.0,
+      "kind": "observed"
+    },
+    {
+      "year": 1938,
+      "annual_mean_c": 25.1,
+      "kind": "observed"
+    },
+    {
+      "year": 1939,
+      "annual_mean_c": 25.09,
+      "kind": "observed"
+    },
+    {
+      "year": 1940,
+      "annual_mean_c": 24.97,
+      "kind": "observed"
+    },
+    {
+      "year": 1941,
+      "annual_mean_c": 25.61,
+      "kind": "observed"
+    },
+    {
+      "year": 1942,
+      "annual_mean_c": 25.26,
+      "kind": "observed"
+    },
+    {
+      "year": 1943,
+      "annual_mean_c": 24.84,
+      "kind": "observed"
+    },
+    {
+      "year": 1944,
+      "annual_mean_c": 24.86,
+      "kind": "observed"
+    },
+    {
+      "year": 1945,
+      "annual_mean_c": 24.69,
+      "kind": "observed"
+    },
+    {
+      "year": 1946,
+      "annual_mean_c": 25.29,
+      "kind": "observed"
+    },
+    {
+      "year": 1947,
+      "annual_mean_c": 25.35,
+      "kind": "observed"
+    },
+    {
+      "year": 1948,
+      "annual_mean_c": 25.29,
+      "kind": "observed"
+    },
+    {
+      "year": 1949,
+      "annual_mean_c": 25.16,
+      "kind": "observed"
+    },
+    {
+      "year": 1950,
+      "annual_mean_c": 24.88,
+      "kind": "observed"
+    },
+    {
+      "year": 1951,
+      "annual_mean_c": 25.33,
+      "kind": "observed"
+    },
+    {
+      "year": 1952,
+      "annual_mean_c": 25.41,
+      "kind": "observed"
+    },
+    {
+      "year": 1953,
+      "annual_mean_c": 25.58,
+      "kind": "observed"
+    },
+    {
+      "year": 1954,
+      "annual_mean_c": 25.24,
+      "kind": "observed"
+    },
+    {
+      "year": 1955,
+      "annual_mean_c": 25.02,
+      "kind": "observed"
+    },
+    {
+      "year": 1956,
+      "annual_mean_c": 24.95,
+      "kind": "observed"
+    },
+    {
+      "year": 1957,
+      "annual_mean_c": 25.15,
+      "kind": "observed"
+    },
+    {
+      "year": 1958,
+      "annual_mean_c": 25.75,
+      "kind": "observed"
+    },
+    {
+      "year": 1959,
+      "annual_mean_c": 25.36,
+      "kind": "observed"
+    },
+    {
+      "year": 1960,
+      "annual_mean_c": 25.39,
+      "kind": "observed"
+    },
+    {
+      "year": 1961,
+      "annual_mean_c": 24.97,
+      "kind": "observed"
+    },
+    {
+      "year": 1962,
+      "annual_mean_c": 25.05,
+      "kind": "observed"
+    },
+    {
+      "year": 1963,
+      "annual_mean_c": 25.24,
+      "kind": "observed"
+    },
+    {
+      "year": 1964,
+      "annual_mean_c": 25.23,
+      "kind": "observed"
+    },
+    {
+      "year": 1965,
+      "annual_mean_c": 25.23,
+      "kind": "observed"
+    },
+    {
+      "year": 1966,
+      "annual_mean_c": 25.52,
+      "kind": "observed"
+    },
+    {
+      "year": 1967,
+      "annual_mean_c": 25.17,
+      "kind": "observed"
+    },
+    {
+      "year": 1968,
+      "annual_mean_c": 25.09,
+      "kind": "observed"
+    },
+    {
+      "year": 1969,
+      "annual_mean_c": 25.58,
+      "kind": "observed"
+    },
+    {
+      "year": 1970,
+      "annual_mean_c": 25.23,
+      "kind": "observed"
+    },
+    {
+      "year": 1971,
+      "annual_mean_c": 24.83,
+      "kind": "observed"
+    },
+    {
+      "year": 1972,
+      "annual_mean_c": 25.22,
+      "kind": "observed"
+    },
+    {
+      "year": 1973,
+      "annual_mean_c": 25.37,
+      "kind": "observed"
+    },
+    {
+      "year": 1974,
+      "annual_mean_c": 25.08,
+      "kind": "observed"
+    },
+    {
+      "year": 1975,
+      "annual_mean_c": 24.84,
+      "kind": "observed"
+    },
+    {
+      "year": 1976,
+      "annual_mean_c": 25.11,
+      "kind": "observed"
+    },
+    {
+      "year": 1977,
+      "annual_mean_c": 25.29,
+      "kind": "observed"
+    },
+    {
+      "year": 1978,
+      "annual_mean_c": 25.13,
+      "kind": "observed"
+    },
+    {
+      "year": 1979,
+      "annual_mean_c": 25.62,
+      "kind": "observed"
+    },
+    {
+      "year": 1980,
+      "annual_mean_c": 25.6,
+      "kind": "observed"
+    },
+    {
+      "year": 1981,
+      "annual_mean_c": 25.29,
+      "kind": "observed"
+    },
+    {
+      "year": 1982,
+      "annual_mean_c": 25.25,
+      "kind": "observed"
+    },
+    {
+      "year": 1983,
+      "annual_mean_c": 25.12,
+      "kind": "observed"
+    },
+    {
+      "year": 1984,
+      "annual_mean_c": 25.22,
+      "kind": "observed"
+    },
+    {
+      "year": 1985,
+      "annual_mean_c": 25.4,
+      "kind": "observed"
+    },
+    {
+      "year": 1986,
+      "annual_mean_c": 25.23,
+      "kind": "observed"
+    },
+    {
+      "year": 1987,
+      "annual_mean_c": 25.65,
+      "kind": "observed"
+    },
+    {
+      "year": 1988,
+      "annual_mean_c": 25.55,
+      "kind": "observed"
+    },
+    {
+      "year": 1989,
+      "annual_mean_c": 25.15,
+      "kind": "observed"
+    },
+    {
+      "year": 1990,
+      "annual_mean_c": 25.26,
+      "kind": "observed"
+    },
+    {
+      "year": 1991,
+      "annual_mean_c": 25.39,
+      "kind": "observed"
+    },
+    {
+      "year": 1992,
+      "annual_mean_c": 25.25,
+      "kind": "observed"
+    },
+    {
+      "year": 1993,
+      "annual_mean_c": 25.46,
+      "kind": "observed"
+    },
+    {
+      "year": 1994,
+      "annual_mean_c": 25.39,
+      "kind": "observed"
+    },
+    {
+      "year": 1995,
+      "annual_mean_c": 25.46,
+      "kind": "observed"
+    },
+    {
+      "year": 1996,
+      "annual_mean_c": 25.42,
+      "kind": "observed"
+    },
+    {
+      "year": 1997,
+      "annual_mean_c": 25.35,
+      "kind": "observed"
+    },
+    {
+      "year": 1998,
+      "annual_mean_c": 25.72,
+      "kind": "observed"
+    },
+    {
+      "year": 1999,
+      "annual_mean_c": 25.57,
+      "kind": "observed"
+    },
+    {
+      "year": 2000,
+      "annual_mean_c": 25.53,
+      "kind": "observed"
+    },
+    {
+      "year": 2001,
+      "annual_mean_c": 25.6,
+      "kind": "observed"
+    },
+    {
+      "year": 2002,
+      "annual_mean_c": 25.74,
+      "kind": "observed"
+    },
+    {
+      "year": 2003,
+      "annual_mean_c": 25.61,
+      "kind": "observed"
+    },
+    {
+      "year": 2004,
+      "annual_mean_c": 25.65,
+      "kind": "observed"
+    },
+    {
+      "year": 2005,
+      "annual_mean_c": 25.58,
+      "kind": "observed"
+    },
+    {
+      "year": 2006,
+      "annual_mean_c": 25.72,
+      "kind": "observed"
+    },
+    {
+      "year": 2007,
+      "annual_mean_c": 25.67,
+      "kind": "observed"
+    },
+    {
+      "year": 2008,
+      "annual_mean_c": 25.55,
+      "kind": "observed"
+    },
+    {
+      "year": 2009,
+      "annual_mean_c": 26.05,
+      "kind": "observed"
+    },
+    {
+      "year": 2010,
+      "annual_mean_c": 26.03,
+      "kind": "observed"
+    },
+    {
+      "year": 2011,
+      "annual_mean_c": 25.62,
+      "kind": "observed"
+    },
+    {
+      "year": 2012,
+      "annual_mean_c": 25.6,
+      "kind": "observed"
+    },
+    {
+      "year": 2013,
+      "annual_mean_c": 25.68,
+      "kind": "observed"
+    },
+    {
+      "year": 2014,
+      "annual_mean_c": 25.73,
+      "kind": "observed"
+    },
+    {
+      "year": 2015,
+      "annual_mean_c": 25.92,
+      "kind": "observed"
+    },
+    {
+      "year": 2016,
+      "annual_mean_c": 26.2,
+      "kind": "observed"
+    },
+    {
+      "year": 2017,
+      "annual_mean_c": 26.04,
+      "kind": "observed"
+    },
+    {
+      "year": 2018,
+      "annual_mean_c": 25.9,
+      "kind": "observed"
+    },
+    {
+      "year": 2019,
+      "annual_mean_c": 25.86,
+      "kind": "observed"
+    },
+    {
+      "year": 2020,
+      "annual_mean_c": 25.78,
+      "kind": "observed"
+    },
+    {
+      "year": 2021,
+      "annual_mean_c": 25.93,
+      "kind": "observed"
+    }
+  ],
+  "forecast": [
+    {
+      "year": 2022,
+      "predicted_annual_mean_c": 25.93,
+      "kind": "forecast",
+      "method": "persistence"
+    },
+    {
+      "year": 2023,
+      "predicted_annual_mean_c": 25.93,
+      "kind": "forecast",
+      "method": "persistence"
+    },
+    {
+      "year": 2024,
+      "predicted_annual_mean_c": 25.93,
+      "kind": "forecast",
+      "method": "persistence"
+    },
+    {
+      "year": 2025,
+      "predicted_annual_mean_c": 25.93,
+      "kind": "forecast",
+      "method": "persistence"
+    },
+    {
+      "year": 2026,
+      "predicted_annual_mean_c": 25.93,
+      "kind": "forecast",
+      "method": "persistence"
+    }
+  ],
+  "test_predictions": [
+    {
+      "year": 2001,
+      "actual": 25.6,
+      "predicted": 25.354,
+      "naive": 25.53
+    },
+    {
+      "year": 2002,
+      "actual": 25.74,
+      "predicted": 25.388,
+      "naive": 25.6
+    },
+    {
+      "year": 2003,
+      "actual": 25.61,
+      "predicted": 25.435,
+      "naive": 25.74
+    },
+    {
+      "year": 2004,
+      "actual": 25.65,
+      "predicted": 25.378,
+      "naive": 25.61
+    },
+    {
+      "year": 2005,
+      "actual": 25.58,
+      "predicted": 25.404,
+      "naive": 25.65
+    },
+    {
+      "year": 2006,
+      "actual": 25.72,
+      "predicted": 25.433,
+      "naive": 25.58
+    },
+    {
+      "year": 2007,
+      "actual": 25.67,
+      "predicted": 25.427,
+      "naive": 25.72
+    },
+    {
+      "year": 2008,
+      "actual": 25.55,
+      "predicted": 25.407,
+      "naive": 25.67
+    },
+    {
+      "year": 2009,
+      "actual": 26.05,
+      "predicted": 25.365,
+      "naive": 25.55
+    },
+    {
+      "year": 2010,
+      "actual": 26.03,
+      "predicted": 25.578,
+      "naive": 26.05
+    },
+    {
+      "year": 2011,
+      "actual": 25.62,
+      "predicted": 25.391,
+      "naive": 26.03
+    },
+    {
+      "year": 2012,
+      "actual": 25.6,
+      "predicted": 25.332,
+      "naive": 25.62
+    },
+    {
+      "year": 2013,
+      "actual": 25.68,
+      "predicted": 25.474,
+      "naive": 25.6
+    },
+    {
+      "year": 2014,
+      "actual": 25.73,
+      "predicted": 25.449,
+      "naive": 25.68
+    },
+    {
+      "year": 2015,
+      "actual": 25.92,
+      "predicted": 25.536,
+      "naive": 25.73
+    },
+    {
+      "year": 2016,
+      "actual": 26.2,
+      "predicted": 25.528,
+      "naive": 25.92
+    },
+    {
+      "year": 2017,
+      "actual": 26.04,
+      "predicted": 25.493,
+      "naive": 26.2
+    },
+    {
+      "year": 2018,
+      "actual": 25.9,
+      "predicted": 25.418,
+      "naive": 26.04
+    },
+    {
+      "year": 2019,
+      "actual": 25.86,
+      "predicted": 25.428,
+      "naive": 25.9
+    },
+    {
+      "year": 2020,
+      "actual": 25.78,
+      "predicted": 25.521,
+      "naive": 25.86
+    },
+    {
+      "year": 2021,
+      "actual": 25.93,
+      "predicted": 25.5,
+      "naive": 25.78
+    }
+  ]
+}

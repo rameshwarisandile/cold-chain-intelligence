@@ -7,6 +7,7 @@ export const generateFinalReport = async (req: AuthRequest, res: Response, next:
     const { shipmentId } = req.params;
     
     const [[shipment]] = await pool.execute('SELECT * FROM shipments WHERE id = ?', [shipmentId]) as any;
+    if (!shipment) return res.status(404).json({ success: false, message: 'Shipment not found' });
     const [alerts] = await pool.execute('SELECT * FROM alerts WHERE shipment_id = ?', [shipmentId]);
     const [incidents] = await pool.execute('SELECT * FROM incidents WHERE shipment_id = ?', [shipmentId]);
     const [handovers] = await pool.execute('SELECT * FROM handover_records WHERE shipment_id = ?', [shipmentId]);
@@ -31,7 +32,12 @@ export const generateFinalReport = async (req: AuthRequest, res: Response, next:
 
 export const getReports = async (req: AuthRequest, res: Response, next: NextFunction) => {
   try {
-    const [rows] = await pool.execute('SELECT id, report_code, shipment_id, type, created_at FROM reports ORDER BY created_at DESC');
+    const [rows] = await pool.execute(
+      `SELECT r.id, r.report_code, r.shipment_id, r.report_type, r.title, r.generated_at,
+       s.shipment_code, s.product_name
+       FROM reports r LEFT JOIN shipments s ON s.id = r.shipment_id
+       ORDER BY r.generated_at DESC`
+    );
     res.json({ success: true, data: rows });
   } catch (error) { next(error); }
 };

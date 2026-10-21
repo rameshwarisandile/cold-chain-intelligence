@@ -1,9 +1,9 @@
-import React, { useState } from 'react';
-import { Outlet, Link, useLocation } from 'react-router-dom';
+﻿import React, { useState } from 'react';
+import { Outlet, Link, useLocation, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard, Package, Activity, AlertTriangle, TrendingUp, Search, Sliders,
   Bell, Shield, CheckSquare, ArrowUpCircle, Clock, Link2, Users, AlertOctagon,
-  Star, Wifi, Route, BarChart2, FileText, Menu, User, Settings, LogOut, X,
+  Star, Wifi, Route, BarChart2, FileText, Menu, User, X, Database,
   ChevronDown,
 } from 'lucide-react';
 import { useAuth } from '../contexts/AuthContext';
@@ -19,6 +19,7 @@ const navItems = [
     { label: 'Risk Prediction', path: '/ai/risk', icon: TrendingUp },
     { label: 'Root Cause Analysis', path: '/ai/root-cause', icon: Search },
     { label: 'What-if Simulator', path: '/ai/what-if', icon: Sliders },
+    { label: 'Dataset Intelligence', path: '/ai/datasets', icon: Database },
   ]},
   { section: 'RESPONSE', items: [
     { label: 'Smart Alerts', path: '/alerts', icon: Bell },
@@ -60,106 +61,33 @@ function roleBadgeColor(role?: string) {
 }
 
 export default function AppLayout() {
-  const [mobileOpen, setMobileOpen] = useState(false);
   const [notifOpen, setNotifOpen] = useState(false);
+  const [featuresOpen, setFeaturesOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState('ALL');
   const location = useLocation();
-  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+  const { user } = useAuth();
 
   const notifications = [
-    { id: 1, title: 'Critical: CHL-002 Temp Breach', desc: 'Fresh milk at 8.5°C', time: '2m', unread: true },
+    { id: 1, title: 'Critical: CHL-002 Temp Breach', desc: 'Fresh milk at 8.5Â°C', time: '2m', unread: true },
     { id: 2, title: 'Rescue Mode Activated', desc: 'CHL-002 re-routed to Lonavala', time: '5m', unread: true },
     { id: 3, title: 'Risk Elevated: CHL-007', desc: 'Plasma shipment now HIGH risk', time: '12m', unread: true },
     { id: 4, title: 'Handover Pending', desc: 'CHL-002 awaiting confirmation', time: '1h', unread: false },
   ];
 
-  const Sidebar = () => (
-    <div className="w-64 sidebar-gradient text-slate-300 h-full flex flex-col">
-      <div className="p-5 border-b border-white/5 flex items-center gap-2.5">
-        <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-cold-400 to-navy-500 flex items-center justify-center text-lg shadow-lg shadow-cold-500/30">
-          ❄️
-        </div>
-        <div>
-          <div className="text-lg font-bold text-white tracking-wide">CHILLNET</div>
-          <div className="text-[10px] text-slate-400 uppercase tracking-widest">Cold Chain Platform</div>
-        </div>
-      </div>
-
-      <nav className="flex-1 overflow-y-auto sidebar-scroll p-3 space-y-5">
-        {navItems.map((group) => (
-          <div key={group.section}>
-            <div className="text-[10px] font-bold text-slate-500 mb-1.5 px-3 uppercase tracking-wider">{group.section}</div>
-            <div className="space-y-0.5">
-              {group.items.map(item => {
-                const Icon = item.icon;
-                const isActive = location.pathname === item.path || location.pathname.startsWith(item.path + '/');
-                return (
-                  <Link
-                    key={item.path}
-                    to={item.path}
-                    onClick={() => setMobileOpen(false)}
-                    className={`group flex items-center gap-3 px-3 py-2 rounded-lg transition-all duration-150 text-sm ${
-                      isActive
-                        ? 'bg-gradient-to-r from-cold-500/20 to-transparent text-white border-l-2 border-cold-400 shadow-inner'
-                        : 'text-slate-400 hover:text-white hover:bg-white/5'
-                    }`}
-                  >
-                    <span className={`p-1 rounded-md transition-colors ${isActive ? 'bg-cold-500/30 text-cold-300' : 'group-hover:bg-white/10'}`}>
-                      <Icon size={16} />
-                    </span>
-                    <span className="font-medium">{item.label}</span>
-                  </Link>
-                );
-              })}
-            </div>
-          </div>
-        ))}
-      </nav>
-
-      {/* User card at bottom */}
-      <div className="p-3 border-t border-white/5">
-        <div className="flex items-center gap-3 px-2 py-2 rounded-xl bg-white/5">
-          <div className="w-9 h-9 rounded-full bg-gradient-to-br from-cold-400 to-navy-500 text-white flex items-center justify-center font-bold text-sm shadow-md">
-            {getInitials(user?.full_name || 'User')}
-          </div>
-          <div className="flex-1 min-w-0">
-            <div className="text-sm font-semibold text-white truncate">{user?.full_name || 'User'}</div>
-            <span className={`inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium ${roleBadgeColor(user?.role_name)}`}>
-              {user?.role_name || 'Member'}
-            </span>
-          </div>
-          <button onClick={logout} className="p-1.5 rounded-lg text-slate-400 hover:text-red-400 hover:bg-red-500/10 transition-colors" title="Logout">
-            <LogOut size={16} />
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-
   return (
     <div className="flex h-screen bg-slate-100">
-      <aside className="hidden md:block shrink-0">
-        <Sidebar />
-      </aside>
-
-      {mobileOpen && (
-        <div className="fixed inset-0 z-50 md:hidden flex">
-          <div className="fixed inset-0 bg-black/60 backdrop-blur-sm" onClick={() => setMobileOpen(false)} />
-          <div className="relative w-64 max-w-sm h-full">
-            <Sidebar />
-          </div>
-        </div>
-      )}
 
       <main className="flex-1 flex flex-col h-screen overflow-hidden">
-        <header className="h-16 bg-white/80 backdrop-blur border-b border-slate-200 flex items-center justify-between px-4 md:px-6 shrink-0">
+        <header className="min-h-16 bg-white/90 backdrop-blur border-b border-slate-200 flex items-center justify-between px-4 md:px-6 shrink-0">
           <div className="flex items-center gap-3">
-            <button className="md:hidden p-2 -ml-2 text-slate-600 hover:bg-slate-100 rounded-lg" onClick={() => setMobileOpen(true)}>
+            <button className="md:hidden p-2 -ml-2 text-slate-600 hover:bg-slate-100 rounded-lg" onClick={() => { if (!featuresOpen && location.pathname !== '/dashboard') navigate('/dashboard'); if (!featuresOpen) setActiveSection('ALL'); setFeaturesOpen(o => !o); }}>
               <Menu size={22} />
             </button>
-            <div className="hidden md:flex items-center gap-2 text-slate-500 text-sm">
-              <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse"></span>
-              <span className="font-medium">Database telemetry connected</span>
-            </div>
+            <Link to="/dashboard" className="hidden md:flex items-center gap-2 text-slate-700 font-bold tracking-[0.2em]">
+              <span className="w-9 h-9 rounded-xl bg-gradient-to-br from-cyan-500 to-blue-700 text-white flex items-center justify-center"><Activity size={19} /></span>
+              <span>CHILLNET<small className="block text-[9px] text-slate-400 tracking-[0.22em] font-semibold">COLD CHAIN PLATFORM</small></span>
+            </Link>
           </div>
 
           <div className="flex items-center gap-2">
@@ -207,11 +135,11 @@ export default function AppLayout() {
 
             {/* User avatar + role */}
             <div className="flex items-center gap-2.5 pl-2 border-l border-slate-200 ml-1">
-              <div className="w-9 h-9 rounded-full bg-gradient-to-br from-cold-400 to-navy-500 text-white flex items-center justify-center font-bold text-sm shadow-md cursor-pointer">
+              <Link to="/profile" className="w-9 h-9 rounded-full bg-gradient-to-br from-cold-400 to-navy-500 text-white flex items-center justify-center font-bold text-sm shadow-md" title="My Profile">
                 {getInitials(user?.full_name || 'User')}
-              </div>
+              </Link>
               <div className="hidden sm:block">
-                <div className="text-sm font-semibold text-slate-800 leading-tight">{user?.full_name || 'User'}</div>
+                <Link to="/profile" className="text-sm font-semibold text-slate-800 leading-tight hover:text-cold-700">{user?.full_name || 'User'}</Link>
                 <span className={`inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-medium ${roleBadgeColor(user?.role_name).replace('/20', '/10').replace('text-', 'text-')}`}>
                   {user?.role_name || 'Member'}
                 </span>
@@ -219,6 +147,21 @@ export default function AppLayout() {
             </div>
           </div>
         </header>
+
+        <nav className="relative z-30 bg-white border-b border-slate-200 px-4 md:px-6 shrink-0">
+          <div className="flex items-center gap-2 overflow-x-auto py-2">
+            <button onClick={() => { if (!featuresOpen && location.pathname !== '/dashboard') navigate('/dashboard'); if (!featuresOpen) setActiveSection('ALL'); setFeaturesOpen(o => !o); }} className={`shrink-0 rounded-xl px-4 py-2 text-sm font-semibold flex items-center gap-2 ${featuresOpen ? 'bg-cold-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}>
+              <Menu size={17} /> All Features <ChevronDown size={15} className={`transition-transform ${featuresOpen ? 'rotate-180' : ''}`} />
+            </button>
+            {navItems.map(group => <button key={group.section} onClick={() => { if (location.pathname !== '/dashboard') navigate('/dashboard'); setActiveSection(group.section); setFeaturesOpen(true); }} className={`shrink-0 rounded-xl px-3 py-2 text-xs font-bold tracking-wide hover:bg-slate-100 hover:text-cold-700 ${activeSection === group.section ? 'text-cold-700 bg-cold-50' : 'text-slate-500'}`}>{group.section} <span className="text-slate-400">{group.items.length}</span></button>)}
+          </div>
+          {featuresOpen && <div className="max-h-[52vh] overflow-y-auto bg-slate-950 text-white rounded-b-2xl shadow-xl border-t border-white/10 px-4 md:px-7 py-5">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-4 gap-y-5">
+              {navItems.filter(group => activeSection === 'ALL' || group.section === activeSection).map(group => <section key={group.section}><h3 className="text-[11px] font-bold tracking-[0.2em] text-cold-300 mb-2">{group.section}</h3><div className="space-y-1">{group.items.map(item => { const Icon = item.icon; return <Link key={item.path} to={item.path} onClick={() => setFeaturesOpen(false)} className={`flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-white/10 ${location.pathname === item.path ? 'bg-white/10' : ''}`}><span className="rounded-lg bg-cold-500/20 text-cold-300 p-2"><Icon size={18}/></span><span className="text-sm font-semibold">{item.label}</span></Link>; })}</div></section>)}
+              {activeSection === 'ALL' && <section><h3 className="text-[11px] font-bold tracking-[0.2em] text-cold-300 mb-2">ACCOUNT</h3><Link to="/profile" onClick={() => setFeaturesOpen(false)} className="flex items-center gap-3 rounded-xl px-3 py-2.5 hover:bg-white/10"><span className="rounded-lg bg-indigo-500/20 text-indigo-200 p-2"><User size={18}/></span><span className="text-sm font-semibold">My Profile</span></Link></section>}
+            </div>
+          </div>}
+        </nav>
 
         <div className="flex-1 overflow-y-auto bg-slate-50">
           <Outlet />

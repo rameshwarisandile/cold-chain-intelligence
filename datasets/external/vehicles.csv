@@ -1,0 +1,25 @@
+id,vehicle_number,type,reefer_brand,capacity_kg,temp_min,temp_max,status,organization_name,organization_id
+1,MH-01-AB-1234,refrigerated_truck,Carrier Transicold,9000,-25,25,in_transit,CHILLNET Transport Ltd,1
+2,MH-02-CD-5678,refrigerated_truck,Thermo King,8000,-25,25,in_transit,CHILLNET Transport Ltd,1
+3,DL-01-EF-9012,refrigerated_truck,Thermo King,12000,-25,25,available,BlueDart Express,2
+4,DL-04-GH-3456,refrigerated_truck,Carrier Transicold,10000,-25,25,in_transit,BlueDart Express,2
+5,KA-01-IJ-7890,refrigerated_truck,Daikin,7500,-5,25,available,Gati KWE,3
+6,KA-03-KL-1234,refrigerated_truck,Daikin,7500,-5,25,available,Gati KWE,3
+7,TN-01-MN-5678,refrigerated_truck,Thermo King,11000,-30,25,in_transit,V-Trans India,4
+8,TN-09-OP-9012,refrigerated_truck,Carrier Transicold,10000,-30,25,in_transit,V-Trans India,4
+9,MH-12-QR-3456,refrigerated_truck,Mitsubishi Heavy,8500,-25,25,available,Snowman Logistics,5
+10,MH-14-ST-7890,refrigerated_truck,Thermo King,8500,-25,25,in_transit,Snowman Logistics,5
+11,GJ-01-UV-1234,refrigerated_truck,Carrier Transicold,9500,-25,25,available,CHILLNET Transport Ltd,1
+12,GJ-05-WX-5678,refrigerated_truck,Mitsubishi Heavy,9500,-25,25,maintenance,CHILLNET Transport Ltd,1
+13,MH-04-YZ-1122,cold_van,Thermo King,1200,2,8,available,CHILLNET Transport Ltd,1
+14,GJ-06-AB-3344,refrigerated_truck,Carrier Transicold,10000,-25,25,available,CHILLNET Transport Ltd,1
+15,DL-08-CD-5566,container,Carrier Transicold,24000,-30,25,available,BlueDart Express,2
+16,KA-05-EF-7788,cold_van,Daikin,1000,2,8,available,Gati KWE,3
+17,TN-10-GH-9900,refrigerated_truck,Thermo King,9000,-25,25,maintenance,V-Trans India,4
+18,MH-15-IJ-2211,refrigerated_truck,Mitsubishi Heavy,8000,-25,25,available,Snowman Logistics,5
+19,RJ-14-KL-3344,refrigerated_truck,Carrier Transicold,9000,-25,25,available,BlueDart Express,2
+20,TS-09-MN-5566,cold_van,Thermo King,1500,2,8,available,Snowman Logistics,5
+21,WB-02-OP-7788,container,Daikin,22000,-30,25,available,Gati KWE,3
+22,UP-16-QR-9900,refrigerated_truck,Carrier Transicold,9500,-25,25,available,BlueDart Express,2
+23,MP-09-ST-1122,van,Mitsubishi Heavy,800,2,8,inactive,CHILLNET Transport Ltd,1
+24,AP-39-UV-3344,refrigerated_truck,Thermo King,9000,-25,25,available,V-Trans India,4

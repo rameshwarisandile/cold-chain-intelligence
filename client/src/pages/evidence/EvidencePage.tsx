@@ -1,8 +1,8 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import {
-  ShieldCheck, FileText, Image as ImageIcon, Signature, Barcode,
+  ShieldCheck, FileText, Image as ImageIcon, Signature, Barcode, FileSpreadsheet, MapPinned, Download,
   MapPin, Thermometer, DoorOpen, Cpu, CheckCircle, Plus, X, Search,
-  Clock, Camera, FileCheck, Eye,
+  Clock, Camera, FileCheck,
 } from 'lucide-react';
 import api from '../../utils/api';
 import { useAuth } from '../../contexts/AuthContext';
@@ -25,6 +25,8 @@ interface EvidenceItem {
   evidence_type?: EvidenceType;
   url?: string;
   file_name?: string;
+  file_path?: string;
+  file_type?: string;
   verified?: boolean;
   is_verified?: boolean;
   source?: string;
@@ -38,6 +40,7 @@ const typeMeta: Record<EvidenceType, { icon: React.ReactNode; label: string; col
   document: { icon: <FileText size={20} />, label: 'Document', color: 'bg-blue-100 text-blue-600' },
   signature: { icon: <Signature size={20} />, label: 'Signature', color: 'bg-purple-100 text-purple-600' },
   temperature_log: { icon: <Thermometer size={20} />, label: 'Temperature Log', color: 'bg-red-100 text-red-600' },
+  humidity_log: { icon: <Thermometer size={20} />, label: 'Humidity Log', color: 'bg-cyan-100 text-cyan-600' },
   gps_track: { icon: <MapPin size={20} />, label: 'GPS Track', color: 'bg-green-100 text-green-600' },
   door_log: { icon: <DoorOpen size={20} />, label: 'Door Log', color: 'bg-amber-100 text-amber-600' },
   reefer_log: { icon: <Cpu size={20} />, label: 'Reefer Log', color: 'bg-cyan-100 text-cyan-600' },
@@ -50,6 +53,74 @@ const isSystemSource = (e: EvidenceItem) => {
   const s = (e.source || '').toLowerCase();
   return e.system_generated || s === 'system' || s === 'iot sensor' || s === 'telematics';
 };
+
+const normalizeEvidence = (item: any): EvidenceItem => ({
+  ...item,
+  type: item.type || item.evidence_type || 'document',
+  url: item.url || item.file_path || undefined,
+  file_path: item.file_path || undefined,
+  file_name: item.file_name || undefined,
+  file_type: item.file_type || undefined,
+  verified: item.verified ?? item.is_verified,
+  description: item.description || 'Evidence attachment',
+  recorded_at: item.recorded_at || item.created_at,
+});
+
+function EvidenceAttachment({ item }: { item: EvidenceItem }) {
+  const [preview, setPreview] = useState('');
+  const [textPreview, setTextPreview] = useState('');
+  const path = item.file_path || item.url || '';
+  const imageFile = Boolean(item.file_type?.startsWith('image/') || /\.(png|jpe?g)$/i.test(item.file_name || ''));
+  useEffect(() => {
+    let objectUrl = '';
+    if (path.startsWith('blob:') && imageFile) {
+      setPreview(path);
+    } else if (path.startsWith('/evidence/files/') && imageFile) {
+      api.get(path, { responseType: 'blob' }).then(response => {
+        objectUrl = URL.createObjectURL(response.data);
+        setPreview(objectUrl);
+      }).catch(() => setPreview(''));
+    }
+    return () => { if (objectUrl) URL.revokeObjectURL(objectUrl); };
+  }, [path, imageFile]);
+
+  useEffect(() => {
+    if (!path.startsWith('/evidence/files/') || imageFile || !/\.(csv|gpx)$/i.test(item.file_name || '')) return;
+    api.get(path, { responseType: 'text' }).then(response => setTextPreview(String(response.data).split('\n').slice(0, 6).join('\n'))).catch(() => setTextPreview(''));
+  }, [path, imageFile, item.file_name]);
+
+  const download = async () => {
+    try {
+      if (!path.startsWith('/evidence/files/')) {
+        if (path.startsWith('blob:')) {
+          const anchor = document.createElement('a'); anchor.href = path; anchor.download = item.file_name || 'evidence-file'; anchor.click();
+        } else if (path) window.open(path, '_blank', 'noopener,noreferrer');
+        return;
+      }
+      const response = await api.get(path, { responseType: 'blob' });
+      const objectUrl = URL.createObjectURL(response.data);
+      const anchor = document.createElement('a');
+      anchor.href = objectUrl;
+      anchor.download = item.file_name || 'evidence-file';
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+      window.setTimeout(() => URL.revokeObjectURL(objectUrl), 1000);
+    } catch { toast.error('Unable to open this evidence attachment.'); }
+  };
+
+  if (!path && !item.file_name) return null;
+  const extension = item.file_name?.split('.').pop()?.toUpperCase() || item.file_type?.split('/').pop()?.toUpperCase() || 'FILE';
+  return <div className="mt-3 rounded-lg border border-slate-200 bg-slate-50 overflow-hidden">
+    {imageFile && preview && <img src={preview} alt={item.file_name || 'Evidence image'} className="w-full h-36 object-cover bg-white" />}
+    {textPreview && <pre className="max-h-24 overflow-hidden border-b border-slate-200 bg-white p-2 text-[10px] leading-4 text-slate-600">{textPreview}</pre>}
+    <div className="flex items-center gap-2 p-2.5 min-w-0">
+      <span className="shrink-0 text-cold-700">{imageFile ? <ImageIcon size={17}/> : extension === 'GPX' ? <MapPinned size={17}/> : <FileSpreadsheet size={17}/>}</span>
+      <span className="min-w-0 flex-1"><span className="block truncate text-xs font-medium text-slate-700">{item.file_name || 'Evidence attachment'}</span><span className="text-[10px] text-slate-400">{extension} file</span></span>
+      <button type="button" onClick={download} className="shrink-0 rounded-md p-1.5 text-cold-700 hover:bg-cold-100" title="Open or download attachment"><Download size={15}/></button>
+    </div>
+  </div>;
+}
 
 const EvidencePage = () => {
   const { user } = useAuth();
@@ -84,11 +155,11 @@ const EvidencePage = () => {
   useEffect(() => {
     if (!selectedShipment) return;
     setLoading(true);
-    api.get(`/evidence/shipment/${selectedShipment}`)
+    api.get(`/evidence/chain/${selectedShipment}`)
       .then(res => {
         const data = res.data?.data;
         if (Array.isArray(data) && data.length) {
-          setEvidenceList(data);
+          setEvidenceList(data.map(normalizeEvidence));
         } else {
           const mock = mockEvidence.filter(e => String(e.shipment_id) === String(selectedShipment));
           setEvidenceList(mock.length ? mock : mockEvidence);
@@ -115,14 +186,19 @@ const EvidencePage = () => {
   const addEvidence = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
-    formData.append('shipment_id', selectedShipment);
+    formData.set('shipment_id', selectedShipment);
+    formData.set('evidence_type', String(formData.get('type') || 'document'));
+    formData.delete('type');
+    formData.set('file_url', String(formData.get('file_url') || ''));
     try {
-      await api.post('/evidence', Object.fromEntries(formData));
+      await api.post('/evidence', formData);
       toast.success('Evidence added.');
       setShowModal(false);
-      const res = await api.get(`/evidence/shipment/${selectedShipment}`);
-      if (Array.isArray(res.data?.data)) setEvidenceList(res.data.data);
+      const res = await api.get(`/evidence/chain/${selectedShipment}`);
+      if (Array.isArray(res.data?.data)) setEvidenceList(res.data.data.map(normalizeEvidence));
     } catch {
+      const selectedFile = formData.get('file') as File | null;
+      const localFilePath = selectedFile?.size ? URL.createObjectURL(selectedFile) : '';
       const newItem: EvidenceItem = {
         id: Date.now(),
         evidence_type: String(formData.get('type')),
@@ -131,8 +207,10 @@ const EvidencePage = () => {
         source: user?.full_name || 'Manual',
         is_verified: false,
         recorded_at: new Date().toISOString(),
-        file_name: String(formData.get('file_name') || ''),
-        url: String(formData.get('url') || ''),
+        file_name: selectedFile?.name || '',
+        file_type: selectedFile?.type || undefined,
+        file_path: localFilePath || undefined,
+        url: localFilePath || String(formData.get('file_url') || ''),
       };
       setEvidenceList(prev => [newItem, ...prev]);
       setShowModal(false);
@@ -263,21 +341,14 @@ const EvidencePage = () => {
                   <div className="text-xs text-slate-400 mt-1.5 flex items-center gap-1">
                     <Clock size={11} /> {item.recorded_at ? new Date(item.recorded_at).toLocaleString() : 'N/A'}
                   </div>
-                  {(item.url || item.file_name) && (
-                    <a href={item.url || '#'} target="_blank" rel="noreferrer" className="text-xs text-cold-600 hover:underline mt-1 truncate">
-                      {item.file_name || 'View attachment'}
-                    </a>
-                  )}
-                  <div className="flex gap-2 mt-3 pt-3 border-t border-slate-100 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <EvidenceAttachment item={item} />
+                  <div className="flex gap-2 mt-3 pt-3 border-t border-slate-100 opacity-100 sm:opacity-0 sm:group-hover:opacity-100 sm:focus-within:opacity-100 transition-opacity">
                     {!verified && (
                       <button onClick={() => verifyEvidence(item.id || item._id || '')}
                         className="flex-1 text-xs bg-green-50 hover:bg-green-100 text-green-700 font-medium py-1.5 rounded-lg flex items-center justify-center gap-1">
                         <CheckCircle size={12} /> Verify
                       </button>
                     )}
-                    <button className="flex-1 text-xs bg-slate-50 hover:bg-slate-100 text-slate-700 font-medium py-1.5 rounded-lg flex items-center justify-center gap-1">
-                      <Eye size={12} /> View
-                    </button>
                   </div>
                 </div>
               );
@@ -320,6 +391,7 @@ const EvidencePage = () => {
                         <span>{item.source || 'Manual'}</span>
                         <span className="flex items-center gap-1"><Clock size={11} /> {item.recorded_at ? new Date(item.recorded_at).toLocaleString() : 'N/A'}</span>
                       </div>
+                      <EvidenceAttachment item={item} />
                     </div>
                   </div>
                 );
@@ -354,19 +426,26 @@ const EvidencePage = () => {
                   <option value="signature">Signature</option>
                   <option value="temperature_log">Temperature Log</option>
                   <option value="gps_track">GPS Track</option>
+                  <option value="humidity_log">Humidity Log</option>
                   <option value="door_log">Door Log</option>
                   <option value="reefer_log">Reefer Log</option>
                   <option value="action_proof">Action Proof</option>
-                  <option value="note">Note</option>
                 </select>
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-700">File Name (Optional)</label>
-                <input name="file_name" className="input mt-1" />
+                <label className="block text-sm font-medium text-slate-700">Attach a file (PNG, JPG, CSV, GPX; up to 10 MB)</label>
+                <input name="file" type="file" accept=".png,.jpg,.jpeg,.csv,.gpx,image/png,image/jpeg,text/csv,application/gpx+xml" className="input mt-1" onChange={event => {
+                  const file = event.currentTarget.files?.[0];
+                  const kind = file?.name.split('.').pop()?.toLowerCase();
+                  const typeSelect = event.currentTarget.form?.elements.namedItem('type') as HTMLSelectElement | null;
+                  if (typeSelect && ['png', 'jpg', 'jpeg'].includes(kind || '')) typeSelect.value = 'photo';
+                  else if (typeSelect && kind === 'gpx') typeSelect.value = 'gps_track';
+                  else if (typeSelect && kind === 'csv') typeSelect.value = 'temperature_log';
+                }} />
               </div>
               <div>
-                <label className="block text-sm font-medium text-slate-700">Attachment URL (Optional)</label>
-                <input name="url" type="url" className="input mt-1" />
+                <label className="block text-sm font-medium text-slate-700">External attachment URL (Optional)</label>
+                <input name="file_url" type="url" className="input mt-1" />
               </div>
               <div className="pt-2 flex justify-end gap-2">
                 <button type="button" onClick={() => setShowModal(false)} className="btn-secondary">Cancel</button>

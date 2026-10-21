@@ -1,0 +1,26 @@
+id,name,temp_min,temp_max,humidity_min,humidity_max,description,category_group,storage_class,example_products,sensitivity_level,max_excursion_minutes,door_open_limit_seconds,warning_margin_c,critical_margin_c,typical_shelf_life_days,monitoring_interval_min,temp_range_c,temp_band_width_c,requires_humidity_control
+1,Vaccines & Biologics,2.0,8.0,30.0,60.0,Temperature-sensitive vaccine shipments,Pharma,chilled,"Covishield, Covaxin, Pfizer vaccine (2-8C), hepatitis B, influenza",Critical,30,60,1.0,0.5,365,5,2 to 8,6.0,True
+2,Insulin & Pharma,2.0,8.0,30.0,60.0,Insulin and pharmaceutical products,Pharma,chilled,"Humalog, Insulin Glargine, injectables, eye drops",Critical,60,90,1.0,0.5,540,5,2 to 8,6.0,True
+3,Fresh Milk & Dairy,1.0,4.0,70.0,85.0,Fresh milk and dairy products,Dairy,chilled,"Full cream milk, toned milk, flavoured milk",High,60,120,0.5,0.5,5,10,1 to 4,3.0,True
+4,Cheese & Processed Dairy,1.0,6.0,65.0,80.0,Cheese and processed dairy,Dairy,chilled,"Paneer, cheese, cream",High,90,180,1.0,0.5,45,10,1 to 6,5.0,True
+5,Fresh Mangoes & Fruits,8.0,12.0,85.0,95.0,Fresh mango and tropical fruits,Fruits & Vegetables,cool,"Alphonso mango, Kesar mango, papaya, pineapple",Medium,180,300,1.5,1.0,14,15,8 to 12,4.0,True
+6,Fresh Vegetables,2.0,7.0,90.0,95.0,Fresh vegetables and leafy greens,Fruits & Vegetables,chilled,"Spinach, coriander, cauliflower, green peas",Medium,180,300,1.0,1.0,10,15,2 to 7,5.0,True
+7,Frozen Seafood,-20.0,-15.0,50.0,70.0,Frozen fish and seafood,Seafood,frozen,"Frozen pomfret, prawns, shrimp, tuna",High,60,120,2.0,2.0,365,10,-20 to -15,5.0,True
+8,Frozen Food Products,-18.0,-12.0,50.0,70.0,General frozen food products,Frozen Foods,frozen,"French fries, frozen peas, frozen parathas, nuggets",Medium,90,180,2.0,2.0,270,15,-18 to -12,6.0,True
+9,Ice Cream & Frozen Desserts,-25.0,-18.0,50.0,70.0,"Ice cream, kulfi and frozen desserts that soften and re-crystallise quickly",Frozen Foods,frozen,"Ice cream tubs, kulfi, frozen yogurt",High,30,60,2.0,1.5,365,10,-25 to -18,7.0,True
+10,Frozen Meat & Poultry,-22.0,-18.0,50.0,70.0,"Frozen chicken, mutton, beef and processed meat",Meat & Poultry,frozen,"Frozen chicken, mutton, sausages, kebabs",High,60,120,2.0,2.0,365,10,-22 to -18,4.0,True
+11,Fresh Chilled Meat & Poultry,0.0,4.0,85.0,90.0,Fresh chilled meat and poultry with a short shelf life,Meat & Poultry,chilled,"Fresh chicken, mutton, fresh sausages",Critical,30,60,1.0,0.5,5,5,0 to 4,4.0,True
+12,Fresh Chilled Fish & Seafood,0.0,4.0,90.0,95.0,Fresh (not frozen) fish and seafood kept on ice,Seafood,chilled,"Fresh pomfret, rohu, prawns on ice",Critical,30,60,1.0,0.5,4,5,0 to 4,4.0,True
+13,Eggs,4.0,8.0,70.0,80.0,Table eggs and egg products,Dairy,chilled,"Table eggs, liquid egg",Medium,120,240,1.0,1.0,35,15,4 to 8,4.0,True
+14,"Yogurt, Curd & Butter",2.0,6.0,65.0,80.0,Cultured dairy and dairy fats,Dairy,chilled,"Curd, yogurt, lassi, butter",High,60,120,1.0,0.5,21,10,2 to 6,4.0,True
+15,Blood & Blood Components (Chilled),1.0,6.0,30.0,60.0,Whole blood and red cell units,Pharma,chilled,"Packed red cells, whole blood",Critical,30,45,0.5,0.5,35,5,1 to 6,5.0,True
+16,Blood Plasma (Frozen),-30.0,-20.0,30.0,60.0,Frozen plasma units that must stay deeply frozen,Pharma,frozen,"Fresh frozen plasma, cryoprecipitate",Critical,30,45,2.0,1.0,365,5,-30 to -20,10.0,True
+17,Frozen Vaccines & Biologics,-25.0,-15.0,30.0,60.0,Vaccines and biologics shipped frozen,Pharma,frozen,"Varicella vaccine, certain biologics",Critical,30,45,2.0,1.0,365,5,-25 to -15,10.0,True
+18,Ultra-Cold Biologics,-90.0,-60.0,30.0,60.0,"mRNA vaccines, cell and gene therapy shipped on dry ice or ultra-low freezers",Pharma,ultra_cold,"mRNA vaccines, cell therapy samples",Critical,15,30,5.0,3.0,180,5,-90 to -60,30.0,True
+19,Controlled Room Temperature Pharma,15.0,25.0,30.0,60.0,"Tablets, capsules and syrups that need protection from heat",Pharma,ambient_controlled,"Antibiotic tablets, capsules, syrups",Medium,240,600,2.0,1.0,730,15,15 to 25,10.0,True
+20,Fresh Temperate Fruits,0.0,4.0,90.0,95.0,"Apples, grapes, citrus, berries",Fruits & Vegetables,chilled,"Apples, grapes, oranges, strawberries",Medium,180,300,1.0,1.0,60,15,0 to 4,4.0,True
+21,Bananas & Chilling-Sensitive Fruits,13.0,15.0,85.0,95.0,Fruits that get chilling injury below 12C,Fruits & Vegetables,cool,"Bananas, papaya, pineapple",Medium,180,300,1.0,1.0,14,15,13 to 15,2.0,True
+22,Potatoes & Root Vegetables,4.0,10.0,85.0,95.0,"Potatoes, carrots, beets and other root vegetables",Fruits & Vegetables,cool,"Potatoes, carrots, beetroot, ginger",Low,360,480,2.0,1.5,90,30,4 to 10,6.0,True
+23,Fresh Flowers,2.0,5.0,85.0,95.0,Cut flowers and floral products,Fruits & Vegetables,chilled,"Roses, gerbera, lilies",Medium,120,240,1.0,1.0,10,15,2 to 5,3.0,True
+24,Chocolate & Confectionery,12.0,20.0,40.0,60.0,Chocolate that blooms or melts outside its range,Packaged Foods,ambient_controlled,"Chocolate, candy, cocoa products",Low,240,480,2.0,2.0,180,30,12 to 20,8.0,True
+25,Fresh Juices & Beverages,1.0,5.0,60.0,80.0,Cold-pressed juices and chilled beverages,Packaged Foods,chilled,"Fresh juice, cold brew, chilled drinks",Medium,120,240,1.0,1.0,14,15,1 to 5,4.0,True

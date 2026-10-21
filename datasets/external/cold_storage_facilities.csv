@@ -1,0 +1,295 @@
+facility_id,project_id,facility_name,facility_category,city,district,state,latitude,longitude,nearest_hub_city,distance_to_hub_km,temp_min_c,temp_max_c,est_capacity_mt,state_capacity_lakh_mt,state_coverage_tier,approval_year,fully_funded,site_no,is_multi_site
+CSF-001,CCP-001,Synthite Industries Ltd,other,Prakasam,Prakasam,Andhra Pradesh,15.5,80.05,Hyderabad,268,2,8,1386,0.61,Medium,2011,True,1,False
+CSF-002,CCP-002,Nekkanti Sea Foods Ltd,seafood_aqua,East Godavari,East Godavari,Andhra Pradesh,16.99,82.25,Hyderabad,402,-25,-18,1386,0.61,Medium,2015,True,1,False
+CSF-003,CCP-003,Farm Gate Agro Milch Private Limited,dairy,Chittoor,Chittoor,Andhra Pradesh,13.22,79.1,Chennai,128,2,6,1386,0.61,Medium,2017,True,1,False
+CSF-004,CCP-004,Devi Aqua Tech Private Limited,seafood_aqua,East Godavari,East Godavari,Andhra Pradesh,16.99,82.25,Hyderabad,402,-25,-18,1386,0.61,Medium,2017,True,1,False
+CSF-005,CCP-005,Sandhya Marines Ltd.,seafood_aqua,West Godavari,West Godavari,Andhra Pradesh,16.71,81.1,Hyderabad,288,-25,-18,1386,0.61,Medium,2017,True,1,False
+CSF-006,CCP-006,Sai Marine Exports Private Limited,seafood_aqua,Visakhapatnam,Visakhapatnam,Andhra Pradesh,17.69,83.22,Hyderabad,503,-25,-18,1386,0.61,Medium,2018,True,1,False
+CSF-007,CCP-007,Mourya Aquex Private Limited,other,West Godavari,West Godavari,Andhra Pradesh,16.71,81.1,Hyderabad,288,2,8,1386,0.61,Medium,2018,True,1,False
+CSF-008,CCP-008,Sandhya Aqua Exports Private Limited,seafood_aqua,East Godavari,East Godavari,Andhra Pradesh,16.99,82.25,Hyderabad,402,-25,-18,1386,0.61,Medium,2018,True,1,False
+CSF-009,CCP-009,Sangam Milk Producer Company Limited,dairy,Chittoor,Chittoor,Andhra Pradesh,13.22,79.1,Chennai,128,2,6,1386,0.61,Medium,2018,True,1,False
+CSF-010,CCP-010,Fedora Sea Foods Private Limited,seafood_aqua,Nellore,Nellore,Andhra Pradesh,14.44,79.99,Chennai,154,-25,-18,1386,0.61,Medium,2019,True,1,False
+CSF-011,CCP-011,N K Marine Exports LLP,seafood_aqua,West Godavari,West Godavari,Andhra Pradesh,16.71,81.1,Hyderabad,288,-25,-18,1386,0.61,Medium,2019,True,1,False
+CSF-012,CCP-012,Srichakra Milk Products LLP,dairy,Anantapur,Anantapur,Andhra Pradesh,14.68,77.6,Bengaluru,190,2,6,1386,0.61,Medium,2020,True,1,False
+CSF-013,CCP-013,Veerabhadra Exports Private Limited.,other,East Godavari,East Godavari,Andhra Pradesh,16.99,82.25,Hyderabad,402,2,8,1386,0.61,Medium,2020,True,1,False
+CSF-014,CCP-014,Jaya Lakshmi Sea Foods Private Limited,seafood_aqua,Krishna,Krishna,Andhra Pradesh,16.19,81.14,Hyderabad,312,-25,-18,1386,0.61,Medium,2020,False,1,False
+CSF-015,CCP-015,Coastal Corporation Limited,seafood_aqua,East Godavari,East Godavari,Andhra Pradesh,16.99,82.25,Hyderabad,402,-25,-18,1386,0.61,Medium,2020,True,1,False
+CSF-016,CCP-016,Varma Marine,seafood_aqua,West Godavari,West Godavari,Andhra Pradesh,16.71,81.1,Hyderabad,288,-25,-18,1386,0.61,Medium,2020,False,1,False
+CSF-017,CCP-017,Aparna Marine Exports,seafood_aqua,Guntur,Guntur,Andhra Pradesh,16.31,80.44,Hyderabad,240,-25,-18,1386,0.61,Medium,2021,True,1,False
+CSF-018,CCP-018,Mulpuri Aqua Processors,seafood_aqua,Krishna,Krishna,Andhra Pradesh,16.19,81.14,Hyderabad,312,-25,-18,1386,0.61,Medium,2021,False,1,False
+CSF-019,CCP-019,Krishna Coastal Foods Private Limited,seafood_aqua,Krishna,Krishna,Andhra Pradesh,16.19,81.14,Hyderabad,312,-25,-18,1386,0.61,Medium,2021,False,1,False
+CSF-020,CCP-020,SAM Aqua Exports LLP,seafood_aqua,Krishna,Krishna,Andhra Pradesh,16.19,81.14,Hyderabad,312,-25,-18,1386,0.61,Medium,2022,False,1,False
+CSF-021,CCP-021,Andman Cold Chain,storage_logistics,Port Blair,Port Blair,Andaman and Nicobar Islands,11.62,92.73,Kolkata,1303,-25,8,500,0.01,Low,2017,True,1,False
+CSF-022,CCP-022,Gangri Food Products,other,Tawang,Tawang,Arunachal Pradesh,27.59,91.86,Kolkata,660,2,8,1000,0.01,Low,2017,True,1,False
+CSF-023,CCP-023,Global Entrade,other,Guwahati,Guwahati,Assam,26.14,91.74,Kolkata,524,2,8,2000,0.08,Low,2012,True,1,False
+CSF-024,CCP-024,E-appliances,other,Guwahati,Guwahati,Assam,26.14,91.74,Kolkata,524,2,8,2000,0.08,Low,2013,True,1,False
+CSF-025,CCP-025,Ganga Dairy Ltd.,dairy,Begusarai,Begusarai,Bihar,25.42,86.13,Kolkata,390,2,6,5857,0.41,Medium,2009,True,1,False
+CSF-026,CCP-026,RK Agri Biz LLP,other,Muzaffarpur,Muzaffarpur,Bihar,26.12,85.39,Kolkata,496,2,8,5857,0.41,Medium,2017,True,1,False
+CSF-027,CCP-027,ABZ Agro Private Limited,fruit_veg_agro,Kishanganj,Kishanganj,Bihar,26.1,87.94,Kolkata,395,2,12,5857,0.41,Medium,2019,True,1,False
+CSF-028,CCP-028,L.L. Logistics Private Limited,storage_logistics,Raipur,Raipur,Chhattisgarh,21.25,81.63,Nagpur,264,-25,8,3667,0.11,Low,2012,True,1,False
+CSF-029,CCP-029,Utsav Organic and Cold Chain,storage_logistics,Raipur,Raipur,Chhattisgarh,21.25,81.63,Nagpur,264,-25,8,3667,0.11,Low,2012,True,1,False
+CSF-030,CCP-030,Hi-Tech Frozen Facilities Private Limited.,frozen_food,Surat,Surat,Gujarat,21.17,72.83,Nashik,164,-25,-18,2393,0.67,Medium,2009,True,1,False
+CSF-031,CCP-031,Sabarkantha Dist. Co-op Society,other,Sabarkantha,Sabarkantha,Gujarat,23.6,72.97,Nashik,409,2,8,2393,0.67,Medium,2011,True,1,False
+CSF-032,CCP-032,Natural Frozen and Dehydrated Foods,frozen_food,Bhavnagar,Bhavnagar,Gujarat,21.76,72.15,Nashik,260,-25,-18,2393,0.67,Medium,2011,True,1,False
+CSF-033,CCP-033,Gayatri Dairy Products Private Limited,dairy,Mehsana,Mehsana,Gujarat,23.59,72.37,Nashik,426,2,6,2393,0.67,Medium,2012,True,1,False
+CSF-034,CCP-034,Asandas and Sons,other,Mehsana,Mehsana,Gujarat,23.59,72.37,Nashik,426,2,8,2393,0.67,Medium,2013,True,1,False
+CSF-035,CCP-035,Innovative Cuisine Private Limited.,other,Vadodara,Vadodara,Gujarat,22.31,73.18,Nashik,265,2,8,2393,0.67,Medium,2013,True,1,False
+CSF-036,CCP-036,Panchmahal Dist Co-Operative Milk Producers' Union Ltd.,dairy,Panchmahal,Panchmahal,Gujarat,22.78,73.61,Nashik,310,2,6,2393,0.67,Medium,2013,True,1,False
+CSF-037,CCP-037,Vimal Dairy Private Limited,dairy,Mehsana,Mehsana,Gujarat,23.59,72.37,Nashik,426,2,6,2393,0.67,Medium,2015,True,1,False
+CSF-038,CCP-038,Mehsana Dairy and Food Products Ltd,dairy,Mehsana,Mehsana,Gujarat,23.59,72.37,Nashik,426,2,6,2393,0.67,Medium,2017,True,1,False
+CSF-039,CCP-039,Kitchen Xpress Overseas Ltd.,other,Mehsana,Mehsana,Gujarat,23.59,72.37,Nashik,426,2,8,2393,0.67,Medium,2017,True,1,False
+CSF-040,CCP-040,Sabarkantha District Co-operative Milk Producers' Union Limited,dairy,Sabarkantha,Sabarkantha,Gujarat,23.6,72.97,Nashik,409,2,6,2393,0.67,Medium,2017,True,1,False
+CSF-041,CCP-041,Ahmedabad District Co – operative Milk Producer’s Union Limited,dairy,Ahmedabad,Ahmedabad,Gujarat,23.02,72.57,Nashik,359,2,6,2393,0.67,Medium,2017,True,1,False
+CSF-042,CCP-042,Saraf Foods Ltd,other,Vadodara,Vadodara,Gujarat,22.31,73.18,Nashik,265,2,8,2393,0.67,Medium,2017,True,1,False
+CSF-043,CCP-043,Teknofine Foods Private Limited,other,Banaskantha,Banaskantha,Gujarat,24.17,72.43,Jaipur,454,2,8,2393,0.67,Medium,2017,True,1,False
+CSF-044,CCP-044,Wholesome Foods,other,Kheda,Kheda,Gujarat,22.69,72.86,Nashik,314,2,8,2393,0.67,Medium,2017,True,1,False
+CSF-045,CCP-045,Instafarm Products Private Limited.,other,Mehsana,Mehsana,Gujarat,23.59,72.37,Nashik,426,2,8,2393,0.67,Medium,2018,True,1,False
+CSF-046,CCP-046,Asandas and Sons,other,Mehsana,Mehsana,Gujarat,23.59,72.37,Nashik,426,2,8,2393,0.67,Medium,2018,True,1,False
+CSF-047,CCP-047,Phoenix Frozen foods,frozen_food,Anand,Anand,Gujarat,22.56,72.95,Nashik,298,-25,-18,2393,0.67,Medium,2018,True,1,False
+CSF-048,CCP-048,Funwave Foods LLP,other,Morbi,Morbi,Gujarat,22.82,70.84,Nashik,438,2,8,2393,0.67,Medium,2020,True,1,False
+CSF-049,CCP-049,Bizz Corporation,other,Morbi,Morbi,Gujarat,22.82,70.84,Nashik,438,2,8,2393,0.67,Medium,2021,False,1,False
+CSF-050,CCP-050,Suri Agro Fresh Private Limited.,fruit_veg_agro,Sonepat,Sonepat,Haryana,28.99,77.02,Delhi,46,2,12,1833,0.55,Medium,2009,True,1,False
+CSF-051,CCP-051,Aligned Industries Ltd,other,Rewari,Rewari,Haryana,28.2,76.62,Delhi,74,2,8,1833,0.55,Medium,2012,True,1,False
+CSF-052,CCP-052,M J Logistic Services Ltd.,storage_logistics,Palwal,Palwal,Haryana,28.14,77.33,Delhi,54,-25,8,1833,0.55,Medium,2012,True,1,False
+CSF-053,CCP-053,Fresh Food Processing,fruit_veg_agro,Hisar,Hisar,Haryana,29.15,75.72,Delhi,157,2,12,1833,0.55,Medium,2014,True,1,False
+CSF-054,CCP-054,Hind Terminals Private Limited,other,Palwal,Palwal,Haryana,28.14,77.33,Delhi,54,2,8,1833,0.55,Medium,2015,True,1,False
+CSF-055,CCP-055,Transport Corporation of India Ltd,other,Gurugram,Gurugram,Haryana,28.46,77.03,Delhi,24,2,8,1833,0.55,Medium,2015,True,1,False
+CSF-056,CCP-056,Skylark Foods Private Limited,other,Sonepat,Sonepat,Haryana,28.99,77.02,Delhi,46,2,8,1833,0.55,Medium,2017,True,1,False
+CSF-057,CCP-057,VSM Food Cold Chain and Processors LLP,storage_logistics,Nuh,Nuh,Haryana,28.1,77.0,Delhi,61,-25,8,1833,0.55,Medium,2017,True,1,False
+CSF-058,CCP-058,Shell Mount Fresh,fruit_veg_agro,Sonepat,Sonepat,Haryana,28.99,77.02,Delhi,46,2,12,1833,0.55,Medium,2017,True,1,False
+CSF-059,CCP-059,Sterling Agro Industries Limited,fruit_veg_agro,Sonepat,Sonepat,Haryana,28.99,77.02,Delhi,46,2,12,1833,0.55,Medium,2017,True,1,False
+CSF-060,CCP-060,Microtrol Sterilisation Services,other,Bawal,Bawal,Haryana,28.08,76.58,Delhi,86,2,8,1833,0.55,Medium,2018,True,1,False
+CSF-061,CCP-061,Zanders Resorts Private Limited,other,Sirsa,Sirsa,Haryana,29.53,75.03,Delhi,235,2,8,1833,0.55,Medium,2020,False,1,False
+CSF-062,CCP-062,Nutrimed Dairy LLP,dairy,Faridabad,Faridabad,Haryana,28.41,77.31,Delhi,25,2,6,1833,0.55,Medium,2020,True,1,False
+CSF-063,CCP-063,Ambrozia Frozen Foods,frozen_food,Panchkula,Panchkula,Haryana,30.69,76.86,Delhi,233,-25,-18,1833,0.55,Medium,2021,False,1,False
+CSF-064,CCP-064,BVEG Foods Private Limited.,other,Sonepat,Sonepat,Haryana,28.99,77.02,Delhi,46,2,8,1833,0.55,Medium,2021,False,1,False
+CSF-065,CCP-065,Dev Bhumi Cold Chain Ltd,storage_logistics,Shimla,Shimla,Himachal Pradesh,31.1,77.17,Delhi,276,-25,8,1548,0.48,Medium,2011,True,1,False
+CSF-066,CCP-066,Aromatrix Flora Private Limited,other,Solan,Solan,Himachal Pradesh,30.91,77.1,Delhi,256,2,8,1548,0.48,Medium,2011,True,1,False
+CSF-067,CCP-067,Hillcrest Foods,other,Solan,Solan,Himachal Pradesh,30.91,77.1,Delhi,256,2,8,1548,0.48,Medium,2011,True,1,False
+CSF-068,CCP-068,Canvas Integrated Cold Chain,storage_logistics,Una,Una,Himachal Pradesh,31.47,76.27,Delhi,330,-25,8,1548,0.48,Medium,2011,True,1,False
+CSF-069,CCP-069,Fresh Produce Impex,fruit_veg_agro,Shimla,Shimla,Himachal Pradesh,31.1,77.17,Delhi,276,2,12,1548,0.48,Medium,2013,True,1,False
+CSF-070,CCP-070,Himalaya Cotton Yarn Ltd.,other,Solan,Solan,Himachal Pradesh,30.91,77.1,Delhi,256,2,8,1548,0.48,Medium,2013,True,1,False
+CSF-071,CCP-071,Adani Agri Fresh Ltd.,fruit_veg_agro,Shimla,Shimla,Himachal Pradesh,31.1,77.17,Delhi,276,2,12,1548,0.48,Medium,2013,True,1,False
+CSF-072,CCP-072,Him Fresh Produce Co.,fruit_veg_agro,Shimla,Shimla,Himachal Pradesh,31.1,77.17,Delhi,276,2,12,1548,0.48,Medium,2013,True,1,False
+CSF-073,CCP-073,Paonta Sahib Food Corporation,other,Solan,Solan,Himachal Pradesh,30.91,77.1,Delhi,256,2,8,1548,0.48,Medium,2013,True,1,False
+CSF-074,CCP-074,Pulkit Fresh and Healthy,fruit_veg_agro,Solan,Solan,Himachal Pradesh,30.91,77.1,Delhi,256,2,12,1548,0.48,Medium,2016,True,1,False
+CSF-075,CCP-075,Sai All Season Fruits and Vegetable,fruit_veg_agro,Solan,Solan,Himachal Pradesh,30.91,77.1,Delhi,256,2,12,1548,0.48,Medium,2018,True,1,False
+CSF-076,CCP-076,Vision Fresh and Frozen,frozen_food,Una,Una,Himachal Pradesh,31.47,76.27,Delhi,330,-25,-18,1548,0.48,Medium,2019,False,1,False
+CSF-077,CCP-077,Bija Agrifresh Private Limited,fruit_veg_agro,Kullu,Kullu,Himachal Pradesh,31.96,77.11,Delhi,372,2,12,1548,0.48,Medium,2020,True,1,False
+CSF-078,CCP-078,Kachroo Integrated Cold Chain,storage_logistics,Baramulla,Baramulla,Jammu and Kashmir,34.21,74.34,Delhi,679,-25,8,1143,0.08,Low,2013,True,1,False
+CSF-079,CCP-079,Mir Agro Industries,fruit_veg_agro,Pulwama,Pulwama,Jammu and Kashmir,33.87,74.9,Delhi,624,2,12,1143,0.08,Low,2013,True,1,False
+CSF-080,CCP-080,FIL Industries Ltd,other,Rangreth,Rangreth,Jammu and Kashmir,34.0,74.8,Delhi,641,2,8,1143,0.08,Low,2014,True,1,False
+CSF-081,CCP-081,Khyber Agro Farms Private Limited,fruit_veg_agro,Pulwama,Pulwama,Jammu and Kashmir,33.87,74.9,Delhi,624,2,12,1143,0.08,Low,2017,True,1,False
+CSF-082,CCP-082,Hyacinth Product,other,Srinagar,Srinagar,Jammu and Kashmir,34.08,74.8,Delhi,649,2,8,1143,0.08,Low,2017,True,1,False
+CSF-083,CCP-083,Atharvass Traders Private Limited,other,Hassan,Hassan,Karnataka,13.0,76.1,Bengaluru,162,2,8,1500,0.33,Medium,2009,True,1,True
+CSF-084,CCP-083,Atharvass Traders Private Limited,other,Belagavi,Belagavi,Karnataka,15.85,74.5,Pune,305,2,8,1500,0.33,Medium,2009,True,2,True
+CSF-085,CCP-083,Atharvass Traders Private Limited,other,Bengaluru,Bengaluru,Karnataka,12.97,77.59,Bengaluru,1,2,8,1500,0.33,Medium,2009,True,3,True
+CSF-086,CCP-084,Innova Agri Bio Park Ltd,other,Kolar,Kolar,Karnataka,13.14,78.13,Bengaluru,61,2,8,1500,0.33,Medium,2011,True,1,False
+CSF-087,CCP-085,Vijaykant Dairy and Food Products Ltd,dairy,Belagavi,Belagavi,Karnataka,15.85,74.5,Pune,305,2,6,1500,0.33,Medium,2013,True,1,False
+CSF-088,CCP-086,Basweshwar Industry,other,Belagavi,Belagavi,Karnataka,15.85,74.5,Pune,305,2,8,1500,0.33,Medium,2013,True,1,False
+CSF-089,CCP-087,Namdhari Animal Genetics Private Limited,other,Tumakuru,Tumakuru,Karnataka,13.34,77.1,Bengaluru,67,2,8,1500,0.33,Medium,2017,True,1,False
+CSF-090,CCP-088,Dairy Classic Ice Creams Private Limited,dairy,Ramanagara,Ramanagara,Karnataka,12.72,77.28,Bengaluru,44,2,6,1500,0.33,Medium,2017,True,1,False
+CSF-091,CCP-089,Srikrishna Milks Private Limited,dairy,Uttara Kannada,Uttara Kannada,Karnataka,14.81,74.13,Pune,414,2,6,1500,0.33,Medium,2017,True,1,False
+CSF-092,CCP-090,Malpefresh Marine Exports Private Limited,seafood_aqua,Udupi,Udupi,Karnataka,13.34,74.75,Bengaluru,311,-25,-18,1500,0.33,Medium,2017,True,1,False
+CSF-093,CCP-091,Hitech Food Process,other,Vijayapura,Vijayapura,Karnataka,16.83,75.71,Pune,272,2,8,1500,0.33,Medium,2018,True,1,False
+CSF-094,CCP-092,Ideal Icecream,other,Dakshina Kannada,Dakshina Kannada,Karnataka,12.87,74.84,Bengaluru,299,2,8,1500,0.33,Medium,2018,True,1,False
+CSF-095,CCP-093,Yashaswi Fish Meal and Oil Company,seafood_aqua,Dakshina Kannada,Dakshina Kannada,Karnataka,12.87,74.84,Bengaluru,299,-25,-18,1500,0.33,Medium,2018,True,1,False
+CSF-096,CCP-094,BAMUL,other,Ramanagara,Ramanagara,Karnataka,12.72,77.28,Bengaluru,44,2,8,1500,0.33,Medium,2019,True,1,False
+CSF-097,CCP-095,Square Meal Private Limited,other,Bengaluru,Bengaluru,Karnataka,12.97,77.59,Bengaluru,1,2,8,1500,0.33,Medium,2020,False,1,False
+CSF-098,CCP-096,Golden Hatcheries,seafood_aqua,Haveri,Haveri,Karnataka,14.79,75.4,Bengaluru,311,-25,-18,1500,0.33,Medium,2020,False,1,False
+CSF-099,CCP-097,Inkal Ventures Private Limited,other,Pathanamthitta,Pathanamthitta,Kerala,9.26,76.79,Bengaluru,422,2,8,1222,0.22,Low,2011,True,1,False
+CSF-100,CCP-098,S H Cold Storage Private Limited.,storage_logistics,Alappuzha,Alappuzha,Kerala,9.49,76.34,Bengaluru,411,-25,8,1222,0.22,Low,2011,True,1,False
+CSF-101,CCP-099,Abad Fisheries Private Limited,seafood_aqua,Kochi,Kochi,Kerala,9.93,76.27,Bengaluru,368,-25,-18,1222,0.22,Low,2017,True,1,False
+CSF-102,CCP-100,Sun Aquatic Products Private Limited,seafood_aqua,Alappuzha,Alappuzha,Kerala,9.49,76.34,Bengaluru,411,-25,-18,1222,0.22,Low,2017,False,1,False
+CSF-103,CCP-101,Om Agro Products,fruit_veg_agro,Jabalpur,Jabalpur,Madhya Pradesh,23.18,79.99,Nagpur,245,2,12,1684,0.32,Medium,2012,True,1,False
+CSF-104,CCP-102,Bhanu Farms Ltd.,fruit_veg_agro,Jabalpur,Jabalpur,Madhya Pradesh,23.18,79.99,Nagpur,245,2,12,1684,0.32,Medium,2013,True,1,False
+CSF-105,CCP-103,Brij Dairy,dairy,Betul,Betul,Madhya Pradesh,21.91,77.9,Nagpur,149,2,6,1684,0.32,Medium,2013,True,1,False
+CSF-106,CCP-104,Sahara Frozen Foods,frozen_food,Morena,Morena,Madhya Pradesh,26.5,78.0,Jaipur,225,-25,-18,1684,0.32,Medium,2018,True,1,False
+CSF-107,CCP-105,Jamnadas Industries,other,Indore,Indore,Madhya Pradesh,22.72,75.86,Nashik,371,2,8,1684,0.32,Medium,2018,True,1,False
+CSF-108,CCP-106,Vardhman Agrofresh Products,fruit_veg_agro,Bhopal,Bhopal,Madhya Pradesh,23.26,77.41,Nagpur,292,2,12,1684,0.32,Medium,2019,False,1,False
+CSF-109,CCP-107,Ariba Foods Private Limited,other,Ujjain,Ujjain,Madhya Pradesh,23.18,75.78,Nagpur,409,2,8,1684,0.32,Medium,2021,False,1,False
+CSF-110,CCP-108,Triveni Food Processors,other,Barwani,Barwani,Madhya Pradesh,22.04,74.9,Nashik,255,2,8,1684,0.32,Medium,2021,False,1,False
+CSF-111,CCP-109,Freshtrop Fruits Ltd.,fruit_veg_agro,Nashik,Nashik,Maharashtra,20.0,73.79,Nashik,0,2,12,2010,1.95,High,2009,True,1,False
+CSF-112,CCP-110,I.G. International,other,Amravati,Amravati,Maharashtra,20.93,77.75,Nagpur,141,2,8,2010,1.95,High,2011,True,1,False
+CSF-113,CCP-111,Saastha Warehousing Ltd,storage_logistics,Raigad,Raigad,Maharashtra,18.64,72.88,Mumbai,48,-25,8,2010,1.95,High,2011,True,1,False
+CSF-114,CCP-112,Savla Foods and Cold Storage Private Limited,storage_logistics,Mumbai,Mumbai,Maharashtra,19.08,72.88,Mumbai,1,-25,8,2010,1.95,High,2011,True,1,False
+CSF-115,CCP-113,"Warana Dairy and Agro Industries Ltd,",dairy,Solapur,Solapur,Maharashtra,17.66,75.91,Pune,237,2,6,2010,1.95,High,2011,True,1,False
+CSF-116,CCP-114,Blue Fin Frozen Private Limited,frozen_food,Raigad,Raigad,Maharashtra,18.64,72.88,Mumbai,48,-25,-18,2010,1.95,High,2012,True,1,False
+CSF-117,CCP-115,B. Y. Agro and Infra Private Limited,fruit_veg_agro,Nagpur,Nagpur,Maharashtra,21.15,79.09,Nagpur,1,2,12,2010,1.95,High,2012,True,1,False
+CSF-118,CCP-116,Western Hill Foods Ltd,other,Pune,Pune,Maharashtra,18.52,73.86,Pune,0,2,8,2010,1.95,High,2012,True,1,False
+CSF-119,CCP-117,Haldiram Foods Intl. Limited,other,Nagpur,Nagpur,Maharashtra,21.15,79.09,Nagpur,1,2,8,2010,1.95,High,2012,True,1,False
+CSF-120,CCP-118,Cold Star Logistics Private Limited.,storage_logistics,Raigad,Raigad,Maharashtra,18.64,72.88,Mumbai,48,-25,8,2010,1.95,High,2012,True,1,False
+CSF-121,CCP-119,Baramati Agro Limited,fruit_veg_agro,Pune,Pune,Maharashtra,18.52,73.86,Pune,0,2,12,2010,1.95,High,2013,True,1,False
+CSF-122,CCP-120,Elaf Cold Storage,storage_logistics,Raigad,Raigad,Maharashtra,18.64,72.88,Mumbai,48,-25,8,2010,1.95,High,2013,True,1,False
+CSF-123,CCP-121,Indapur Dairy and Milk Products Ltd,dairy,Pune,Pune,Maharashtra,18.52,73.86,Pune,0,2,6,2010,1.95,High,2013,True,1,False
+CSF-124,CCP-122,Mhetre Foods Private Limited,other,Pune,Pune,Maharashtra,18.52,73.86,Pune,0,2,8,2010,1.95,High,2013,True,1,False
+CSF-125,CCP-123,Omni Fresh Agro,fruit_veg_agro,Nashik,Nashik,Maharashtra,20.0,73.79,Nashik,0,2,12,2010,1.95,High,2013,True,1,False
+CSF-126,CCP-124,Saikrupa Industries,other,Nashik,Nashik,Maharashtra,20.0,73.79,Nashik,0,2,8,2010,1.95,High,2013,True,1,False
+CSF-127,CCP-125,Shivtirth Dairy and Agro Producers Company Ltd,dairy,Sangli,Sangli,Maharashtra,16.85,74.58,Pune,201,2,6,2010,1.95,High,2013,True,1,False
+CSF-128,CCP-126,Sunfresh Agro Industries Private Limited,fruit_veg_agro,Ahmednagar,Ahmednagar,Maharashtra,19.09,74.74,Pune,112,2,12,2010,1.95,High,2013,True,1,False
+CSF-129,CCP-127,Tirupati Balaji Agro Products Private Limited,fruit_veg_agro,Pune,Pune,Maharashtra,18.52,73.86,Pune,0,2,12,2010,1.95,High,2013,True,1,False
+CSF-130,CCP-128,D.J. Exports Pvt.Ltd.,other,Thane,Thane,Maharashtra,19.22,72.98,Mumbai,19,2,8,2010,1.95,High,2013,True,1,True
+CSF-131,CCP-128,D.J. Exports Pvt.Ltd.,other,Pune,Pune,Maharashtra,18.52,73.86,Pune,0,2,8,2010,1.95,High,2013,True,2,True
+CSF-132,CCP-129,Forstar Frozen Food Private Limited.,frozen_food,Navi Mumbai,Navi Mumbai,Maharashtra,19.03,73.03,Mumbai,17,-25,-18,2010,1.95,High,2013,True,1,False
+CSF-133,CCP-130,Global Foods,other,Nagpur,Nagpur,Maharashtra,21.15,79.09,Nagpur,1,2,8,2010,1.95,High,2013,True,1,False
+CSF-134,CCP-131,VaishVik Foods Pvt.LTd.,other,Satara,Satara,Maharashtra,17.68,74.0,Pune,95,2,8,2010,1.95,High,2013,True,1,False
+CSF-135,CCP-132,Swaraj India Industries Ltd.,other,Satara,Satara,Maharashtra,17.68,74.0,Pune,95,2,8,2010,1.95,High,2013,True,1,False
+CSF-136,CCP-133,Gonglu Agro Private Limited,fruit_veg_agro,Nashik,Nashik,Maharashtra,20.0,73.79,Nashik,0,2,12,2010,1.95,High,2015,True,1,False
+CSF-137,CCP-134,Western Superfresh Corporation,fruit_veg_agro,Raigad,Raigad,Maharashtra,18.64,72.88,Mumbai,48,2,12,2010,1.95,High,2015,True,1,False
+CSF-138,CCP-135,Rishi Ice and Cold Storage Private Limited,frozen_food,Navi Mumbai,Navi Mumbai,Maharashtra,19.03,73.03,Mumbai,17,-25,-18,2010,1.95,High,2016,True,1,False
+CSF-139,CCP-136,Farmico Cold Chain and Logistics Limited,fruit_veg_agro,Nagpur,Nagpur,Maharashtra,21.15,79.09,Nagpur,1,2,12,2010,1.95,High,2017,True,1,False
+CSF-140,CCP-137,Anant Dudh Private Limited,other,Pune,Pune,Maharashtra,18.52,73.86,Pune,0,2,8,2010,1.95,High,2017,True,1,False
+CSF-141,CCP-138,Prabhat Dairy Ltd,dairy,Srirampur,Srirampur,Maharashtra,19.62,74.66,Nashik,100,2,6,2010,1.95,High,2017,True,1,False
+CSF-142,CCP-139,P.D. Shah and Sons Cold Storage Private Limited,storage_logistics,Satara,Satara,Maharashtra,17.68,74.0,Pune,95,-25,8,2010,1.95,High,2017,True,1,False
+CSF-143,CCP-140,Manganga Dairy Industries,dairy,Solapur,Solapur,Maharashtra,17.66,75.91,Pune,237,2,6,2010,1.95,High,2017,True,1,False
+CSF-144,CCP-141,Kisan Mitra Cold Storage Private Limited,storage_logistics,Latur,Latur,Maharashtra,18.4,76.58,Hyderabad,231,-25,8,2010,1.95,High,2017,True,1,False
+CSF-145,CCP-142,Balmer Lawrie and Co. Ltd.,other,Raigad,Raigad,Maharashtra,18.64,72.88,Mumbai,48,2,8,2010,1.95,High,2017,True,1,False
+CSF-146,CCP-143,Seasaga Enterprises Private Limited,other,Raigad,Raigad,Maharashtra,18.64,72.88,Mumbai,48,2,8,2010,1.95,High,2017,True,1,False
+CSF-147,CCP-144,Swapnapurti Food Products Private Limited,other,Chandrapur,Chandrapur,Maharashtra,19.96,79.3,Nagpur,134,2,8,2010,1.95,High,2017,True,1,False
+CSF-148,CCP-145,Sri Sri Milk and Food Product,dairy,Pune,Pune,Maharashtra,18.52,73.86,Pune,0,2,6,2010,1.95,High,2017,True,1,False
+CSF-149,CCP-146,Nature Delight Dairy and Dairy Products Private Limited,dairy,Pune,Pune,Maharashtra,18.52,73.86,Pune,0,2,6,2010,1.95,High,2017,True,1,False
+CSF-150,CCP-147,Kool Solutions India Private Limited,frozen_food,Mumbai,Mumbai,Maharashtra,19.08,72.88,Mumbai,1,-25,-18,2010,1.95,High,2017,True,1,False
+CSF-151,CCP-148,RGA Fresh Fruits Private Limited,fruit_veg_agro,Thane,Thane,Maharashtra,19.22,72.98,Mumbai,19,2,12,2010,1.95,High,2017,True,1,False
+CSF-152,CCP-149,Siva Sai Exports,other,Nashik,Nashik,Maharashtra,20.0,73.79,Nashik,0,2,8,2010,1.95,High,2017,True,1,False
+CSF-153,CCP-150,Varun Agro Processing Foods Private Limited,fruit_veg_agro,Nashik,Nashik,Maharashtra,20.0,73.79,Nashik,0,2,12,2010,1.95,High,2017,True,1,False
+CSF-154,CCP-151,Fortune Dairy Industries Private Limited,dairy,Pune,Pune,Maharashtra,18.52,73.86,Pune,0,2,6,2010,1.95,High,2017,True,1,False
+CSF-155,CCP-152,Icee Box Integrated Cold Chain,storage_logistics,Nagpur,Nagpur,Maharashtra,21.15,79.09,Nagpur,1,-25,8,2010,1.95,High,2018,False,1,False
+CSF-156,CCP-153,VKM Foods Private Limited,other,Thane,Thane,Maharashtra,19.22,72.98,Mumbai,19,2,8,2010,1.95,High,2018,True,1,False
+CSF-157,CCP-154,Polisetty Somasundaram Agro Exports,fruit_veg_agro,Nashik,Nashik,Maharashtra,20.0,73.79,Nashik,0,2,12,2010,1.95,High,2018,False,1,False
+CSF-158,CCP-155,Healthy Foods,other,Nashik,Nashik,Maharashtra,20.0,73.79,Nashik,0,2,8,2010,1.95,High,2018,True,1,False
+CSF-159,CCP-156,DJ Exports Private Limited,other,Nashik,Nashik,Maharashtra,20.0,73.79,Nashik,0,2,8,2010,1.95,High,2018,True,1,False
+CSF-160,CCP-157,Dairy Power Limited,dairy,Nashik,Nashik,Maharashtra,20.0,73.79,Nashik,0,2,6,2010,1.95,High,2018,True,1,False
+CSF-161,CCP-158,Heritage Foods Limited,other,Palghar,Palghar,Maharashtra,19.7,72.77,Mumbai,70,2,8,2010,1.95,High,2018,True,1,False
+CSF-162,CCP-159,Yashganga Cold Storage and Food Processing,storage_logistics,Pune,Pune,Maharashtra,18.52,73.86,Pune,0,-25,8,2010,1.95,High,2018,False,1,False
+CSF-163,CCP-160,PMD Milk and Foods,dairy,Pune,Pune,Maharashtra,18.52,73.86,Pune,0,2,6,2010,1.95,High,2018,True,1,False
+CSF-164,CCP-161,Elaf Cold Storage,storage_logistics,Navi Mumbai,Navi Mumbai,Maharashtra,19.03,73.03,Mumbai,17,-25,8,2010,1.95,High,2019,False,1,False
+CSF-165,CCP-162,Kalya Exports,other,Nashik,Nashik,Maharashtra,20.0,73.79,Nashik,0,2,8,2010,1.95,High,2019,True,1,False
+CSF-166,CCP-163,Indapur Dairy and Milk Products Ltd.,dairy,Pune,Pune,Maharashtra,18.52,73.86,Pune,0,2,6,2010,1.95,High,2019,True,1,False
+CSF-167,CCP-164,Trimurti Dairy Farm,dairy,Pune,Pune,Maharashtra,18.52,73.86,Pune,0,2,6,2010,1.95,High,2019,True,1,False
+CSF-168,CCP-165,Bharat Dairy Foods LLP,dairy,Kolhapur,Kolhapur,Maharashtra,16.7,74.24,Pune,206,2,6,2010,1.95,High,2022,False,1,False
+CSF-169,CCP-166,Associate Action for Progressive Dev. Society,other,Senapati,Senapati,Manipur,25.27,94.02,Kolkata,648,2,8,600,0.03,Low,2011,True,1,False
+CSF-170,CCP-167,Mizofa Fish Seed Farm,seafood_aqua,Aizawl,Aizawl,Mizoram,23.73,92.72,Kolkata,464,-25,-18,100,0.005,Low,2011,True,1,False
+CSF-171,CCP-168,Zoram Fish Seeds Production Centre,seafood_aqua,Aizawl,Aizawl,Mizoram,23.73,92.72,Kolkata,464,-25,-18,100,0.005,Low,2012,True,1,False
+CSF-172,CCP-169,Nagaland Integrated Cold Chain (ST),storage_logistics,Dimapur,Dimapur,Nagaland,25.91,93.73,Kolkata,658,-25,8,250,0.01,Low,2017,True,1,False
+CSF-173,CCP-170,Om Oil and Flour Mills Ltd.,fruit_veg_agro,Cuttack,Cuttack,Odisha,20.46,85.88,Kolkata,348,2,12,1333,0.12,Low,2013,True,1,False
+CSF-174,CCP-171,Falcon Marine Exports Limited,seafood_aqua,Balasore,Balasore,Odisha,21.49,86.93,Kolkata,191,-25,-18,1333,0.12,Low,2017,True,1,False
+CSF-175,CCP-172,Highland Agro,fruit_veg_agro,Balasore,Balasore,Odisha,21.49,86.93,Kolkata,191,2,12,1333,0.12,Low,2019,False,1,False
+CSF-176,CCP-173,Sabri Food Products Private Limited.,other,Khurda,Khurda,Odisha,20.27,85.84,Kolkata,366,2,8,1333,0.12,Low,2021,False,1,False
+CSF-177,CCP-174,B.D. Agro,fruit_veg_agro,Kapurthala,Kapurthala,Punjab,31.38,75.38,Delhi,354,2,12,1585,0.65,Medium,2011,True,1,False
+CSF-178,CCP-175,Alchemist Foods Ltd,other,Rupnagar,Rupnagar,Punjab,30.97,76.53,Delhi,270,2,8,1585,0.65,Medium,2012,True,1,False
+CSF-179,CCP-176,International Fresh Farm Products (India) Ltd.,fruit_veg_agro,Sangrur,Sangrur,Punjab,30.25,75.84,Delhi,225,2,12,1585,0.65,Medium,2012,True,1,False
+CSF-180,CCP-177,Kool Tech Infra and Logistics,frozen_food,Kapurthala,Kapurthala,Punjab,31.38,75.38,Delhi,354,-25,-18,1585,0.65,Medium,2013,True,1,False
+CSF-181,CCP-178,Pagro Frozen Foods Private Limited.,frozen_food,Fatehgarh Sahib,Fatehgarh Sahib,Punjab,30.65,76.39,Delhi,240,-25,-18,1585,0.65,Medium,2013,True,1,False
+CSF-182,CCP-179,Supreme Agro Foods Private Limited.,fruit_veg_agro,Ludhiana,Ludhiana,Punjab,30.9,75.86,Delhi,286,2,12,1585,0.65,Medium,2013,True,1,False
+CSF-183,CCP-180,Resource Foods Private Limited,other,Patiala,Patiala,Punjab,30.34,76.39,Delhi,208,2,8,1585,0.65,Medium,2013,True,1,False
+CSF-184,CCP-181,Chanakya Dairy Products Limited,dairy,Fatehgarh Sahib,Fatehgarh Sahib,Punjab,30.65,76.39,Delhi,240,2,6,1585,0.65,Medium,2015,True,1,False
+CSF-185,CCP-182,K.F. Milk Foods,dairy,Jalandhar,Jalandhar,Punjab,31.33,75.58,Delhi,340,2,6,1585,0.65,Medium,2015,True,1,False
+CSF-186,CCP-183,Sangha Refrigeration,other,Jalandhar,Jalandhar,Punjab,31.33,75.58,Delhi,340,2,8,1585,0.65,Medium,2015,True,1,False
+CSF-187,CCP-184,Goyal Farm Fresh,fruit_veg_agro,Mohali,Mohali,Punjab,30.7,76.72,Delhi,237,2,12,1585,0.65,Medium,2017,True,1,False
+CSF-188,CCP-185,Asianlak Health Foods Ltd.,other,Ludhiana,Ludhiana,Punjab,30.9,75.86,Delhi,286,2,8,1585,0.65,Medium,2017,True,1,False
+CSF-189,CCP-186,Kathpal Dairies Unit-II,other,Moga,Moga,Punjab,30.82,75.17,Delhi,315,2,8,1585,0.65,Medium,2017,True,1,False
+CSF-190,CCP-187,Siberian Tiger Foods,other,Amritsar,Amritsar,Punjab,31.63,74.87,Delhi,404,2,8,1585,0.65,Medium,2017,True,1,False
+CSF-191,CCP-188,Pagro Frozen Foods Private Limited,frozen_food,Fatehgarh Sahib,Fatehgarh Sahib,Punjab,30.65,76.39,Delhi,240,-25,-18,1585,0.65,Medium,2017,True,1,False
+CSF-192,CCP-189,Hargur Milk Products Private Limited,dairy,Patiala,Patiala,Punjab,30.34,76.39,Delhi,208,2,6,1585,0.65,Medium,2018,True,1,False
+CSF-193,CCP-190,A.S.Frozen Foods,frozen_food,Nawanshahr,Nawanshahr,Punjab,31.12,76.12,Delhi,298,-25,-18,1585,0.65,Medium,2018,True,1,False
+CSF-194,CCP-191,PRS Milk Products Private Limited,dairy,Fatehgarh Sahib,Fatehgarh Sahib,Punjab,30.65,76.39,Delhi,240,2,6,1585,0.65,Medium,2018,True,1,False
+CSF-195,CCP-192,Native Farm Food (SC),fruit_veg_agro,Fazilka,Fazilka,Punjab,30.4,74.03,Delhi,366,2,12,1585,0.65,Medium,2019,True,1,False
+CSF-196,CCP-193,P. Star Agro Products,fruit_veg_agro,Hoshiarpur,Hoshiarpur,Punjab,31.53,75.91,Delhi,348,2,12,1585,0.65,Medium,2020,False,1,False
+CSF-197,CCP-194,Jhunsons Chemicals Private Limited,other,Alwar,Alwar,Rajasthan,27.55,76.63,Jaipur,109,2,8,1913,0.44,Medium,2009,True,1,False
+CSF-198,CCP-195,Shiv Health Foods LLP,other,Kota,Kota,Rajasthan,25.21,75.86,Jaipur,189,2,8,1913,0.44,Medium,2013,True,1,False
+CSF-199,CCP-196,Shree Shubham Logistics Ltd,storage_logistics,Kota,Kota,Rajasthan,25.21,75.86,Jaipur,189,-25,8,1913,0.44,Medium,2013,True,1,False
+CSF-200,CCP-197,Fidelo Farms Private Limited,fruit_veg_agro,Jaipur,Jaipur,Rajasthan,26.91,75.79,Jaipur,0,2,12,1913,0.44,Medium,2015,True,1,False
+CSF-201,CCP-198,B.L.Agro Industries,fruit_veg_agro,Bikaner,Bikaner,Rajasthan,28.02,73.31,Jaipur,274,2,12,1913,0.44,Medium,2017,True,1,False
+CSF-202,CCP-199,Dev Milk Foods Private Limited,dairy,Jaipur,Jaipur,Rajasthan,26.91,75.79,Jaipur,0,2,6,1913,0.44,Medium,2017,True,1,False
+CSF-203,CCP-200,Friends Agro Industries,fruit_veg_agro,Bundi,Bundi,Rajasthan,25.44,75.64,Jaipur,164,2,12,1913,0.44,Medium,2017,True,1,False
+CSF-204,CCP-201,Nokha Agrotech Private Limited,fruit_veg_agro,Bikaner,Bikaner,Rajasthan,28.02,73.31,Jaipur,274,2,12,1913,0.44,Medium,2017,True,1,False
+CSF-205,CCP-202,Raghunandan Cold Chember LLP,other,Dholpur,Dholpur,Rajasthan,26.7,77.89,Jaipur,210,2,8,1913,0.44,Medium,2017,True,1,False
+CSF-206,CCP-203,Rajendra and Ursula Joshi Food Industries Private Limited,other,Jaipur,Jaipur,Rajasthan,26.91,75.79,Jaipur,0,2,8,1913,0.44,Medium,2018,True,1,False
+CSF-207,CCP-204,Satyam Food Processing Company,other,Hanumangarh,Hanumangarh,Rajasthan,29.58,74.32,Delhi,301,2,8,1913,0.44,Medium,2019,True,1,False
+CSF-208,CCP-205,Mewar Foods Private Limited,other,Jaipur,Jaipur,Rajasthan,26.91,75.79,Jaipur,0,2,8,1913,0.44,Medium,2020,True,1,False
+CSF-209,CCP-206,Farm Fresh Banana,fruit_veg_agro,Theni,Theni,Tamil Nadu,10.01,77.48,Bengaluru,330,2,12,950,0.38,Medium,2009,True,1,False
+CSF-210,CCP-207,Frozen Fruits and Vegetables,frozen_food,Theni,Theni,Tamil Nadu,10.01,77.48,Bengaluru,330,-25,-18,950,0.38,Medium,2011,True,1,False
+CSF-211,CCP-208,SKM Animal Feeds and Foods (India) Limited,other,Chennai,Chennai,Tamil Nadu,13.08,80.27,Chennai,0,2,8,950,0.38,Medium,2015,True,1,True
+CSF-212,CCP-208,SKM Animal Feeds and Foods (India) Limited,other,Coimbatore,Coimbatore,Tamil Nadu,11.02,76.96,Bengaluru,228,2,8,950,0.38,Medium,2015,True,2,True
+CSF-213,CCP-208,SKM Animal Feeds and Foods (India) Limited,other,Madurai,Madurai,Tamil Nadu,9.93,78.12,Bengaluru,343,2,8,950,0.38,Medium,2015,True,3,True
+CSF-214,CCP-208,SKM Animal Feeds and Foods (India) Limited,other,Krishnagiri,Krishnagiri,Tamil Nadu,12.74,77.83,Bengaluru,36,2,8,950,0.38,Medium,2015,True,4,True
+CSF-215,CCP-208,SKM Animal Feeds and Foods (India) Limited,other,Tiruchirappalli,Tiruchirappalli,Tamil Nadu,10.79,78.7,Bengaluru,271,2,8,950,0.38,Medium,2015,True,5,True
+CSF-216,CCP-208,SKM Animal Feeds and Foods (India) Limited,other,Tuticorin,Tuticorin,Tamil Nadu,8.76,78.13,Bengaluru,472,2,8,950,0.38,Medium,2015,True,6,True
+CSF-217,CCP-208,SKM Animal Feeds and Foods (India) Limited,other,Salem,Salem,Tamil Nadu,11.66,78.15,Bengaluru,158,2,8,950,0.38,Medium,2015,True,7,True
+CSF-218,CCP-209,Marble Valley Foods and Beverages Private Limited,other,Tirunelveli,Tirunelveli,Tamil Nadu,8.73,77.7,Bengaluru,472,2,8,950,0.38,Medium,2017,True,1,False
+CSF-219,CCP-210,Hatsun Agro Product Ltd,fruit_veg_agro,Kanchipuram,Kanchipuram,Tamil Nadu,12.83,79.7,Chennai,68,2,12,950,0.38,Medium,2017,True,1,True
+CSF-220,CCP-210,Hatsun Agro Product Ltd,fruit_veg_agro,Palacode,Palacode,Tamil Nadu,12.31,78.07,Bengaluru,90,2,12,950,0.38,Medium,2017,True,2,True
+CSF-221,CCP-211,Aachi Masala Foods Private Limited,other,Thiruvallur,Thiruvallur,Tamil Nadu,13.14,79.91,Chennai,40,2,8,950,0.38,Medium,2017,True,1,False
+CSF-222,CCP-212,Monsoon Bounty Foods Manufacturing Private Limited,other,Thiruvallur,Thiruvallur,Tamil Nadu,13.14,79.91,Chennai,40,2,8,950,0.38,Medium,2017,True,1,False
+CSF-223,CCP-213,Cocoland Agro Private Limited,fruit_veg_agro,Coimbatore,Coimbatore,Tamil Nadu,11.02,76.96,Bengaluru,228,2,12,950,0.38,Medium,2018,False,1,False
+CSF-224,CCP-214,Swami Chickens Private Limited,meat_poultry,Dindigul,Dindigul,Tamil Nadu,10.37,77.98,Bengaluru,292,-20,-18,950,0.38,Medium,2019,True,1,False
+CSF-225,CCP-215,Shanthi Feeds Private Limited,other,Dindigul,Dindigul,Tamil Nadu,10.37,77.98,Bengaluru,292,2,8,950,0.38,Medium,2019,True,1,False
+CSF-226,CCP-216,Sivasakthi Milk Dairy,dairy,Erode,Erode,Tamil Nadu,11.34,77.72,Bengaluru,182,2,6,950,0.38,Medium,2020,False,1,False
+CSF-227,CCP-217,GRB Dairy Foods Private Limited,dairy,Dindigul,Dindigul,Tamil Nadu,10.37,77.98,Bengaluru,292,2,6,950,0.38,Medium,2020,False,1,False
+CSF-228,CCP-218,Gamma Tech India Private Limited,other,Tuticorin,Tuticorin,Tamil Nadu,8.76,78.13,Bengaluru,472,2,8,950,0.38,Medium,2020,True,1,False
+CSF-229,CCP-219,Creamline Dairy Products Ltd.,dairy,Hyderabad,Hyderabad,Telangana,17.39,78.49,Hyderabad,1,2,6,647,0.22,Low,2009,True,1,False
+CSF-230,CCP-220,Dodla Dairy Ltd.,dairy,Rangareddy,Rangareddy,Telangana,17.26,78.4,Hyderabad,17,2,6,647,0.22,Low,2012,True,1,False
+CSF-231,CCP-221,Prasad Seeds Private Limited.,other,Medak,Medak,Telangana,18.05,78.26,Hyderabad,78,2,8,647,0.22,Low,2013,True,1,False
+CSF-232,CCP-222,Gubba Cold Private Limited,other,Rangareddy,Rangareddy,Telangana,17.26,78.4,Hyderabad,17,2,8,647,0.22,Low,2017,False,1,False
+CSF-233,CCP-223,Prima Foodtech Private Limited,other,Medak,Medak,Telangana,18.05,78.26,Hyderabad,78,2,8,647,0.22,Low,2017,True,1,False
+CSF-234,CCP-224,Srinivasa Farms Private Limited.,fruit_veg_agro,Medak,Medak,Telangana,18.05,78.26,Hyderabad,78,2,12,647,0.22,Low,2018,True,1,False
+CSF-235,CCP-225,Chandana Milk Products,dairy,Vikarabad,Vikarabad,Telangana,17.34,77.9,Hyderabad,62,2,6,647,0.22,Low,2018,True,1,False
+CSF-236,CCP-226,Karimnagar Milk Prodiucer Company Ltd,dairy,Karimnagar,Karimnagar,Telangana,18.44,79.13,Hyderabad,136,2,6,647,0.22,Low,2018,False,1,False
+CSF-237,CCP-227,Vallhabha Milk Products Private Limited,dairy,Yadadri Bhuvanagiri,Yadadri Bhuvanagiri,Telangana,17.39,78.89,Hyderabad,43,2,6,647,0.22,Low,2018,False,1,False
+CSF-238,CCP-228,Sneha Farms Private Limited,fruit_veg_agro,Mahabubnagar,Mahabubnagar,Telangana,16.74,77.99,Hyderabad,89,2,12,647,0.22,Low,2019,False,1,False
+CSF-239,CCP-229,Impartial Agrotech Private Limited,fruit_veg_agro,Unnao,Unnao,Uttar Pradesh,26.55,80.49,Delhi,396,2,12,1551,0.76,High,2011,True,1,False
+CSF-240,CCP-230,Imperial Frozen Food,frozen_food,Agra,Agra,Uttar Pradesh,27.18,78.01,Delhi,178,-25,-18,1551,0.76,High,2011,True,1,False
+CSF-241,CCP-231,Rajshree Integrated Cold Chain Projects,storage_logistics,Gautam Buddha Nagar,Gautam Buddha Nagar,Uttar Pradesh,28.54,77.39,Delhi,19,-25,8,1551,0.76,High,2011,True,1,False
+CSF-242,CCP-232,Akashdeep Cold Storage Private Limited,storage_logistics,Kanpur Dehat,Kanpur Dehat,Uttar Pradesh,26.43,79.99,Delhi,366,-25,8,1551,0.76,High,2012,True,1,False
+CSF-243,CCP-233,MKC Agro Fresh Ltd.,fruit_veg_agro,Gautam Buddha Nagar,Gautam Buddha Nagar,Uttar Pradesh,28.54,77.39,Delhi,19,2,12,1551,0.76,High,2013,True,1,False
+CSF-244,CCP-234,Gopaljee Dairy ProdcutsPrivate Limited,dairy,Hapur,Hapur,Uttar Pradesh,28.73,77.78,Delhi,57,2,6,1551,0.76,High,2013,True,1,False
+CSF-245,CCP-235,S.R. Food Chain,other,Shahjahanpur,Shahjahanpur,Uttar Pradesh,27.88,79.91,Delhi,277,2,8,1551,0.76,High,2015,False,1,False
+CSF-246,CCP-236,Shri Balaji Foods,other,Agra,Agra,Uttar Pradesh,27.18,78.01,Delhi,178,2,8,1551,0.76,High,2015,True,1,False
+CSF-247,CCP-237,"Vedant Edible Products (P) Ltd.,",other,Auraiya,Auraiya,Uttar Pradesh,26.46,79.51,Delhi,330,2,8,1551,0.76,High,2015,True,1,False
+CSF-248,CCP-238,AOV Exports Private Limited,other,Unnao,Unnao,Uttar Pradesh,26.55,80.49,Delhi,396,2,8,1551,0.76,High,2017,True,1,False
+CSF-249,CCP-239,R.C Foods,other,Budaun,Budaun,Uttar Pradesh,28.04,79.12,Delhi,198,2,8,1551,0.76,High,2017,True,1,False
+CSF-250,CCP-240,Manglam Milk India Private Limited,dairy,Prayagraj,Prayagraj,Uttar Pradesh,25.44,81.85,Nagpur,555,2,6,1551,0.76,High,2017,True,1,False
+CSF-251,CCP-241,Mrs Bectors Food Speciality Ltd,other,Gautam Buddha Nagar,Gautam Buddha Nagar,Uttar Pradesh,28.54,77.39,Delhi,19,2,8,1551,0.76,High,2017,False,1,False
+CSF-252,CCP-242,NUFARM Foods,other,Amroha,Amroha,Uttar Pradesh,28.9,78.47,Delhi,127,2,8,1551,0.76,High,2017,True,1,False
+CSF-253,CCP-243,Shanti Sheet Grah Private Limited,other,Jalaun,Jalaun,Uttar Pradesh,26.0,79.45,Delhi,365,2,8,1551,0.76,High,2017,True,1,False
+CSF-254,CCP-244,Solas Industries,other,Mathura,Mathura,Uttar Pradesh,27.49,77.67,Delhi,133,2,8,1551,0.76,High,2018,False,1,False
+CSF-255,CCP-245,Shree Laxmi Frozen Foods,frozen_food,Farrukhabad,Farrukhabad,Uttar Pradesh,27.39,79.58,Delhi,270,-25,-18,1551,0.76,High,2022,False,1,False
+CSF-256,CCP-246,Bio Life Foods Private Limited,other,Nainital,Nainital,Uttarakhand,29.38,79.46,Delhi,235,2,8,1667,1.05,High,2009,True,1,False
+CSF-257,CCP-247,Brar Frozen Foods,frozen_food,Udham Singh Nagar,Udham Singh Nagar,Uttarakhand,28.98,79.4,Delhi,217,-25,-18,1667,1.05,High,2011,True,1,False
+CSF-258,CCP-248,Sharda Agri Foods Private Limited,other,Udham Singh Nagar,Udham Singh Nagar,Uttarakhand,28.98,79.4,Delhi,217,2,8,1667,1.05,High,2012,True,1,False
+CSF-259,CCP-249,Aalishan International Private Limited,other,Udham Singh Nagar,Udham Singh Nagar,Uttarakhand,28.98,79.4,Delhi,217,2,8,1667,1.05,High,2013,True,1,False
+CSF-260,CCP-250,Bajpai Refrigerating and Bakers Co,other,Udham Singh Nagar,Udham Singh Nagar,Uttarakhand,28.98,79.4,Delhi,217,2,8,1667,1.05,High,2013,True,1,False
+CSF-261,CCP-251,Cheema Frozen Foods,frozen_food,Udham Singh Nagar,Udham Singh Nagar,Uttarakhand,28.98,79.4,Delhi,217,-25,-18,1667,1.05,High,2013,True,1,False
+CSF-262,CCP-252,Rajshree Milk Products,dairy,Udham Singh Nagar,Udham Singh Nagar,Uttarakhand,28.98,79.4,Delhi,217,2,6,1667,1.05,High,2013,True,1,False
+CSF-263,CCP-253,Rana Frozen Foods,frozen_food,Haridwar,Haridwar,Uttarakhand,29.95,78.16,Delhi,175,-25,-18,1667,1.05,High,2013,True,1,False
+CSF-264,CCP-254,Shri Ram Solvent Extraction Private Limited,other,Udham Singh Nagar,Udham Singh Nagar,Uttarakhand,28.98,79.4,Delhi,217,2,8,1667,1.05,High,2013,True,1,False
+CSF-265,CCP-255,Konark Industries,other,Udham Singh Nagar,Udham Singh Nagar,Uttarakhand,28.98,79.4,Delhi,217,2,8,1667,1.05,High,2013,True,1,False
+CSF-266,CCP-256,Gupta Agro Products,fruit_veg_agro,Haridwar,Haridwar,Uttarakhand,29.95,78.16,Delhi,175,2,12,1667,1.05,High,2015,True,1,False
+CSF-267,CCP-257,B.P. Frozen Foods,frozen_food,Udham Singh Nagar,Udham Singh Nagar,Uttarakhand,28.98,79.4,Delhi,217,-25,-18,1667,1.05,High,2015,True,1,False
+CSF-268,CCP-258,Neutrons Agri Produce,other,Udham Singh Nagar,Udham Singh Nagar,Uttarakhand,28.98,79.4,Delhi,217,2,8,1667,1.05,High,2015,True,1,False
+CSF-269,CCP-259,Powercon Industries Limited,other,Udham Singh Nagar,Udham Singh Nagar,Uttarakhand,28.98,79.4,Delhi,217,2,8,1667,1.05,High,2015,True,1,False
+CSF-270,CCP-260,Pal Frozen Foods,frozen_food,Nainital,Nainital,Uttarakhand,29.38,79.46,Delhi,235,-25,-18,1667,1.05,High,2016,True,1,False
+CSF-271,CCP-261,Mohyal Foods Private Limited,other,Haridwar,Haridwar,Uttarakhand,29.95,78.16,Delhi,175,2,8,1667,1.05,High,2018,True,1,False
+CSF-272,CCP-262,S. K. Frozen Foods,frozen_food,Udham Singh Nagar,Udham Singh Nagar,Uttarakhand,28.98,79.4,Delhi,217,-25,-18,1667,1.05,High,2018,True,1,False
+CSF-273,CCP-263,Shanti Frozen Foods,frozen_food,Udham Singh Nagar,Udham Singh Nagar,Uttarakhand,28.98,79.4,Delhi,217,-25,-18,1667,1.05,High,2018,True,1,False
+CSF-274,CCP-264,Stellar Cold Chain Inc.,storage_logistics,Kashipur,Kashipur,Uttarakhand,29.21,78.96,Delhi,183,-25,8,1667,1.05,High,2018,True,1,False
+CSF-275,CCP-265,Agarwal Frozen Foods,frozen_food,Udham Singh Nagar,Udham Singh Nagar,Uttarakhand,28.98,79.4,Delhi,217,-25,-18,1667,1.05,High,2018,True,1,False
+CSF-276,CCP-266,Anand Foods,other,Udham Singh Nagar,Udham Singh Nagar,Uttarakhand,28.98,79.4,Delhi,217,2,8,1667,1.05,High,2018,True,1,False
+CSF-277,CCP-267,Shri Ram Solvent Extractions Private Limited,other,Udham Singh Nagar,Udham Singh Nagar,Uttarakhand,28.98,79.4,Delhi,217,2,8,1667,1.05,High,2018,True,1,False
+CSF-278,CCP-268,Jai Kissan Foods,other,Udham Singh Nagar,Udham Singh Nagar,Uttarakhand,28.98,79.4,Delhi,217,2,8,1667,1.05,High,2018,True,1,False
+CSF-279,CCP-269,RK Food Products,other,Udham Singh Nagar,Udham Singh Nagar,Uttarakhand,28.98,79.4,Delhi,217,2,8,1667,1.05,High,2020,False,1,False
+CSF-280,CCP-270,Nature Frozen Foods,frozen_food,Udham Singh Nagar,Udham Singh Nagar,Uttarakhand,28.98,79.4,Delhi,217,-25,-18,1667,1.05,High,2020,False,1,False
+CSF-281,CCP-271,Kiran Foods,other,Udham Singh Nagar,Udham Singh Nagar,Uttarakhand,28.98,79.4,Delhi,217,2,8,1667,1.05,High,2021,False,1,False
+CSF-282,CCP-272,Zippy Edible Products Private Limited,other,Udham Singh Nagar,Udham Singh Nagar,Uttarakhand,28.98,79.4,Delhi,217,2,8,1667,1.05,High,2021,False,1,False
+CSF-283,CCP-273,Ascon Agro Products Exporters and Builders Private Limited,fruit_veg_agro,Hooghly,Hooghly,West Bengal,22.9,88.4,Kolkata,37,2,12,2333,0.84,High,2009,True,1,False
+CSF-284,CCP-274,Keventer Agro Ltd.,fruit_veg_agro,North 24 Parganas,North 24 Parganas,West Bengal,22.72,88.48,Kolkata,20,2,12,2333,0.84,High,2011,True,1,False
+CSF-285,CCP-275,Prime Cold Stores Private Limited,other,Howrah,Howrah,West Bengal,22.59,88.31,Kolkata,6,2,8,2333,0.84,High,2011,True,1,False
+CSF-286,CCP-276,Basukinath Food Processors Private Limited,other,Paschim Medinipur,Paschim Medinipur,West Bengal,22.42,87.32,Kolkata,109,2,8,2333,0.84,High,2011,True,1,False
+CSF-287,CCP-277,Shimla Horticulture,fruit_veg_agro,Howrah,Howrah,West Bengal,22.59,88.31,Kolkata,6,2,12,2333,0.84,High,2011,True,1,False
+CSF-288,CCP-278,Amicus Healthcare Services and Solution Private Limited.,other,South 24 Parganas,South 24 Parganas,West Bengal,22.5,88.33,Kolkata,9,2,8,2333,0.84,High,2012,True,1,False
+CSF-289,CCP-279,Revati Commercial Private Limited,other,Hooghly,Hooghly,West Bengal,22.9,88.4,Kolkata,37,2,8,2333,0.84,High,2015,True,1,False
+CSF-290,CCP-280,Megaa Moda Private Limited,other,Howrah,Howrah,West Bengal,22.59,88.31,Kolkata,6,2,8,2333,0.84,High,2017,True,1,False
+CSF-291,CCP-281,NDM Sea Food Processors and Exporters Private Limited,seafood_aqua,Hooghly,Hooghly,West Bengal,22.9,88.4,Kolkata,37,-25,-18,2333,0.84,High,2018,True,1,False
+CSF-292,CCP-282,Shalimar Hatcheries Limited,seafood_aqua,Purba Bardhaman,Purba Bardhaman,West Bengal,23.23,87.86,Kolkata,89,-25,-18,2333,0.84,High,2018,True,1,False
+CSF-293,CCP-283,Sagar Multipurpose Storage Private Limited,storage_logistics,Howrah,Howrah,West Bengal,22.59,88.31,Kolkata,6,-25,8,2333,0.84,High,2019,False,1,False
+CSF-294,CCP-284,Pasupati Aquatics Private Limited,seafood_aqua,Paschim Medinipur,Paschim Medinipur,West Bengal,22.42,87.32,Kolkata,109,-25,-18,2333,0.84,High,2019,True,1,False

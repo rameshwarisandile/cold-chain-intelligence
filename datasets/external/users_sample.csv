@@ -1,0 +1,31 @@
+id,full_name,email,phone,password_hash,role_id,role_name,organization_id,organization_name,is_active
+1,Admin User,admin@chillnet.com,+91-00000-50000,$2a$12$ZnQTH2tC.S.37Wi5AUXYEuEDDCdwN.4ffRyIoX4bjaL/IfyY5T8fW,1,Admin,1,CHILLNET Transport Ltd,True
+2,Logistics Mgr,manager@chillnet.com,+91-00000-50001,$2a$12$ZnQTH2tC.S.37Wi5AUXYEuEDDCdwN.4ffRyIoX4bjaL/IfyY5T8fW,2,Logistics Manager,1,CHILLNET Transport Ltd,True
+3,Fleet Mgr,fleet@chillnet.com,+91-00000-50002,$2a$12$ZnQTH2tC.S.37Wi5AUXYEuEDDCdwN.4ffRyIoX4bjaL/IfyY5T8fW,3,Fleet Manager,1,CHILLNET Transport Ltd,True
+4,Driver Ram,driver@chillnet.com,+91-00000-50003,$2a$12$ZnQTH2tC.S.37Wi5AUXYEuEDDCdwN.4ffRyIoX4bjaL/IfyY5T8fW,4,Driver,1,CHILLNET Transport Ltd,True
+5,Warehouse Mgr,warehouse@chillnet.com,+91-00000-50004,$2a$12$ZnQTH2tC.S.37Wi5AUXYEuEDDCdwN.4ffRyIoX4bjaL/IfyY5T8fW,5,Warehouse Manager,1,CHILLNET Transport Ltd,True
+6,Supplier John,supplier@chillnet.com,+91-00000-50005,$2a$12$ZnQTH2tC.S.37Wi5AUXYEuEDDCdwN.4ffRyIoX4bjaL/IfyY5T8fW,6,Supplier,6,Serum Institute of India,True
+7,Receiver Jane,receiver@chillnet.com,+91-00000-50006,$2a$12$ZnQTH2tC.S.37Wi5AUXYEuEDDCdwN.4ffRyIoX4bjaL/IfyY5T8fW,7,Receiver,9,Apollo Hospitals,True
+8,Rajesh Kumar,driver1@chillnet.com,+91-00000-50007,$2a$12$ZnQTH2tC.S.37Wi5AUXYEuEDDCdwN.4ffRyIoX4bjaL/IfyY5T8fW,4,Driver,1,CHILLNET Transport Ltd,True
+9,Amit Singh,driver2@chillnet.com,+91-00000-50008,$2a$12$ZnQTH2tC.S.37Wi5AUXYEuEDDCdwN.4ffRyIoX4bjaL/IfyY5T8fW,4,Driver,1,CHILLNET Transport Ltd,True
+10,Suresh Patel,driver3@chillnet.com,+91-00000-50009,$2a$12$ZnQTH2tC.S.37Wi5AUXYEuEDDCdwN.4ffRyIoX4bjaL/IfyY5T8fW,4,Driver,1,CHILLNET Transport Ltd,True
+11,Vikram Yadav,driver4@chillnet.com,+91-00000-50010,$2a$12$ZnQTH2tC.S.37Wi5AUXYEuEDDCdwN.4ffRyIoX4bjaL/IfyY5T8fW,4,Driver,1,CHILLNET Transport Ltd,True
+12,Manoj Sharma,driver5@chillnet.com,+91-00000-50011,$2a$12$ZnQTH2tC.S.37Wi5AUXYEuEDDCdwN.4ffRyIoX4bjaL/IfyY5T8fW,4,Driver,1,CHILLNET Transport Ltd,True
+13,Anil Desai,wh1@chillnet.com,+91-00000-50012,$2a$12$ZnQTH2tC.S.37Wi5AUXYEuEDDCdwN.4ffRyIoX4bjaL/IfyY5T8fW,5,Warehouse Manager,1,CHILLNET Transport Ltd,True
+14,Sunil Joshi,wh2@chillnet.com,+91-00000-50013,$2a$12$ZnQTH2tC.S.37Wi5AUXYEuEDDCdwN.4ffRyIoX4bjaL/IfyY5T8fW,5,Warehouse Manager,1,CHILLNET Transport Ltd,True
+15,Pramod Kulkarni,wh3@chillnet.com,+91-00000-50014,$2a$12$ZnQTH2tC.S.37Wi5AUXYEuEDDCdwN.4ffRyIoX4bjaL/IfyY5T8fW,5,Warehouse Manager,1,CHILLNET Transport Ltd,True
+16,Ravi Supplier,sup1@chillnet.com,+91-00000-50015,$2a$12$ZnQTH2tC.S.37Wi5AUXYEuEDDCdwN.4ffRyIoX4bjaL/IfyY5T8fW,6,Supplier,7,Dr. Reddy's Labs,True
+17,Ramesh Supplier,sup2@chillnet.com,+91-00000-50016,$2a$12$ZnQTH2tC.S.37Wi5AUXYEuEDDCdwN.4ffRyIoX4bjaL/IfyY5T8fW,6,Supplier,8,Amul Dairy,True
+18,Vivek Receiver,rec1@chillnet.com,+91-00000-50017,$2a$12$ZnQTH2tC.S.37Wi5AUXYEuEDDCdwN.4ffRyIoX4bjaL/IfyY5T8fW,7,Receiver,10,Fortis Healthcare,True
+19,Sandeep Receiver,rec2@chillnet.com,+91-00000-50018,$2a$12$ZnQTH2tC.S.37Wi5AUXYEuEDDCdwN.4ffRyIoX4bjaL/IfyY5T8fW,7,Receiver,11,Reliance Fresh,True
+20,Kisan Patil,farmer@chillnet.com,+91-00000-50019,$2a$12$ZnQTH2tC.S.37Wi5AUXYEuEDDCdwN.4ffRyIoX4bjaL/IfyY5T8fW,8,Farmers & Suppliers,13,Kisan Fresh Producer Company,True
+21,Deepak Verma,transporter@chillnet.com,+91-00000-50020,$2a$12$ZnQTH2tC.S.37Wi5AUXYEuEDDCdwN.4ffRyIoX4bjaL/IfyY5T8fW,9,Transporters & Drivers,20,CoolRoad Fleet Services,True
+22,Neha Kulkarni,coldstore@chillnet.com,+91-00000-50021,$2a$12$ZnQTH2tC.S.37Wi5AUXYEuEDDCdwN.4ffRyIoX4bjaL/IfyY5T8fW,10,Cold Storage & Warehouse Operators,23,Savla Foods and Cold Storage Private Limited,True
+23,Rohit Mehta,logisticsdist@chillnet.com,+91-00000-50022,$2a$12$ZnQTH2tC.S.37Wi5AUXYEuEDDCdwN.4ffRyIoX4bjaL/IfyY5T8fW,11,Logistics & Distribution Companies,2,BlueDart Express,True
+24,Dr. Anita Rao,pharma@chillnet.com,+91-00000-50023,$2a$12$ZnQTH2tC.S.37Wi5AUXYEuEDDCdwN.4ffRyIoX4bjaL/IfyY5T8fW,12,Pharmaceutical Companies,6,Serum Institute of India,True
+25,Pooja Shah,fnb@chillnet.com,+91-00000-50024,$2a$12$ZnQTH2tC.S.37Wi5AUXYEuEDDCdwN.4ffRyIoX4bjaL/IfyY5T8fW,13,Food & Beverage Companies,8,Amul Dairy,True
+26,Sanjay Nair,retail@chillnet.com,+91-00000-50025,$2a$12$ZnQTH2tC.S.37Wi5AUXYEuEDDCdwN.4ffRyIoX4bjaL/IfyY5T8fW,14,Retailers & Supermarkets / Receivers,11,Reliance Fresh,True
+27,Meera Iyer,qa@chillnet.com,+91-00000-50026,$2a$12$ZnQTH2tC.S.37Wi5AUXYEuEDDCdwN.4ffRyIoX4bjaL/IfyY5T8fW,15,Quality Control / Quality Assurance Teams,1,CHILLNET Transport Ltd,True
+28,Farhan Qureshi,insurance@chillnet.com,+91-00000-50027,$2a$12$ZnQTH2tC.S.37Wi5AUXYEuEDDCdwN.4ffRyIoX4bjaL/IfyY5T8fW,16,Insurance Companies & Claims Teams,,,True
+29,Karan Malhotra,supplychain@chillnet.com,+91-00000-50028,$2a$12$ZnQTH2tC.S.37Wi5AUXYEuEDDCdwN.4ffRyIoX4bjaL/IfyY5T8fW,17,Management & Supply Chain Managers,1,CHILLNET Transport Ltd,True
+30,Imran Shaikh,driver6@chillnet.com,+91-00000-50029,$2a$12$ZnQTH2tC.S.37Wi5AUXYEuEDDCdwN.4ffRyIoX4bjaL/IfyY5T8fW,4,Driver,1,CHILLNET Transport Ltd,True

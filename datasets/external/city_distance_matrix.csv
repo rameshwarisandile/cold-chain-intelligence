@@ -1,0 +1,601 @@
+route_id,origin_city,origin_code,origin_state,destination_city,destination_code,destination_state,straight_line_km,road_distance_km,distance_source,crosses_state_border,route_category,avg_speed_kmph,driving_hours,transit_hours_team,transit_hours_solo,transit_days_solo,recommended_buffer_hours,delay_risk_level
+AMD-AND,Ahmedabad,AMD,Gujarat,Anand,AND,Gujarat,63,80,known_approx,False,short,35,2.3,2.5,2.3,1,0.4,Low
+AMD-BLR,Ahmedabad,AMD,Gujarat,Bengaluru,BLR,Karnataka,1237,1510,estimated,True,very_long,45,33.6,37.0,57.6,3,6.6,High
+AMD-BPL,Ahmedabad,AMD,Gujarat,Bhopal,BPL,Madhya Pradesh,496,605,estimated,True,medium,45,13.4,14.7,21.4,1,3.2,Medium
+AMD-CHD,Ahmedabad,AMD,Gujarat,Chandigarh,CHD,Chandigarh,953,1165,estimated,True,long,45,25.9,28.5,41.9,2,5.3,High
+AMD-CHE,Ahmedabad,AMD,Gujarat,Chennai,CHE,Tamil Nadu,1372,1675,estimated,True,very_long,45,37.2,40.9,61.2,3,7.1,Critical
+AMD-CJB,Ahmedabad,AMD,Gujarat,Coimbatore,CJB,Tamil Nadu,1414,1725,estimated,True,very_long,45,38.3,42.1,62.3,3,7.3,Critical
+AMD-DEL,Ahmedabad,AMD,Gujarat,Delhi,DEL,Delhi,776,940,known_approx,True,long,45,20.9,23.0,36.9,2,4.4,Medium
+AMD-GAU,Ahmedabad,AMD,Gujarat,Guwahati,GAU,Assam,1967,2980,estimated,True,very_long,38,78.4,86.2,134.4,6,13.9,Critical
+AMD-HYD,Ahmedabad,AMD,Gujarat,Hyderabad,HYD,Telangana,879,1075,estimated,True,long,45,23.9,26.3,39.9,2,4.9,High
+AMD-IDR,Ahmedabad,AMD,Gujarat,Indore,IDR,Madhya Pradesh,338,400,known_approx,True,medium,45,8.9,9.8,8.9,1,2.5,Medium
+AMD-JAI,Ahmedabad,AMD,Gujarat,Jaipur,JAI,Rajasthan,540,660,known_approx,True,medium,45,14.7,16.2,22.7,1,3.4,Medium
+AMD-KOC,Ahmedabad,AMD,Gujarat,Kochi,KOC,Kerala,1508,1985,estimated,True,very_long,45,44.1,48.5,76.1,4,8.3,Critical
+AMD-KOL,Ahmedabad,AMD,Gujarat,Kolkata,KOL,West Bengal,1619,2135,estimated,True,very_long,45,47.4,52.1,79.4,4,8.8,Critical
+AMD-LON,Ahmedabad,AMD,Gujarat,Lonavala,LON,Maharashtra,482,590,estimated,True,medium,45,13.1,14.4,21.1,1,3.2,Medium
+AMD-LKO,Ahmedabad,AMD,Gujarat,Lucknow,LKO,Uttar Pradesh,945,1155,estimated,True,long,45,25.7,28.3,41.7,2,5.2,High
+AMD-LDH,Ahmedabad,AMD,Gujarat,Ludhiana,LDH,Punjab,934,1140,estimated,True,long,45,25.3,27.8,41.3,2,5.2,High
+AMD-MUM,Ahmedabad,AMD,Gujarat,Mumbai,MUM,Maharashtra,440,530,known_approx,True,medium,45,11.8,13.0,19.8,1,3.0,Medium
+AMD-NAG,Ahmedabad,AMD,Gujarat,Nagpur,NAG,Maharashtra,703,860,estimated,True,long,45,19.1,21.0,27.1,2,4.2,Medium
+AMD-NSK,Ahmedabad,AMD,Gujarat,Nashik,NSK,Maharashtra,359,440,estimated,True,medium,45,9.8,10.8,9.8,1,2.6,Medium
+AMD-PAT,Ahmedabad,AMD,Gujarat,Patna,PAT,Bihar,1305,1590,estimated,True,very_long,45,35.3,38.8,59.3,3,6.8,High
+AMD-PUN,Ahmedabad,AMD,Gujarat,Pune,PUN,Maharashtra,518,630,estimated,True,medium,45,14.0,15.4,22.0,1,3.3,Medium
+AMD-RAT,Ahmedabad,AMD,Gujarat,Ratnagiri,RAT,Maharashtra,675,825,estimated,True,long,45,18.3,20.1,26.3,2,4.0,Medium
+AMD-SUR,Ahmedabad,AMD,Gujarat,Surat,SUR,Gujarat,208,265,known_approx,False,short,45,5.9,6.5,5.9,1,1.0,Low
+AMD-VTZ,Ahmedabad,AMD,Gujarat,Visakhapatnam,VTZ,Andhra Pradesh,1258,1535,estimated,True,very_long,45,34.1,37.5,58.1,3,6.6,High
+AND-AMD,Anand,AND,Gujarat,Ahmedabad,AMD,Gujarat,63,80,known_approx,False,short,35,2.3,2.5,2.3,1,0.4,Low
+AND-BLR,Anand,AND,Gujarat,Bengaluru,BLR,Karnataka,1175,1435,estimated,True,long,45,31.9,35.1,55.9,3,6.3,High
+AND-BPL,Anand,AND,Gujarat,Bhopal,BPL,Madhya Pradesh,466,570,estimated,True,medium,45,12.7,14.0,20.7,1,3.1,Medium
+AND-CHD,Anand,AND,Gujarat,Chandigarh,CHD,Chandigarh,985,1200,estimated,True,long,45,26.7,29.4,42.7,2,5.4,High
+AND-CHE,Anand,AND,Gujarat,Chennai,CHE,Tamil Nadu,1309,1595,estimated,True,very_long,45,35.4,38.9,59.4,3,6.8,High
+AND-CJB,Anand,AND,Gujarat,Coimbatore,CJB,Tamil Nadu,1353,1650,estimated,True,very_long,45,36.7,40.4,60.7,3,7.1,Critical
+AND-DEL,Anand,AND,Gujarat,Delhi,DEL,Delhi,798,975,estimated,True,long,45,21.7,23.9,37.7,2,4.6,Medium
+AND-GAU,Anand,AND,Gujarat,Guwahati,GAU,Assam,1944,2945,estimated,True,very_long,38,77.5,85.2,133.5,6,13.8,Critical
+AND-HYD,Anand,AND,Gujarat,Hyderabad,HYD,Telangana,818,1000,estimated,True,long,45,22.2,24.4,38.2,2,4.7,High
+AND-IDR,Anand,AND,Gujarat,Indore,IDR,Madhya Pradesh,301,365,estimated,True,medium,45,8.1,8.9,8.1,1,2.3,Medium
+AND-JAI,Anand,AND,Gujarat,Jaipur,JAI,Rajasthan,563,685,estimated,True,medium,45,15.2,16.7,23.2,1,3.5,Medium
+AND-KOC,Anand,AND,Gujarat,Kochi,KOC,Kerala,1449,1770,estimated,True,very_long,45,39.3,43.2,63.3,3,7.5,Critical
+AND-KOL,Anand,AND,Gujarat,Kolkata,KOL,West Bengal,1584,2085,estimated,True,very_long,45,46.3,50.9,78.3,4,8.6,Critical
+AND-LON,Anand,AND,Gujarat,Lonavala,LON,Maharashtra,426,520,estimated,True,medium,45,11.6,12.8,19.6,1,2.9,Medium
+AND-LKO,Anand,AND,Gujarat,Lucknow,LKO,Uttar Pradesh,939,1145,estimated,True,long,45,25.4,27.9,41.4,2,5.2,High
+AND-LDH,Anand,AND,Gujarat,Ludhiana,LDH,Punjab,971,1185,estimated,True,long,45,26.3,28.9,42.3,2,5.3,High
+AND-MUM,Anand,AND,Gujarat,Mumbai,MUM,Maharashtra,388,430,known_approx,True,medium,45,9.6,10.6,9.6,1,2.6,Medium
+AND-NAG,Anand,AND,Gujarat,Nagpur,NAG,Maharashtra,655,800,estimated,True,medium,45,17.8,19.6,25.8,2,3.9,Medium
+AND-NSK,Anand,AND,Gujarat,Nashik,NSK,Maharashtra,299,365,estimated,True,medium,45,8.1,8.9,8.1,1,2.3,Medium
+AND-PAT,Anand,AND,Gujarat,Patna,PAT,Bihar,1284,1565,estimated,True,very_long,45,34.8,38.3,58.8,3,6.7,High
+AND-PUN,Anand,AND,Gujarat,Pune,PUN,Maharashtra,460,560,estimated,True,medium,45,12.4,13.6,20.4,1,3.0,Medium
+AND-RAT,Anand,AND,Gujarat,Ratnagiri,RAT,Maharashtra,621,755,estimated,True,medium,45,16.8,18.5,24.8,2,3.8,Medium
+AND-SUR,Anand,AND,Gujarat,Surat,SUR,Gujarat,155,215,known_approx,False,short,45,4.8,5.3,4.8,1,0.8,Low
+AND-VTZ,Anand,AND,Gujarat,Visakhapatnam,VTZ,Andhra Pradesh,1203,1470,estimated,True,long,45,32.7,36.0,56.7,3,6.4,High
+BLR-AMD,Bengaluru,BLR,Karnataka,Ahmedabad,AMD,Gujarat,1237,1510,estimated,True,very_long,45,33.6,37.0,57.6,3,6.6,High
+BLR-AND,Bengaluru,BLR,Karnataka,Anand,AND,Gujarat,1175,1435,estimated,True,long,45,31.9,35.1,55.9,3,6.3,High
+BLR-BPL,Bengaluru,BLR,Karnataka,Bhopal,BPL,Madhya Pradesh,1144,1395,estimated,True,long,45,31.0,34.1,55.0,3,6.1,High
+BLR-CHD,Bengaluru,BLR,Karnataka,Chandigarh,CHD,Chandigarh,1977,2605,estimated,True,very_long,45,57.9,63.7,97.9,5,10.6,Critical
+BLR-CHE,Bengaluru,BLR,Karnataka,Chennai,CHE,Tamil Nadu,290,345,known_approx,True,medium,45,7.7,8.5,7.7,1,2.3,Medium
+BLR-CJB,Bengaluru,BLR,Karnataka,Coimbatore,CJB,Tamil Nadu,228,365,known_approx,True,medium,45,8.1,8.9,8.1,1,2.3,Medium
+BLR-DEL,Bengaluru,BLR,Karnataka,Delhi,DEL,Delhi,1740,2150,known_approx,True,very_long,45,47.8,52.6,79.8,4,8.9,Critical
+BLR-GAU,Bengaluru,BLR,Karnataka,Guwahati,GAU,Assam,2080,3150,estimated,True,very_long,38,82.9,91.2,146.9,7,14.7,Critical
+BLR-HYD,Bengaluru,BLR,Karnataka,Hyderabad,HYD,Telangana,500,570,known_approx,True,medium,45,12.7,14.0,20.7,1,3.1,Medium
+BLR-IDR,Bengaluru,BLR,Karnataka,Indore,IDR,Madhya Pradesh,1099,1340,estimated,True,long,45,29.8,32.8,45.8,2,5.9,High
+BLR-JAI,Bengaluru,BLR,Karnataka,Jaipur,JAI,Rajasthan,1562,2055,estimated,True,very_long,45,45.7,50.3,77.7,4,8.5,Critical
+BLR-KOC,Bengaluru,BLR,Karnataka,Kochi,KOC,Kerala,368,550,known_approx,True,medium,45,12.2,13.4,20.2,1,3.0,Medium
+BLR-KOL,Bengaluru,BLR,Karnataka,Kolkata,KOL,West Bengal,1561,2055,estimated,True,very_long,45,45.7,50.3,77.7,4,8.5,Critical
+BLR-LON,Bengaluru,BLR,Karnataka,Lonavala,LON,Maharashtra,784,955,estimated,True,long,45,21.2,23.3,37.2,2,4.5,Medium
+BLR-LKO,Bengaluru,BLR,Karnataka,Lucknow,LKO,Uttar Pradesh,1582,2085,estimated,True,very_long,45,46.3,50.9,78.3,4,8.6,Critical
+BLR-LDH,Bengaluru,BLR,Karnataka,Ludhiana,LDH,Punjab,2002,2635,estimated,True,very_long,45,58.6,64.5,98.6,5,10.7,Critical
+BLR-MUM,Bengaluru,BLR,Karnataka,Mumbai,MUM,Maharashtra,845,980,known_approx,True,long,45,21.8,24.0,37.8,2,4.6,Medium
+BLR-NAG,Bengaluru,BLR,Karnataka,Nagpur,NAG,Maharashtra,923,1125,estimated,True,long,45,25.0,27.5,41.0,2,5.1,High
+BLR-NSK,Bengaluru,BLR,Karnataka,Nashik,NSK,Maharashtra,880,1075,estimated,True,long,45,23.9,26.3,39.9,2,4.9,High
+BLR-PAT,Bengaluru,BLR,Karnataka,Patna,PAT,Bihar,1610,2120,estimated,True,very_long,45,47.1,51.8,79.1,4,8.8,Critical
+BLR-PUN,Bengaluru,BLR,Karnataka,Pune,PUN,Maharashtra,735,840,known_approx,True,long,45,18.7,20.6,26.7,2,4.1,Medium
+BLR-RAT,Bengaluru,BLR,Karnataka,Ratnagiri,RAT,Maharashtra,642,785,estimated,True,medium,45,17.4,19.1,25.4,2,3.9,Medium
+BLR-SUR,Bengaluru,BLR,Karnataka,Surat,SUR,Gujarat,1043,1270,estimated,True,long,45,28.2,31.0,44.2,2,5.6,High
+BLR-VTZ,Bengaluru,BLR,Karnataka,Visakhapatnam,VTZ,Andhra Pradesh,799,975,estimated,True,long,45,21.7,23.9,37.7,2,4.6,Medium
+BPL-AMD,Bhopal,BPL,Madhya Pradesh,Ahmedabad,AMD,Gujarat,496,605,estimated,True,medium,45,13.4,14.7,21.4,1,3.2,Medium
+BPL-AND,Bhopal,BPL,Madhya Pradesh,Anand,AND,Gujarat,466,570,estimated,True,medium,45,12.7,14.0,20.7,1,3.1,Medium
+BPL-BLR,Bhopal,BPL,Madhya Pradesh,Bengaluru,BLR,Karnataka,1144,1395,estimated,True,long,45,31.0,34.1,55.0,3,6.1,High
+BPL-CHD,Bhopal,BPL,Madhya Pradesh,Chandigarh,CHD,Chandigarh,833,1015,estimated,True,long,45,22.6,24.9,38.6,2,4.7,High
+BPL-CHE,Bhopal,BPL,Madhya Pradesh,Chennai,CHE,Tamil Nadu,1171,1430,estimated,True,long,45,31.8,35.0,55.8,3,6.2,High
+BPL-CJB,Bhopal,BPL,Madhya Pradesh,Coimbatore,CJB,Tamil Nadu,1362,1660,estimated,True,very_long,45,36.9,40.6,60.9,3,7.1,Critical
+BPL-DEL,Bhopal,BPL,Madhya Pradesh,Delhi,DEL,Delhi,596,780,known_approx,True,medium,45,17.3,19.0,25.3,2,3.8,Medium
+BPL-GAU,Bhopal,BPL,Madhya Pradesh,Guwahati,GAU,Assam,1481,2080,estimated,True,very_long,38,54.7,60.2,94.7,4,10.0,Critical
+BPL-HYD,Bhopal,BPL,Madhya Pradesh,Hyderabad,HYD,Telangana,663,810,estimated,True,long,45,18.0,19.8,26.0,2,4.0,Medium
+BPL-IDR,Bhopal,BPL,Madhya Pradesh,Indore,IDR,Madhya Pradesh,170,195,known_approx,False,short,35,5.6,6.2,5.6,1,0.9,Low
+BPL-JAI,Bhopal,BPL,Madhya Pradesh,Jaipur,JAI,Rajasthan,438,535,estimated,True,medium,45,11.9,13.1,19.9,1,3.0,Medium
+BPL-KOC,Bhopal,BPL,Madhya Pradesh,Kochi,KOC,Kerala,1487,1815,estimated,True,very_long,45,40.3,44.3,72.3,4,7.6,Critical
+BPL-KOL,Bhopal,BPL,Madhya Pradesh,Kolkata,KOL,West Bengal,1124,1370,estimated,True,long,45,30.4,33.4,54.4,3,6.0,High
+BPL-LON,Bhopal,BPL,Madhya Pradesh,Lonavala,LON,Maharashtra,651,795,estimated,True,medium,45,17.7,19.5,25.7,2,3.9,Medium
+BPL-LKO,Bhopal,BPL,Madhya Pradesh,Lucknow,LKO,Uttar Pradesh,535,650,estimated,True,medium,45,14.4,15.8,22.4,1,3.4,Medium
+BPL-LDH,Bhopal,BPL,Madhya Pradesh,Ludhiana,LDH,Punjab,863,1055,estimated,True,long,45,23.4,25.7,39.4,2,4.9,High
+BPL-MUM,Bhopal,BPL,Madhya Pradesh,Mumbai,MUM,Maharashtra,661,780,known_approx,True,medium,45,17.3,19.0,25.3,2,3.8,Medium
+BPL-NAG,Bhopal,BPL,Madhya Pradesh,Nagpur,NAG,Maharashtra,292,350,known_approx,True,medium,45,7.8,8.6,7.8,1,2.3,Medium
+BPL-NSK,Bhopal,BPL,Madhya Pradesh,Nashik,NSK,Maharashtra,521,635,estimated,True,medium,45,14.1,15.5,22.1,1,3.3,Medium
+BPL-PAT,Bhopal,BPL,Madhya Pradesh,Patna,PAT,Bihar,824,1005,estimated,True,long,45,22.3,24.5,38.3,2,4.7,High
+BPL-PUN,Bhopal,BPL,Madhya Pradesh,Pune,PUN,Maharashtra,643,785,estimated,True,medium,45,17.4,19.1,25.4,2,3.9,Medium
+BPL-RAT,Bhopal,BPL,Madhya Pradesh,Ratnagiri,RAT,Maharashtra,818,1000,estimated,True,long,45,22.2,24.4,38.2,2,4.7,High
+BPL-SUR,Bhopal,BPL,Madhya Pradesh,Surat,SUR,Gujarat,526,640,estimated,True,medium,45,14.2,15.6,22.2,1,3.3,Medium
+BPL-VTZ,Bhopal,BPL,Madhya Pradesh,Visakhapatnam,VTZ,Andhra Pradesh,866,1055,estimated,True,long,45,23.4,25.7,39.4,2,4.9,High
+CHD-AMD,Chandigarh,CHD,Chandigarh,Ahmedabad,AMD,Gujarat,953,1165,estimated,True,long,45,25.9,28.5,41.9,2,5.3,High
+CHD-AND,Chandigarh,CHD,Chandigarh,Anand,AND,Gujarat,985,1200,estimated,True,long,45,26.7,29.4,42.7,2,5.4,High
+CHD-BLR,Chandigarh,CHD,Chandigarh,Bengaluru,BLR,Karnataka,1977,2605,estimated,True,very_long,45,57.9,63.7,97.9,5,10.6,Critical
+CHD-BPL,Chandigarh,CHD,Chandigarh,Bhopal,BPL,Madhya Pradesh,833,1015,estimated,True,long,45,22.6,24.9,38.6,2,4.7,High
+CHD-CHE,Chandigarh,CHD,Chandigarh,Chennai,CHE,Tamil Nadu,1995,2630,estimated,True,very_long,45,58.4,64.2,98.4,5,10.6,Critical
+CHD-CJB,Chandigarh,CHD,Chandigarh,Coimbatore,CJB,Tamil Nadu,2192,2890,estimated,True,very_long,45,64.2,70.6,112.2,5,11.6,Critical
+CHD-DEL,Chandigarh,CHD,Chandigarh,Delhi,DEL,Delhi,239,245,known_approx,True,short,45,5.4,5.9,5.4,1,1.9,Low
+CHD-GAU,Chandigarh,CHD,Chandigarh,Guwahati,GAU,Assam,1547,2345,estimated,True,very_long,38,61.7,67.9,109.7,5,11.2,Critical
+CHD-HYD,Chandigarh,CHD,Chandigarh,Hyderabad,HYD,Telangana,1494,1825,estimated,True,very_long,45,40.6,44.7,72.6,4,7.7,Critical
+CHD-IDR,Chandigarh,CHD,Chandigarh,Indore,IDR,Madhya Pradesh,896,1095,estimated,True,long,45,24.3,26.7,40.3,2,5.0,High
+CHD-JAI,Chandigarh,CHD,Chandigarh,Jaipur,JAI,Rajasthan,436,530,estimated,True,medium,45,11.8,13.0,19.8,1,3.0,Medium
+CHD-KOC,Chandigarh,CHD,Chandigarh,Kochi,KOC,Kerala,2314,3050,estimated,True,very_long,45,67.8,74.6,115.8,5,12.2,Critical
+CHD-KOL,Chandigarh,CHD,Chandigarh,Kolkata,KOL,West Bengal,1464,1785,estimated,True,very_long,45,39.7,43.7,63.7,3,7.6,Critical
+CHD-LON,Chandigarh,CHD,Chandigarh,Lonavala,LON,Maharashtra,1374,1675,estimated,True,very_long,45,37.2,40.9,61.2,3,7.1,Critical
+CHD-LKO,Chandigarh,CHD,Chandigarh,Lucknow,LKO,Uttar Pradesh,593,725,estimated,True,medium,45,16.1,17.7,24.1,2,3.7,Medium
+CHD-LDH,Chandigarh,CHD,Chandigarh,Ludhiana,LDH,Punjab,90,100,known_approx,True,short,35,2.9,3.2,2.9,1,1.5,Low
+CHD-MUM,Chandigarh,CHD,Chandigarh,Mumbai,MUM,Maharashtra,1354,1650,estimated,True,very_long,45,36.7,40.4,60.7,3,7.1,Critical
+CHD-NAG,Chandigarh,CHD,Chandigarh,Nagpur,NAG,Maharashtra,1091,1330,estimated,True,long,45,29.6,32.6,45.6,2,5.9,High
+CHD-NSK,Chandigarh,CHD,Chandigarh,Nashik,NSK,Maharashtra,1231,1500,estimated,True,long,45,33.3,36.6,57.3,3,6.5,High
+CHD-PAT,Chandigarh,CHD,Chandigarh,Patna,PAT,Bihar,998,1220,estimated,True,long,45,27.1,29.8,43.1,2,5.5,High
+CHD-PUN,Chandigarh,CHD,Chandigarh,Pune,PUN,Maharashtra,1390,1695,estimated,True,very_long,45,37.7,41.5,61.7,3,7.2,Critical
+CHD-RAT,Chandigarh,CHD,Chandigarh,Ratnagiri,RAT,Maharashtra,1568,2065,estimated,True,very_long,45,45.9,50.5,77.9,4,8.6,Critical
+CHD-SUR,Chandigarh,CHD,Chandigarh,Surat,SUR,Gujarat,1134,1385,estimated,True,long,45,30.8,33.9,54.8,3,6.1,High
+CHD-VTZ,Chandigarh,CHD,Chandigarh,Visakhapatnam,VTZ,Andhra Pradesh,1590,2095,estimated,True,very_long,45,46.6,51.3,78.6,4,8.7,Critical
+CHE-AMD,Chennai,CHE,Tamil Nadu,Ahmedabad,AMD,Gujarat,1372,1675,estimated,True,very_long,45,37.2,40.9,61.2,3,7.1,Critical
+CHE-AND,Chennai,CHE,Tamil Nadu,Anand,AND,Gujarat,1309,1595,estimated,True,very_long,45,35.4,38.9,59.4,3,6.8,High
+CHE-BLR,Chennai,CHE,Tamil Nadu,Bengaluru,BLR,Karnataka,290,345,known_approx,True,medium,45,7.7,8.5,7.7,1,2.3,Medium
+CHE-BPL,Chennai,CHE,Tamil Nadu,Bhopal,BPL,Madhya Pradesh,1171,1430,estimated,True,long,45,31.8,35.0,55.8,3,6.2,High
+CHE-CHD,Chennai,CHE,Tamil Nadu,Chandigarh,CHD,Chandigarh,1995,2630,estimated,True,very_long,45,58.4,64.2,98.4,5,10.6,Critical
+CHE-CJB,Chennai,CHE,Tamil Nadu,Coimbatore,CJB,Tamil Nadu,427,500,known_approx,False,medium,45,11.1,12.2,19.1,1,1.8,Medium
+CHE-DEL,Chennai,CHE,Tamil Nadu,Delhi,DEL,Delhi,1756,2180,known_approx,True,very_long,45,48.4,53.2,80.4,4,9.0,Critical
+CHE-GAU,Chennai,CHE,Tamil Nadu,Guwahati,GAU,Assam,1882,2850,estimated,True,very_long,38,75.0,82.5,131.0,6,13.4,Critical
+CHE-HYD,Chennai,CHE,Tamil Nadu,Hyderabad,HYD,Telangana,515,630,known_approx,True,medium,45,14.0,15.4,22.0,1,3.3,Medium
+CHE-IDR,Chennai,CHE,Tamil Nadu,Indore,IDR,Madhya Pradesh,1169,1425,estimated,True,long,45,31.7,34.9,55.7,3,6.2,High
+CHE-JAI,Chennai,CHE,Tamil Nadu,Jaipur,JAI,Rajasthan,1607,2120,estimated,True,very_long,45,47.1,51.8,79.1,4,8.8,Critical
+CHE-KOC,Chennai,CHE,Tamil Nadu,Kochi,KOC,Kerala,559,690,known_approx,True,medium,45,15.3,16.8,23.3,1,3.5,Medium
+CHE-KOL,Chennai,CHE,Tamil Nadu,Kolkata,KOL,West Bengal,1358,1655,estimated,True,very_long,45,36.8,40.5,60.8,3,7.1,Critical
+CHE-LON,Chennai,CHE,Tamil Nadu,Lonavala,LON,Maharashtra,968,1180,estimated,True,long,45,26.2,28.8,42.2,2,5.3,High
+CHE-LKO,Chennai,CHE,Tamil Nadu,Lucknow,LKO,Uttar Pradesh,1532,2020,estimated,True,very_long,45,44.9,49.4,76.9,4,8.4,Critical
+CHE-LDH,Chennai,CHE,Tamil Nadu,Ludhiana,LDH,Punjab,2032,2680,estimated,True,very_long,45,59.6,65.6,99.6,5,10.8,Critical
+CHE-MUM,Chennai,CHE,Tamil Nadu,Mumbai,MUM,Maharashtra,1033,1340,known_approx,True,long,45,29.8,32.8,45.8,2,5.9,High
+CHE-NAG,Chennai,CHE,Tamil Nadu,Nagpur,NAG,Maharashtra,905,1105,estimated,True,long,45,24.6,27.1,40.6,2,5.1,High
+CHE-NSK,Chennai,CHE,Tamil Nadu,Nashik,NSK,Maharashtra,1033,1260,estimated,True,long,45,28.0,30.8,44.0,2,5.6,High
+CHE-PAT,Chennai,CHE,Tamil Nadu,Patna,PAT,Bihar,1481,1805,estimated,True,very_long,45,40.1,44.1,72.1,4,7.6,Critical
+CHE-PUN,Chennai,CHE,Tamil Nadu,Pune,PUN,Maharashtra,914,1160,known_approx,True,long,45,25.8,28.4,41.8,2,5.3,High
+CHE-RAT,Chennai,CHE,Tamil Nadu,Ratnagiri,RAT,Maharashtra,866,1055,estimated,True,long,45,23.4,25.7,39.4,2,4.9,High
+CHE-SUR,Chennai,CHE,Tamil Nadu,Surat,SUR,Gujarat,1197,1460,estimated,True,long,45,32.4,35.6,56.4,3,6.3,High
+CHE-VTZ,Chennai,CHE,Tamil Nadu,Visakhapatnam,VTZ,Andhra Pradesh,602,800,known_approx,True,medium,45,17.8,19.6,25.8,2,3.9,Medium
+CJB-AMD,Coimbatore,CJB,Tamil Nadu,Ahmedabad,AMD,Gujarat,1414,1725,estimated,True,very_long,45,38.3,42.1,62.3,3,7.3,Critical
+CJB-AND,Coimbatore,CJB,Tamil Nadu,Anand,AND,Gujarat,1353,1650,estimated,True,very_long,45,36.7,40.4,60.7,3,7.1,Critical
+CJB-BLR,Coimbatore,CJB,Tamil Nadu,Bengaluru,BLR,Karnataka,228,365,known_approx,True,medium,45,8.1,8.9,8.1,1,2.3,Medium
+CJB-BPL,Coimbatore,CJB,Tamil Nadu,Bhopal,BPL,Madhya Pradesh,1362,1660,estimated,True,very_long,45,36.9,40.6,60.9,3,7.1,Critical
+CJB-CHD,Coimbatore,CJB,Tamil Nadu,Chandigarh,CHD,Chandigarh,2192,2890,estimated,True,very_long,45,64.2,70.6,112.2,5,11.6,Critical
+CJB-CHE,Coimbatore,CJB,Tamil Nadu,Chennai,CHE,Tamil Nadu,427,500,known_approx,False,medium,45,11.1,12.2,19.1,1,1.8,Medium
+CJB-DEL,Coimbatore,CJB,Tamil Nadu,Delhi,DEL,Delhi,1957,2580,estimated,True,very_long,45,57.3,63.0,97.3,5,10.4,Critical
+CJB-GAU,Coimbatore,CJB,Tamil Nadu,Guwahati,GAU,Assam,2288,3465,estimated,True,very_long,38,91.2,100.3,163.2,7,16.0,Critical
+CJB-HYD,Coimbatore,CJB,Tamil Nadu,Hyderabad,HYD,Telangana,727,885,estimated,True,long,45,19.7,21.7,27.7,2,4.3,Medium
+CJB-IDR,Coimbatore,CJB,Tamil Nadu,Indore,IDR,Madhya Pradesh,1307,1595,estimated,True,very_long,45,35.4,38.9,59.4,3,6.8,High
+CJB-JAI,Coimbatore,CJB,Tamil Nadu,Jaipur,JAI,Rajasthan,1772,2335,estimated,True,very_long,45,51.9,57.1,91.9,4,9.6,Critical
+CJB-KOC,Coimbatore,CJB,Tamil Nadu,Kochi,KOC,Kerala,142,190,known_approx,True,short,35,5.4,5.9,5.4,1,1.9,Low
+CJB-KOL,Coimbatore,CJB,Tamil Nadu,Kolkata,KOL,West Bengal,1766,2325,estimated,True,very_long,45,51.7,56.9,91.7,4,9.5,Critical
+CJB-LON,Coimbatore,CJB,Tamil Nadu,Lonavala,LON,Maharashtra,941,1150,estimated,True,long,45,25.6,28.2,41.6,2,5.2,High
+CJB-LKO,Coimbatore,CJB,Tamil Nadu,Lucknow,LKO,Uttar Pradesh,1809,2385,estimated,True,very_long,45,53.0,58.3,93.0,4,9.7,Critical
+CJB-LDH,Coimbatore,CJB,Tamil Nadu,Ludhiana,LDH,Punjab,2214,2915,estimated,True,very_long,45,64.8,71.3,112.8,5,11.7,Critical
+CJB-MUM,Coimbatore,CJB,Tamil Nadu,Mumbai,MUM,Maharashtra,997,1250,known_approx,True,long,45,27.8,30.6,43.8,2,5.6,High
+CJB-NAG,Coimbatore,CJB,Tamil Nadu,Nagpur,NAG,Maharashtra,1149,1400,estimated,True,long,45,31.1,34.2,55.1,3,6.1,High
+CJB-NSK,Coimbatore,CJB,Tamil Nadu,Nashik,NSK,Maharashtra,1055,1285,estimated,True,long,45,28.6,31.5,44.6,2,5.7,High
+CJB-PAT,Coimbatore,CJB,Tamil Nadu,Patna,PAT,Bihar,1835,2420,estimated,True,very_long,45,53.8,59.2,93.8,4,9.9,Critical
+CJB-PUN,Coimbatore,CJB,Tamil Nadu,Pune,PUN,Maharashtra,898,1095,estimated,True,long,45,24.3,26.7,40.3,2,5.0,High
+CJB-RAT,Coimbatore,CJB,Tamil Nadu,Ratnagiri,RAT,Maharashtra,773,945,estimated,True,long,45,21.0,23.1,37.0,2,4.5,Medium
+CJB-SUR,Coimbatore,CJB,Tamil Nadu,Surat,SUR,Gujarat,1212,1480,estimated,True,long,45,32.9,36.2,56.9,3,6.4,High
+CJB-VTZ,Coimbatore,CJB,Tamil Nadu,Visakhapatnam,VTZ,Andhra Pradesh,1002,1225,estimated,True,long,45,27.2,29.9,43.2,2,5.5,High
+DEL-AMD,Delhi,DEL,Delhi,Ahmedabad,AMD,Gujarat,776,940,known_approx,True,long,45,20.9,23.0,36.9,2,4.4,Medium
+DEL-AND,Delhi,DEL,Delhi,Anand,AND,Gujarat,798,975,estimated,True,long,45,21.7,23.9,37.7,2,4.6,Medium
+DEL-BLR,Delhi,DEL,Delhi,Bengaluru,BLR,Karnataka,1740,2150,known_approx,True,very_long,45,47.8,52.6,79.8,4,8.9,Critical
+DEL-BPL,Delhi,DEL,Delhi,Bhopal,BPL,Madhya Pradesh,596,780,known_approx,True,medium,45,17.3,19.0,25.3,2,3.8,Medium
+DEL-CHD,Delhi,DEL,Delhi,Chandigarh,CHD,Chandigarh,239,245,known_approx,True,short,45,5.4,5.9,5.4,1,1.9,Low
+DEL-CHE,Delhi,DEL,Delhi,Chennai,CHE,Tamil Nadu,1756,2180,known_approx,True,very_long,45,48.4,53.2,80.4,4,9.0,Critical
+DEL-CJB,Delhi,DEL,Delhi,Coimbatore,CJB,Tamil Nadu,1957,2580,estimated,True,very_long,45,57.3,63.0,97.3,5,10.4,Critical
+DEL-GAU,Delhi,DEL,Delhi,Guwahati,GAU,Assam,1459,1900,known_approx,True,very_long,38,50.0,55.0,90.0,4,9.2,Critical
+DEL-HYD,Delhi,DEL,Delhi,Hyderabad,HYD,Telangana,1255,1560,known_approx,True,very_long,45,34.7,38.2,58.7,3,6.7,High
+DEL-IDR,Delhi,DEL,Delhi,Indore,IDR,Madhya Pradesh,669,820,known_approx,True,long,45,18.2,20.0,26.2,2,4.0,Medium
+DEL-JAI,Delhi,DEL,Delhi,Jaipur,JAI,Rajasthan,235,280,known_approx,True,short,45,6.2,6.8,6.2,1,2.0,Low
+DEL-KOC,Delhi,DEL,Delhi,Kochi,KOC,Kerala,2080,2740,estimated,True,very_long,45,60.9,67.0,108.9,5,11.0,Critical
+DEL-KOL,Delhi,DEL,Delhi,Kolkata,KOL,West Bengal,1304,1470,known_approx,True,long,45,32.7,36.0,56.7,3,6.4,High
+DEL-LON,Delhi,DEL,Delhi,Lonavala,LON,Maharashtra,1162,1420,estimated,True,long,45,31.6,34.8,55.6,3,6.2,High
+DEL-LKO,Delhi,DEL,Delhi,Lucknow,LKO,Uttar Pradesh,417,555,known_approx,True,medium,45,12.3,13.5,20.3,1,3.0,Medium
+DEL-LDH,Delhi,DEL,Delhi,Ludhiana,LDH,Punjab,286,310,known_approx,True,medium,45,6.9,7.6,6.9,1,2.1,Low
+DEL-MUM,Delhi,DEL,Delhi,Mumbai,MUM,Maharashtra,1148,1420,known_approx,True,long,45,31.6,34.8,55.6,3,6.2,High
+DEL-NAG,Delhi,DEL,Delhi,Nagpur,NAG,Maharashtra,852,1090,known_approx,True,long,45,24.2,26.6,40.2,2,5.0,High
+DEL-NSK,Delhi,DEL,Delhi,Nashik,NSK,Maharashtra,1019,1245,estimated,True,long,45,27.7,30.5,43.7,2,5.6,High
+DEL-PAT,Delhi,DEL,Delhi,Patna,PAT,Bihar,853,1080,known_approx,True,long,45,24.0,26.4,40.0,2,5.0,High
+DEL-PUN,Delhi,DEL,Delhi,Pune,PUN,Maharashtra,1173,1430,known_approx,True,long,45,31.8,35.0,55.8,3,6.2,High
+DEL-RAT,Delhi,DEL,Delhi,Ratnagiri,RAT,Maharashtra,1352,1650,estimated,True,very_long,45,36.7,40.4,60.7,3,7.1,Critical
+DEL-SUR,Delhi,DEL,Delhi,Surat,SUR,Gujarat,938,1145,estimated,True,long,45,25.4,27.9,41.4,2,5.2,High
+DEL-VTZ,Delhi,DEL,Delhi,Visakhapatnam,VTZ,Andhra Pradesh,1361,1660,estimated,True,very_long,45,36.9,40.6,60.9,3,7.1,Critical
+GAU-AMD,Guwahati,GAU,Assam,Ahmedabad,AMD,Gujarat,1967,2980,estimated,True,very_long,38,78.4,86.2,134.4,6,13.9,Critical
+GAU-AND,Guwahati,GAU,Assam,Anand,AND,Gujarat,1944,2945,estimated,True,very_long,38,77.5,85.2,133.5,6,13.8,Critical
+GAU-BLR,Guwahati,GAU,Assam,Bengaluru,BLR,Karnataka,2080,3150,estimated,True,very_long,38,82.9,91.2,146.9,7,14.7,Critical
+GAU-BPL,Guwahati,GAU,Assam,Bhopal,BPL,Madhya Pradesh,1481,2080,estimated,True,very_long,38,54.7,60.2,94.7,4,10.0,Critical
+GAU-CHD,Guwahati,GAU,Assam,Chandigarh,CHD,Chandigarh,1547,2345,estimated,True,very_long,38,61.7,67.9,109.7,5,11.2,Critical
+GAU-CHE,Guwahati,GAU,Assam,Chennai,CHE,Tamil Nadu,1882,2850,estimated,True,very_long,38,75.0,82.5,131.0,6,13.4,Critical
+GAU-CJB,Guwahati,GAU,Assam,Coimbatore,CJB,Tamil Nadu,2288,3465,estimated,True,very_long,38,91.2,100.3,163.2,7,16.0,Critical
+GAU-DEL,Guwahati,GAU,Assam,Delhi,DEL,Delhi,1459,1900,known_approx,True,very_long,38,50.0,55.0,90.0,4,9.2,Critical
+GAU-HYD,Guwahati,GAU,Assam,Hyderabad,HYD,Telangana,1678,2540,estimated,True,very_long,38,66.8,73.5,114.8,5,12.0,Critical
+GAU-IDR,Guwahati,GAU,Assam,Indore,IDR,Madhya Pradesh,1651,2500,estimated,True,very_long,38,65.8,72.4,113.8,5,11.9,Critical
+GAU-JAI,Guwahati,GAU,Assam,Jaipur,JAI,Rajasthan,1588,2405,estimated,True,very_long,38,63.3,69.6,111.3,5,11.4,Critical
+GAU-KOC,Guwahati,GAU,Assam,Kochi,KOC,Kerala,2429,3680,estimated,True,very_long,38,96.8,106.5,168.8,8,17.0,Critical
+GAU-KOL,Guwahati,GAU,Assam,Kolkata,KOL,West Bengal,524,1050,known_approx,True,long,38,27.6,30.4,43.6,2,5.6,High
+GAU-LON,Guwahati,GAU,Assam,Lonavala,LON,Maharashtra,2052,3110,estimated,True,very_long,38,81.8,90.0,145.8,7,14.5,Critical
+GAU-LKO,Guwahati,GAU,Assam,Lucknow,LKO,Uttar Pradesh,1076,1510,estimated,True,very_long,38,39.7,43.7,63.7,3,7.6,Critical
+GAU-LDH,Guwahati,GAU,Assam,Ludhiana,LDH,Punjab,1637,2480,estimated,True,very_long,38,65.3,71.8,113.3,5,11.8,Critical
+GAU-MUM,Guwahati,GAU,Assam,Mumbai,MUM,Maharashtra,2086,3160,estimated,True,very_long,38,83.2,91.5,147.2,7,14.7,Critical
+GAU-NAG,Guwahati,GAU,Assam,Nagpur,NAG,Maharashtra,1402,1965,estimated,True,very_long,38,51.7,56.9,91.7,4,9.5,Critical
+GAU-NSK,Guwahati,GAU,Assam,Nashik,NSK,Maharashtra,1957,2965,estimated,True,very_long,38,78.0,85.8,134.0,6,13.9,Critical
+GAU-PAT,Guwahati,GAU,Assam,Patna,PAT,Bihar,663,930,estimated,True,long,38,24.5,27.0,40.5,2,5.0,High
+GAU-PUN,Guwahati,GAU,Assam,Pune,PUN,Maharashtra,2022,3065,estimated,True,very_long,38,80.7,88.8,144.7,7,14.3,Critical
+GAU-RAT,Guwahati,GAU,Assam,Ratnagiri,RAT,Maharashtra,2157,3270,estimated,True,very_long,38,86.1,94.7,150.1,7,15.2,Critical
+GAU-SUR,Guwahati,GAU,Assam,Surat,SUR,Gujarat,2001,3030,estimated,True,very_long,38,79.7,87.7,135.7,6,14.2,Critical
+GAU-VTZ,Guwahati,GAU,Assam,Visakhapatnam,VTZ,Andhra Pradesh,1286,1805,estimated,True,very_long,38,47.5,52.3,79.5,4,8.8,Critical
+HYD-AMD,Hyderabad,HYD,Telangana,Ahmedabad,AMD,Gujarat,879,1075,estimated,True,long,45,23.9,26.3,39.9,2,4.9,High
+HYD-AND,Hyderabad,HYD,Telangana,Anand,AND,Gujarat,818,1000,estimated,True,long,45,22.2,24.4,38.2,2,4.7,High
+HYD-BLR,Hyderabad,HYD,Telangana,Bengaluru,BLR,Karnataka,500,570,known_approx,True,medium,45,12.7,14.0,20.7,1,3.1,Medium
+HYD-BPL,Hyderabad,HYD,Telangana,Bhopal,BPL,Madhya Pradesh,663,810,estimated,True,long,45,18.0,19.8,26.0,2,4.0,Medium
+HYD-CHD,Hyderabad,HYD,Telangana,Chandigarh,CHD,Chandigarh,1494,1825,estimated,True,very_long,45,40.6,44.7,72.6,4,7.7,Critical
+HYD-CHE,Hyderabad,HYD,Telangana,Chennai,CHE,Tamil Nadu,515,630,known_approx,True,medium,45,14.0,15.4,22.0,1,3.3,Medium
+HYD-CJB,Hyderabad,HYD,Telangana,Coimbatore,CJB,Tamil Nadu,727,885,estimated,True,long,45,19.7,21.7,27.7,2,4.3,Medium
+HYD-DEL,Hyderabad,HYD,Telangana,Delhi,DEL,Delhi,1255,1560,known_approx,True,very_long,45,34.7,38.2,58.7,3,6.7,High
+HYD-GAU,Hyderabad,HYD,Telangana,Guwahati,GAU,Assam,1678,2540,estimated,True,very_long,38,66.8,73.5,114.8,5,12.0,Critical
+HYD-IDR,Hyderabad,HYD,Telangana,Indore,IDR,Madhya Pradesh,654,795,estimated,True,medium,45,17.7,19.5,25.7,2,3.9,Medium
+HYD-JAI,Hyderabad,HYD,Telangana,Jaipur,JAI,Rajasthan,1095,1335,estimated,True,long,45,29.7,32.7,45.7,2,5.9,High
+HYD-KOC,Hyderabad,HYD,Telangana,Kochi,KOC,Kerala,863,1055,estimated,True,long,45,23.4,25.7,39.4,2,4.9,High
+HYD-KOL,Hyderabad,HYD,Telangana,Kolkata,KOL,West Bengal,1182,1440,estimated,True,long,45,32.0,35.2,56.0,3,6.3,High
+HYD-LON,Hyderabad,HYD,Telangana,Lonavala,LON,Maharashtra,558,680,estimated,True,medium,45,15.1,16.6,23.1,1,3.5,Medium
+HYD-LKO,Hyderabad,HYD,Telangana,Lucknow,LKO,Uttar Pradesh,1082,1320,estimated,True,long,45,29.3,32.2,45.3,2,5.8,High
+HYD-LDH,Hyderabad,HYD,Telangana,Ludhiana,LDH,Punjab,1526,2010,estimated,True,very_long,45,44.7,49.2,76.7,4,8.4,Critical
+HYD-MUM,Hyderabad,HYD,Telangana,Mumbai,MUM,Maharashtra,621,710,known_approx,True,medium,45,15.8,17.4,23.8,1,3.6,Medium
+HYD-NAG,Hyderabad,HYD,Telangana,Nagpur,NAG,Maharashtra,423,500,known_approx,True,medium,45,11.1,12.2,19.1,1,2.8,Medium
+HYD-NSK,Hyderabad,HYD,Telangana,Nashik,NSK,Maharashtra,574,700,estimated,True,medium,45,15.6,17.2,23.6,1,3.6,Medium
+HYD-PAT,Hyderabad,HYD,Telangana,Patna,PAT,Bihar,1143,1395,estimated,True,long,45,31.0,34.1,55.0,3,6.1,High
+HYD-PUN,Hyderabad,HYD,Telangana,Pune,PUN,Maharashtra,506,560,known_approx,True,medium,45,12.4,13.6,20.4,1,3.0,Medium
+HYD-RAT,Hyderabad,HYD,Telangana,Ratnagiri,RAT,Maharashtra,553,675,estimated,True,medium,45,15.0,16.5,23.0,1,3.5,Medium
+HYD-SUR,Hyderabad,HYD,Telangana,Surat,SUR,Gujarat,728,890,estimated,True,long,45,19.8,21.8,27.8,2,4.3,Medium
+HYD-VTZ,Hyderabad,HYD,Telangana,Visakhapatnam,VTZ,Andhra Pradesh,503,620,known_approx,True,medium,45,13.8,15.2,21.8,1,3.3,Medium
+IDR-AMD,Indore,IDR,Madhya Pradesh,Ahmedabad,AMD,Gujarat,338,400,known_approx,True,medium,45,8.9,9.8,8.9,1,2.5,Medium
+IDR-AND,Indore,IDR,Madhya Pradesh,Anand,AND,Gujarat,301,365,estimated,True,medium,45,8.1,8.9,8.1,1,2.3,Medium
+IDR-BLR,Indore,IDR,Madhya Pradesh,Bengaluru,BLR,Karnataka,1099,1340,estimated,True,long,45,29.8,32.8,45.8,2,5.9,High
+IDR-BPL,Indore,IDR,Madhya Pradesh,Bhopal,BPL,Madhya Pradesh,170,195,known_approx,False,short,35,5.6,6.2,5.6,1,0.9,Low
+IDR-CHD,Indore,IDR,Madhya Pradesh,Chandigarh,CHD,Chandigarh,896,1095,estimated,True,long,45,24.3,26.7,40.3,2,5.0,High
+IDR-CHE,Indore,IDR,Madhya Pradesh,Chennai,CHE,Tamil Nadu,1169,1425,estimated,True,long,45,31.7,34.9,55.7,3,6.2,High
+IDR-CJB,Indore,IDR,Madhya Pradesh,Coimbatore,CJB,Tamil Nadu,1307,1595,estimated,True,very_long,45,35.4,38.9,59.4,3,6.8,High
+IDR-DEL,Indore,IDR,Madhya Pradesh,Delhi,DEL,Delhi,669,820,known_approx,True,long,45,18.2,20.0,26.2,2,4.0,Medium
+IDR-GAU,Indore,IDR,Madhya Pradesh,Guwahati,GAU,Assam,1651,2500,estimated,True,very_long,38,65.8,72.4,113.8,5,11.9,Critical
+IDR-HYD,Indore,IDR,Madhya Pradesh,Hyderabad,HYD,Telangana,654,795,estimated,True,medium,45,17.7,19.5,25.7,2,3.9,Medium
+IDR-JAI,Indore,IDR,Madhya Pradesh,Jaipur,JAI,Rajasthan,466,600,known_approx,True,medium,45,13.3,14.6,21.3,1,3.2,Medium
+IDR-KOC,Indore,IDR,Madhya Pradesh,Kochi,KOC,Kerala,1423,1735,estimated,True,very_long,45,38.6,42.5,62.6,3,7.4,Critical
+IDR-KOL,Indore,IDR,Madhya Pradesh,Kolkata,KOL,West Bengal,1283,1565,estimated,True,very_long,45,34.8,38.3,58.8,3,6.7,High
+IDR-LON,Indore,IDR,Madhya Pradesh,Lonavala,LON,Maharashtra,509,620,estimated,True,medium,45,13.8,15.2,21.8,1,3.3,Medium
+IDR-LKO,Indore,IDR,Madhya Pradesh,Lucknow,LKO,Uttar Pradesh,689,840,estimated,True,long,45,18.7,20.6,26.7,2,4.1,Medium
+IDR-LDH,Indore,IDR,Madhya Pradesh,Ludhiana,LDH,Punjab,910,1110,estimated,True,long,45,24.7,27.2,40.7,2,5.1,High
+IDR-MUM,Indore,IDR,Madhya Pradesh,Mumbai,MUM,Maharashtra,510,590,known_approx,True,medium,45,13.1,14.4,21.1,1,3.2,Medium
+IDR-NAG,Indore,IDR,Madhya Pradesh,Nagpur,NAG,Maharashtra,376,600,known_approx,True,medium,45,13.3,14.6,21.3,1,3.2,Medium
+IDR-NSK,Indore,IDR,Madhya Pradesh,Nashik,NSK,Maharashtra,371,450,estimated,True,medium,45,10.0,11.0,18.0,1,2.6,Medium
+IDR-PAT,Indore,IDR,Madhya Pradesh,Patna,PAT,Bihar,994,1215,estimated,True,long,45,27.0,29.7,43.0,2,5.5,High
+IDR-PUN,Indore,IDR,Madhya Pradesh,Pune,PUN,Maharashtra,511,625,estimated,True,medium,45,13.9,15.3,21.9,1,3.3,Medium
+IDR-RAT,Indore,IDR,Madhya Pradesh,Ratnagiri,RAT,Maharashtra,690,840,estimated,True,long,45,18.7,20.6,26.7,2,4.1,Medium
+IDR-SUR,Indore,IDR,Madhya Pradesh,Surat,SUR,Gujarat,357,435,estimated,True,medium,45,9.7,10.7,9.7,1,2.6,Medium
+IDR-VTZ,Indore,IDR,Madhya Pradesh,Visakhapatnam,VTZ,Andhra Pradesh,950,1160,estimated,True,long,45,25.8,28.4,41.8,2,5.3,High
+JAI-AMD,Jaipur,JAI,Rajasthan,Ahmedabad,AMD,Gujarat,540,660,known_approx,True,medium,45,14.7,16.2,22.7,1,3.4,Medium
+JAI-AND,Jaipur,JAI,Rajasthan,Anand,AND,Gujarat,563,685,estimated,True,medium,45,15.2,16.7,23.2,1,3.5,Medium
+JAI-BLR,Jaipur,JAI,Rajasthan,Bengaluru,BLR,Karnataka,1562,2055,estimated,True,very_long,45,45.7,50.3,77.7,4,8.5,Critical
+JAI-BPL,Jaipur,JAI,Rajasthan,Bhopal,BPL,Madhya Pradesh,438,535,estimated,True,medium,45,11.9,13.1,19.9,1,3.0,Medium
+JAI-CHD,Jaipur,JAI,Rajasthan,Chandigarh,CHD,Chandigarh,436,530,estimated,True,medium,45,11.8,13.0,19.8,1,3.0,Medium
+JAI-CHE,Jaipur,JAI,Rajasthan,Chennai,CHE,Tamil Nadu,1607,2120,estimated,True,very_long,45,47.1,51.8,79.1,4,8.8,Critical
+JAI-CJB,Jaipur,JAI,Rajasthan,Coimbatore,CJB,Tamil Nadu,1772,2335,estimated,True,very_long,45,51.9,57.1,91.9,4,9.6,Critical
+JAI-DEL,Jaipur,JAI,Rajasthan,Delhi,DEL,Delhi,235,280,known_approx,True,short,45,6.2,6.8,6.2,1,2.0,Low
+JAI-GAU,Jaipur,JAI,Rajasthan,Guwahati,GAU,Assam,1588,2405,estimated,True,very_long,38,63.3,69.6,111.3,5,11.4,Critical
+JAI-HYD,Jaipur,JAI,Rajasthan,Hyderabad,HYD,Telangana,1095,1335,estimated,True,long,45,29.7,32.7,45.7,2,5.9,High
+JAI-IDR,Jaipur,JAI,Rajasthan,Indore,IDR,Madhya Pradesh,466,600,known_approx,True,medium,45,13.3,14.6,21.3,1,3.2,Medium
+JAI-KOC,Jaipur,JAI,Rajasthan,Kochi,KOC,Kerala,1889,2490,estimated,True,very_long,45,55.3,60.8,95.3,4,10.1,Critical
+JAI-KOL,Jaipur,JAI,Rajasthan,Kolkata,KOL,West Bengal,1358,1655,estimated,True,very_long,45,36.8,40.5,60.8,3,7.1,Critical
+JAI-LON,Jaipur,JAI,Rajasthan,Lonavala,LON,Maharashtra,939,1145,estimated,True,long,45,25.4,27.9,41.4,2,5.2,High
+JAI-LKO,Jaipur,JAI,Rajasthan,Lucknow,LKO,Uttar Pradesh,512,575,known_approx,True,medium,45,12.8,14.1,20.8,1,3.1,Medium
+JAI-LDH,Jaipur,JAI,Rajasthan,Ludhiana,LDH,Punjab,444,540,estimated,True,medium,45,12.0,13.2,20.0,1,3.0,Medium
+JAI-MUM,Jaipur,JAI,Rajasthan,Mumbai,MUM,Maharashtra,921,1150,known_approx,True,long,45,25.6,28.2,41.6,2,5.2,High
+JAI-NAG,Jaipur,JAI,Rajasthan,Nagpur,NAG,Maharashtra,723,885,estimated,True,long,45,19.7,21.7,27.7,2,4.3,Medium
+JAI-NSK,Jaipur,JAI,Rajasthan,Nashik,NSK,Maharashtra,795,970,estimated,True,long,45,21.6,23.8,37.6,2,4.6,Medium
+JAI-PAT,Jaipur,JAI,Rajasthan,Patna,PAT,Bihar,944,1150,estimated,True,long,45,25.6,28.2,41.6,2,5.2,High
+JAI-PUN,Jaipur,JAI,Rajasthan,Pune,PUN,Maharashtra,954,1165,estimated,True,long,45,25.9,28.5,41.9,2,5.3,High
+JAI-RAT,Jaipur,JAI,Rajasthan,Ratnagiri,RAT,Maharashtra,1132,1380,estimated,True,long,45,30.7,33.8,54.7,3,6.1,High
+JAI-SUR,Jaipur,JAI,Rajasthan,Surat,SUR,Gujarat,705,860,estimated,True,long,45,19.1,21.0,27.1,2,4.2,Medium
+JAI-VTZ,Jaipur,JAI,Rajasthan,Visakhapatnam,VTZ,Andhra Pradesh,1279,1560,estimated,True,very_long,45,34.7,38.2,58.7,3,6.7,High
+KOC-AMD,Kochi,KOC,Kerala,Ahmedabad,AMD,Gujarat,1508,1985,estimated,True,very_long,45,44.1,48.5,76.1,4,8.3,Critical
+KOC-AND,Kochi,KOC,Kerala,Anand,AND,Gujarat,1449,1770,estimated,True,very_long,45,39.3,43.2,63.3,3,7.5,Critical
+KOC-BLR,Kochi,KOC,Kerala,Bengaluru,BLR,Karnataka,368,550,known_approx,True,medium,45,12.2,13.4,20.2,1,3.0,Medium
+KOC-BPL,Kochi,KOC,Kerala,Bhopal,BPL,Madhya Pradesh,1487,1815,estimated,True,very_long,45,40.3,44.3,72.3,4,7.6,Critical
+KOC-CHD,Kochi,KOC,Kerala,Chandigarh,CHD,Chandigarh,2314,3050,estimated,True,very_long,45,67.8,74.6,115.8,5,12.2,Critical
+KOC-CHE,Kochi,KOC,Kerala,Chennai,CHE,Tamil Nadu,559,690,known_approx,True,medium,45,15.3,16.8,23.3,1,3.5,Medium
+KOC-CJB,Kochi,KOC,Kerala,Coimbatore,CJB,Tamil Nadu,142,190,known_approx,True,short,35,5.4,5.9,5.4,1,1.9,Low
+KOC-DEL,Kochi,KOC,Kerala,Delhi,DEL,Delhi,2080,2740,estimated,True,very_long,45,60.9,67.0,108.9,5,11.0,Critical
+KOC-GAU,Kochi,KOC,Kerala,Guwahati,GAU,Assam,2429,3680,estimated,True,very_long,38,96.8,106.5,168.8,8,17.0,Critical
+KOC-HYD,Kochi,KOC,Kerala,Hyderabad,HYD,Telangana,863,1055,estimated,True,long,45,23.4,25.7,39.4,2,4.9,High
+KOC-IDR,Kochi,KOC,Kerala,Indore,IDR,Madhya Pradesh,1423,1735,estimated,True,very_long,45,38.6,42.5,62.6,3,7.4,Critical
+KOC-JAI,Kochi,KOC,Kerala,Jaipur,JAI,Rajasthan,1889,2490,estimated,True,very_long,45,55.3,60.8,95.3,4,10.1,Critical
+KOC-KOL,Kochi,KOC,Kerala,Kolkata,KOL,West Bengal,1906,2510,estimated,True,very_long,45,55.8,61.4,95.8,4,10.2,Critical
+KOC-LON,Kochi,KOC,Kerala,Lonavala,LON,Maharashtra,1028,1255,estimated,True,long,45,27.9,30.7,43.9,2,5.6,High
+KOC-LKO,Kochi,KOC,Kerala,Lucknow,LKO,Uttar Pradesh,1944,2560,estimated,True,very_long,45,56.9,62.6,96.9,5,10.4,Critical
+KOC-LDH,Kochi,KOC,Kerala,Ludhiana,LDH,Punjab,2332,3075,estimated,True,very_long,45,68.3,75.1,116.3,5,12.3,Critical
+KOC-MUM,Kochi,KOC,Kerala,Mumbai,MUM,Maharashtra,1080,1380,known_approx,True,long,45,30.7,33.8,54.7,3,6.1,High
+KOC-NAG,Kochi,KOC,Kerala,Nagpur,NAG,Maharashtra,1283,1565,estimated,True,very_long,45,34.8,38.3,58.8,3,6.7,High
+KOC-NSK,Kochi,KOC,Kerala,Nashik,NSK,Maharashtra,1150,1405,estimated,True,long,45,31.2,34.3,55.2,3,6.1,High
+KOC-PAT,Kochi,KOC,Kerala,Patna,PAT,Bihar,1977,2605,estimated,True,very_long,45,57.9,63.7,97.9,5,10.6,Critical
+KOC-PUN,Kochi,KOC,Kerala,Pune,PUN,Maharashtra,990,1205,estimated,True,long,45,26.8,29.5,42.8,2,5.4,High
+KOC-RAT,Kochi,KOC,Kerala,Ratnagiri,RAT,Maharashtra,848,1035,estimated,True,long,45,23.0,25.3,39.0,2,4.8,High
+KOC-SUR,Kochi,KOC,Kerala,Surat,SUR,Gujarat,1303,1590,estimated,True,very_long,45,35.3,38.8,59.3,3,6.8,High
+KOC-VTZ,Kochi,KOC,Kerala,Visakhapatnam,VTZ,Andhra Pradesh,1143,1395,estimated,True,long,45,31.0,34.1,55.0,3,6.1,High
+KOL-AMD,Kolkata,KOL,West Bengal,Ahmedabad,AMD,Gujarat,1619,2135,estimated,True,very_long,45,47.4,52.1,79.4,4,8.8,Critical
+KOL-AND,Kolkata,KOL,West Bengal,Anand,AND,Gujarat,1584,2085,estimated,True,very_long,45,46.3,50.9,78.3,4,8.6,Critical
+KOL-BLR,Kolkata,KOL,West Bengal,Bengaluru,BLR,Karnataka,1561,2055,estimated,True,very_long,45,45.7,50.3,77.7,4,8.5,Critical
+KOL-BPL,Kolkata,KOL,West Bengal,Bhopal,BPL,Madhya Pradesh,1124,1370,estimated,True,long,45,30.4,33.4,54.4,3,6.0,High
+KOL-CHD,Kolkata,KOL,West Bengal,Chandigarh,CHD,Chandigarh,1464,1785,estimated,True,very_long,45,39.7,43.7,63.7,3,7.6,Critical
+KOL-CHE,Kolkata,KOL,West Bengal,Chennai,CHE,Tamil Nadu,1358,1655,estimated,True,very_long,45,36.8,40.5,60.8,3,7.1,Critical
+KOL-CJB,Kolkata,KOL,West Bengal,Coimbatore,CJB,Tamil Nadu,1766,2325,estimated,True,very_long,45,51.7,56.9,91.7,4,9.5,Critical
+KOL-DEL,Kolkata,KOL,West Bengal,Delhi,DEL,Delhi,1304,1470,known_approx,True,long,45,32.7,36.0,56.7,3,6.4,High
+KOL-GAU,Kolkata,KOL,West Bengal,Guwahati,GAU,Assam,524,1050,known_approx,True,long,38,27.6,30.4,43.6,2,5.6,High
+KOL-HYD,Kolkata,KOL,West Bengal,Hyderabad,HYD,Telangana,1182,1440,estimated,True,long,45,32.0,35.2,56.0,3,6.3,High
+KOL-IDR,Kolkata,KOL,West Bengal,Indore,IDR,Madhya Pradesh,1283,1565,estimated,True,very_long,45,34.8,38.3,58.8,3,6.7,High
+KOL-JAI,Kolkata,KOL,West Bengal,Jaipur,JAI,Rajasthan,1358,1655,estimated,True,very_long,45,36.8,40.5,60.8,3,7.1,Critical
+KOL-KOC,Kolkata,KOL,West Bengal,Kochi,KOC,Kerala,1906,2510,estimated,True,very_long,45,55.8,61.4,95.8,4,10.2,Critical
+KOL-LON,Kolkata,KOL,West Bengal,Lonavala,LON,Maharashtra,1612,2125,estimated,True,very_long,45,47.2,51.9,79.2,4,8.8,Critical
+KOL-LKO,Kolkata,KOL,West Bengal,Lucknow,LKO,Uttar Pradesh,887,1020,known_approx,True,long,45,22.7,25.0,38.7,2,4.8,High
+KOL-LDH,Kolkata,KOL,West Bengal,Ludhiana,LDH,Punjab,1547,2040,estimated,True,very_long,45,45.3,49.8,77.3,4,8.5,Critical
+KOL-MUM,Kolkata,KOL,West Bengal,Mumbai,MUM,Maharashtra,1655,2000,known_approx,True,very_long,45,44.4,48.8,76.4,4,8.3,Critical
+KOL-NAG,Kolkata,KOL,West Bengal,Nagpur,NAG,Maharashtra,970,1130,known_approx,True,long,45,25.1,27.6,41.1,2,5.1,High
+KOL-NSK,Kolkata,KOL,West Bengal,Nashik,NSK,Maharashtra,1536,2025,estimated,True,very_long,45,45.0,49.5,77.0,4,8.4,Critical
+KOL-PAT,Kolkata,KOL,West Bengal,Patna,PAT,Bihar,469,590,known_approx,True,medium,45,13.1,14.4,21.1,1,3.2,Medium
+KOL-PUN,Kolkata,KOL,West Bengal,Pune,PUN,Maharashtra,1575,1900,known_approx,True,very_long,45,42.2,46.4,74.2,4,8.0,Critical
+KOL-RAT,Kolkata,KOL,West Bengal,Ratnagiri,RAT,Maharashtra,1693,2230,estimated,True,very_long,45,49.6,54.6,81.6,4,9.2,Critical
+KOL-SUR,Kolkata,KOL,West Bengal,Surat,SUR,Gujarat,1610,2120,estimated,True,very_long,45,47.1,51.8,79.1,4,8.8,Critical
+KOL-VTZ,Kolkata,KOL,West Bengal,Visakhapatnam,VTZ,Andhra Pradesh,764,1030,known_approx,True,long,45,22.9,25.2,38.9,2,4.8,High
+LON-AMD,Lonavala,LON,Maharashtra,Ahmedabad,AMD,Gujarat,482,590,estimated,True,medium,45,13.1,14.4,21.1,1,3.2,Medium
+LON-AND,Lonavala,LON,Maharashtra,Anand,AND,Gujarat,426,520,estimated,True,medium,45,11.6,12.8,19.6,1,2.9,Medium
+LON-BLR,Lonavala,LON,Maharashtra,Bengaluru,BLR,Karnataka,784,955,estimated,True,long,45,21.2,23.3,37.2,2,4.5,Medium
+LON-BPL,Lonavala,LON,Maharashtra,Bhopal,BPL,Madhya Pradesh,651,795,estimated,True,medium,45,17.7,19.5,25.7,2,3.9,Medium
+LON-CHD,Lonavala,LON,Maharashtra,Chandigarh,CHD,Chandigarh,1374,1675,estimated,True,very_long,45,37.2,40.9,61.2,3,7.1,Critical
+LON-CHE,Lonavala,LON,Maharashtra,Chennai,CHE,Tamil Nadu,968,1180,estimated,True,long,45,26.2,28.8,42.2,2,5.3,High
+LON-CJB,Lonavala,LON,Maharashtra,Coimbatore,CJB,Tamil Nadu,941,1150,estimated,True,long,45,25.6,28.2,41.6,2,5.2,High
+LON-DEL,Lonavala,LON,Maharashtra,Delhi,DEL,Delhi,1162,1420,estimated,True,long,45,31.6,34.8,55.6,3,6.2,High
+LON-GAU,Lonavala,LON,Maharashtra,Guwahati,GAU,Assam,2052,3110,estimated,True,very_long,38,81.8,90.0,145.8,7,14.5,Critical
+LON-HYD,Lonavala,LON,Maharashtra,Hyderabad,HYD,Telangana,558,680,estimated,True,medium,45,15.1,16.6,23.1,1,3.5,Medium
+LON-IDR,Lonavala,LON,Maharashtra,Indore,IDR,Madhya Pradesh,509,620,estimated,True,medium,45,13.8,15.2,21.8,1,3.3,Medium
+LON-JAI,Lonavala,LON,Maharashtra,Jaipur,JAI,Rajasthan,939,1145,estimated,True,long,45,25.4,27.9,41.4,2,5.2,High
+LON-KOC,Lonavala,LON,Maharashtra,Kochi,KOC,Kerala,1028,1255,estimated,True,long,45,27.9,30.7,43.9,2,5.6,High
+LON-KOL,Lonavala,LON,Maharashtra,Kolkata,KOL,West Bengal,1612,2125,estimated,True,very_long,45,47.2,51.9,79.2,4,8.8,Critical
+LON-LKO,Lonavala,LON,Maharashtra,Lucknow,LKO,Uttar Pradesh,1185,1445,estimated,True,long,45,32.1,35.3,56.1,3,6.3,High
+LON-LDH,Lonavala,LON,Maharashtra,Ludhiana,LDH,Punjab,1373,1675,estimated,True,very_long,45,37.2,40.9,61.2,3,7.1,Critical
+LON-MUM,Lonavala,LON,Maharashtra,Mumbai,MUM,Maharashtra,66,85,known_approx,False,short,35,2.4,2.6,2.4,1,0.4,Low
+LON-NAG,Lonavala,LON,Maharashtra,Nagpur,NAG,Maharashtra,651,795,estimated,False,medium,45,17.7,19.5,25.7,2,2.9,Medium
+LON-NSK,Lonavala,LON,Maharashtra,Nashik,NSK,Maharashtra,144,175,estimated,False,short,35,5.0,5.5,5.0,1,0.8,Low
+LON-PAT,Lonavala,LON,Maharashtra,Patna,PAT,Bihar,1426,1740,estimated,True,very_long,45,38.7,42.6,62.7,3,7.4,Critical
+LON-PUN,Lonavala,LON,Maharashtra,Pune,PUN,Maharashtra,54,65,known_approx,False,short,35,1.9,2.1,1.9,1,0.3,Low
+LON-RAT,Lonavala,LON,Maharashtra,Ratnagiri,RAT,Maharashtra,196,240,estimated,False,short,45,5.3,5.8,5.3,1,0.9,Low
+LON-SUR,Lonavala,LON,Maharashtra,Surat,SUR,Gujarat,275,335,estimated,True,medium,45,7.4,8.1,7.4,1,2.2,Medium
+LON-VTZ,Lonavala,LON,Maharashtra,Visakhapatnam,VTZ,Andhra Pradesh,1043,1275,estimated,True,long,45,28.3,31.1,44.3,2,5.7,High
+LKO-AMD,Lucknow,LKO,Uttar Pradesh,Ahmedabad,AMD,Gujarat,945,1155,estimated,True,long,45,25.7,28.3,41.7,2,5.2,High
+LKO-AND,Lucknow,LKO,Uttar Pradesh,Anand,AND,Gujarat,939,1145,estimated,True,long,45,25.4,27.9,41.4,2,5.2,High
+LKO-BLR,Lucknow,LKO,Uttar Pradesh,Bengaluru,BLR,Karnataka,1582,2085,estimated,True,very_long,45,46.3,50.9,78.3,4,8.6,Critical
+LKO-BPL,Lucknow,LKO,Uttar Pradesh,Bhopal,BPL,Madhya Pradesh,535,650,estimated,True,medium,45,14.4,15.8,22.4,1,3.4,Medium
+LKO-CHD,Lucknow,LKO,Uttar Pradesh,Chandigarh,CHD,Chandigarh,593,725,estimated,True,medium,45,16.1,17.7,24.1,2,3.7,Medium
+LKO-CHE,Lucknow,LKO,Uttar Pradesh,Chennai,CHE,Tamil Nadu,1532,2020,estimated,True,very_long,45,44.9,49.4,76.9,4,8.4,Critical
+LKO-CJB,Lucknow,LKO,Uttar Pradesh,Coimbatore,CJB,Tamil Nadu,1809,2385,estimated,True,very_long,45,53.0,58.3,93.0,4,9.7,Critical
+LKO-DEL,Lucknow,LKO,Uttar Pradesh,Delhi,DEL,Delhi,417,555,known_approx,True,medium,45,12.3,13.5,20.3,1,3.0,Medium
+LKO-GAU,Lucknow,LKO,Uttar Pradesh,Guwahati,GAU,Assam,1076,1510,estimated,True,very_long,38,39.7,43.7,63.7,3,7.6,Critical
+LKO-HYD,Lucknow,LKO,Uttar Pradesh,Hyderabad,HYD,Telangana,1082,1320,estimated,True,long,45,29.3,32.2,45.3,2,5.8,High
+LKO-IDR,Lucknow,LKO,Uttar Pradesh,Indore,IDR,Madhya Pradesh,689,840,estimated,True,long,45,18.7,20.6,26.7,2,4.1,Medium
+LKO-JAI,Lucknow,LKO,Uttar Pradesh,Jaipur,JAI,Rajasthan,512,575,known_approx,True,medium,45,12.8,14.1,20.8,1,3.1,Medium
+LKO-KOC,Lucknow,LKO,Uttar Pradesh,Kochi,KOC,Kerala,1944,2560,estimated,True,very_long,45,56.9,62.6,96.9,5,10.4,Critical
+LKO-KOL,Lucknow,LKO,Uttar Pradesh,Kolkata,KOL,West Bengal,887,1020,known_approx,True,long,45,22.7,25.0,38.7,2,4.8,High
+LKO-LON,Lucknow,LKO,Uttar Pradesh,Lonavala,LON,Maharashtra,1185,1445,estimated,True,long,45,32.1,35.3,56.1,3,6.3,High
+LKO-LDH,Lucknow,LKO,Uttar Pradesh,Ludhiana,LDH,Punjab,670,815,estimated,True,long,45,18.1,19.9,26.1,2,4.0,Medium
+LKO-MUM,Lucknow,LKO,Uttar Pradesh,Mumbai,MUM,Maharashtra,1195,1460,estimated,True,long,45,32.4,35.6,56.4,3,6.3,High
+LKO-NAG,Lucknow,LKO,Uttar Pradesh,Nagpur,NAG,Maharashtra,661,805,estimated,True,long,45,17.9,19.7,25.9,2,4.0,Medium
+LKO-NSK,Lucknow,LKO,Uttar Pradesh,Nashik,NSK,Maharashtra,1055,1285,estimated,True,long,45,28.6,31.5,44.6,2,5.7,High
+LKO-PAT,Lucknow,LKO,Uttar Pradesh,Patna,PAT,Bihar,441,530,known_approx,True,medium,45,11.8,13.0,19.8,1,3.0,Medium
+LKO-PUN,Lucknow,LKO,Uttar Pradesh,Pune,PUN,Maharashtra,1177,1435,estimated,True,long,45,31.9,35.1,55.9,3,6.3,High
+LKO-RAT,Lucknow,LKO,Uttar Pradesh,Ratnagiri,RAT,Maharashtra,1349,1645,estimated,True,very_long,45,36.6,40.3,60.6,3,7.0,Critical
+LKO-SUR,Lucknow,LKO,Uttar Pradesh,Surat,SUR,Gujarat,1038,1265,estimated,True,long,45,28.1,30.9,44.1,2,5.6,High
+LKO-VTZ,Lucknow,LKO,Uttar Pradesh,Visakhapatnam,VTZ,Andhra Pradesh,1045,1275,estimated,True,long,45,28.3,31.1,44.3,2,5.7,High
+LDH-AMD,Ludhiana,LDH,Punjab,Ahmedabad,AMD,Gujarat,934,1140,estimated,True,long,45,25.3,27.8,41.3,2,5.2,High
+LDH-AND,Ludhiana,LDH,Punjab,Anand,AND,Gujarat,971,1185,estimated,True,long,45,26.3,28.9,42.3,2,5.3,High
+LDH-BLR,Ludhiana,LDH,Punjab,Bengaluru,BLR,Karnataka,2002,2635,estimated,True,very_long,45,58.6,64.5,98.6,5,10.7,Critical
+LDH-BPL,Ludhiana,LDH,Punjab,Bhopal,BPL,Madhya Pradesh,863,1055,estimated,True,long,45,23.4,25.7,39.4,2,4.9,High
+LDH-CHD,Ludhiana,LDH,Punjab,Chandigarh,CHD,Chandigarh,90,100,known_approx,True,short,35,2.9,3.2,2.9,1,1.5,Low
+LDH-CHE,Ludhiana,LDH,Punjab,Chennai,CHE,Tamil Nadu,2032,2680,estimated,True,very_long,45,59.6,65.6,99.6,5,10.8,Critical
+LDH-CJB,Ludhiana,LDH,Punjab,Coimbatore,CJB,Tamil Nadu,2214,2915,estimated,True,very_long,45,64.8,71.3,112.8,5,11.7,Critical
+LDH-DEL,Ludhiana,LDH,Punjab,Delhi,DEL,Delhi,286,310,known_approx,True,medium,45,6.9,7.6,6.9,1,2.1,Low
+LDH-GAU,Ludhiana,LDH,Punjab,Guwahati,GAU,Assam,1637,2480,estimated,True,very_long,38,65.3,71.8,113.3,5,11.8,Critical
+LDH-HYD,Ludhiana,LDH,Punjab,Hyderabad,HYD,Telangana,1526,2010,estimated,True,very_long,45,44.7,49.2,76.7,4,8.4,Critical
+LDH-IDR,Ludhiana,LDH,Punjab,Indore,IDR,Madhya Pradesh,910,1110,estimated,True,long,45,24.7,27.2,40.7,2,5.1,High
+LDH-JAI,Ludhiana,LDH,Punjab,Jaipur,JAI,Rajasthan,444,540,estimated,True,medium,45,12.0,13.2,20.0,1,3.0,Medium
+LDH-KOC,Ludhiana,LDH,Punjab,Kochi,KOC,Kerala,2332,3075,estimated,True,very_long,45,68.3,75.1,116.3,5,12.3,Critical
+LDH-KOL,Ludhiana,LDH,Punjab,Kolkata,KOL,West Bengal,1547,2040,estimated,True,very_long,45,45.3,49.8,77.3,4,8.5,Critical
+LDH-LON,Ludhiana,LDH,Punjab,Lonavala,LON,Maharashtra,1373,1675,estimated,True,very_long,45,37.2,40.9,61.2,3,7.1,Critical
+LDH-LKO,Ludhiana,LDH,Punjab,Lucknow,LKO,Uttar Pradesh,670,815,estimated,True,long,45,18.1,19.9,26.1,2,4.0,Medium
+LDH-MUM,Ludhiana,LDH,Punjab,Mumbai,MUM,Maharashtra,1349,1645,estimated,True,very_long,45,36.6,40.3,60.6,3,7.0,Critical
+LDH-NAG,Ludhiana,LDH,Punjab,Nagpur,NAG,Maharashtra,1132,1380,estimated,True,long,45,30.7,33.8,54.7,3,6.1,High
+LDH-NSK,Ludhiana,LDH,Punjab,Nashik,NSK,Maharashtra,1230,1500,estimated,True,long,45,33.3,36.6,57.3,3,6.5,High
+LDH-PAT,Ludhiana,LDH,Punjab,Patna,PAT,Bihar,1083,1320,estimated,True,long,45,29.3,32.2,45.3,2,5.8,High
+LDH-PUN,Ludhiana,LDH,Punjab,Pune,PUN,Maharashtra,1391,1695,estimated,True,very_long,45,37.7,41.5,61.7,3,7.2,Critical
+LDH-RAT,Ludhiana,LDH,Punjab,Ratnagiri,RAT,Maharashtra,1568,2065,estimated,True,very_long,45,45.9,50.5,77.9,4,8.6,Critical
+LDH-SUR,Ludhiana,LDH,Punjab,Surat,SUR,Gujarat,1123,1370,estimated,True,long,45,30.4,33.4,54.4,3,6.0,High
+LDH-VTZ,Ludhiana,LDH,Punjab,Visakhapatnam,VTZ,Andhra Pradesh,1647,2170,estimated,True,very_long,45,48.2,53.0,80.2,4,9.0,Critical
+MUM-AMD,Mumbai,MUM,Maharashtra,Ahmedabad,AMD,Gujarat,440,530,known_approx,True,medium,45,11.8,13.0,19.8,1,3.0,Medium
+MUM-AND,Mumbai,MUM,Maharashtra,Anand,AND,Gujarat,388,430,known_approx,True,medium,45,9.6,10.6,9.6,1,2.6,Medium
+MUM-BLR,Mumbai,MUM,Maharashtra,Bengaluru,BLR,Karnataka,845,980,known_approx,True,long,45,21.8,24.0,37.8,2,4.6,Medium
+MUM-BPL,Mumbai,MUM,Maharashtra,Bhopal,BPL,Madhya Pradesh,661,780,known_approx,True,medium,45,17.3,19.0,25.3,2,3.8,Medium
+MUM-CHD,Mumbai,MUM,Maharashtra,Chandigarh,CHD,Chandigarh,1354,1650,estimated,True,very_long,45,36.7,40.4,60.7,3,7.1,Critical
+MUM-CHE,Mumbai,MUM,Maharashtra,Chennai,CHE,Tamil Nadu,1033,1340,known_approx,True,long,45,29.8,32.8,45.8,2,5.9,High
+MUM-CJB,Mumbai,MUM,Maharashtra,Coimbatore,CJB,Tamil Nadu,997,1250,known_approx,True,long,45,27.8,30.6,43.8,2,5.6,High
+MUM-DEL,Mumbai,MUM,Maharashtra,Delhi,DEL,Delhi,1148,1420,known_approx,True,long,45,31.6,34.8,55.6,3,6.2,High
+MUM-GAU,Mumbai,MUM,Maharashtra,Guwahati,GAU,Assam,2086,3160,estimated,True,very_long,38,83.2,91.5,147.2,7,14.7,Critical
+MUM-HYD,Mumbai,MUM,Maharashtra,Hyderabad,HYD,Telangana,621,710,known_approx,True,medium,45,15.8,17.4,23.8,1,3.6,Medium
+MUM-IDR,Mumbai,MUM,Maharashtra,Indore,IDR,Madhya Pradesh,510,590,known_approx,True,medium,45,13.1,14.4,21.1,1,3.2,Medium
+MUM-JAI,Mumbai,MUM,Maharashtra,Jaipur,JAI,Rajasthan,921,1150,known_approx,True,long,45,25.6,28.2,41.6,2,5.2,High
+MUM-KOC,Mumbai,MUM,Maharashtra,Kochi,KOC,Kerala,1080,1380,known_approx,True,long,45,30.7,33.8,54.7,3,6.1,High
+MUM-KOL,Mumbai,MUM,Maharashtra,Kolkata,KOL,West Bengal,1655,2000,known_approx,True,very_long,45,44.4,48.8,76.4,4,8.3,Critical
+MUM-LON,Mumbai,MUM,Maharashtra,Lonavala,LON,Maharashtra,66,85,known_approx,False,short,35,2.4,2.6,2.4,1,0.4,Low
+MUM-LKO,Mumbai,MUM,Maharashtra,Lucknow,LKO,Uttar Pradesh,1195,1460,estimated,True,long,45,32.4,35.6,56.4,3,6.3,High
+MUM-LDH,Mumbai,MUM,Maharashtra,Ludhiana,LDH,Punjab,1349,1645,estimated,True,very_long,45,36.6,40.3,60.6,3,7.0,Critical
+MUM-NAG,Mumbai,MUM,Maharashtra,Nagpur,NAG,Maharashtra,688,830,known_approx,False,long,45,18.4,20.2,26.4,2,3.0,Medium
+MUM-NSK,Mumbai,MUM,Maharashtra,Nashik,NSK,Maharashtra,140,170,known_approx,False,short,35,4.9,5.4,4.9,1,0.8,Low
+MUM-PAT,Mumbai,MUM,Maharashtra,Patna,PAT,Bihar,1453,1775,estimated,True,very_long,45,39.4,43.3,63.4,3,7.5,Critical
+MUM-PUN,Mumbai,MUM,Maharashtra,Pune,PUN,Maharashtra,120,150,known_approx,False,short,35,4.3,4.7,4.3,1,0.7,Low
+MUM-RAT,Mumbai,MUM,Maharashtra,Ratnagiri,RAT,Maharashtra,236,335,known_approx,False,medium,45,7.4,8.1,7.4,1,1.2,Medium
+MUM-SUR,Mumbai,MUM,Maharashtra,Surat,SUR,Gujarat,233,285,known_approx,True,short,45,6.3,6.9,6.3,1,2.0,Low
+MUM-VTZ,Mumbai,MUM,Maharashtra,Visakhapatnam,VTZ,Andhra Pradesh,1102,1345,estimated,True,long,45,29.9,32.9,45.9,2,5.9,High
+NAG-AMD,Nagpur,NAG,Maharashtra,Ahmedabad,AMD,Gujarat,703,860,estimated,True,long,45,19.1,21.0,27.1,2,4.2,Medium
+NAG-AND,Nagpur,NAG,Maharashtra,Anand,AND,Gujarat,655,800,estimated,True,medium,45,17.8,19.6,25.8,2,3.9,Medium
+NAG-BLR,Nagpur,NAG,Maharashtra,Bengaluru,BLR,Karnataka,923,1125,estimated,True,long,45,25.0,27.5,41.0,2,5.1,High
+NAG-BPL,Nagpur,NAG,Maharashtra,Bhopal,BPL,Madhya Pradesh,292,350,known_approx,True,medium,45,7.8,8.6,7.8,1,2.3,Medium
+NAG-CHD,Nagpur,NAG,Maharashtra,Chandigarh,CHD,Chandigarh,1091,1330,estimated,True,long,45,29.6,32.6,45.6,2,5.9,High
+NAG-CHE,Nagpur,NAG,Maharashtra,Chennai,CHE,Tamil Nadu,905,1105,estimated,True,long,45,24.6,27.1,40.6,2,5.1,High
+NAG-CJB,Nagpur,NAG,Maharashtra,Coimbatore,CJB,Tamil Nadu,1149,1400,estimated,True,long,45,31.1,34.2,55.1,3,6.1,High
+NAG-DEL,Nagpur,NAG,Maharashtra,Delhi,DEL,Delhi,852,1090,known_approx,True,long,45,24.2,26.6,40.2,2,5.0,High
+NAG-GAU,Nagpur,NAG,Maharashtra,Guwahati,GAU,Assam,1402,1965,estimated,True,very_long,38,51.7,56.9,91.7,4,9.5,Critical
+NAG-HYD,Nagpur,NAG,Maharashtra,Hyderabad,HYD,Telangana,423,500,known_approx,True,medium,45,11.1,12.2,19.1,1,2.8,Medium
+NAG-IDR,Nagpur,NAG,Maharashtra,Indore,IDR,Madhya Pradesh,376,600,known_approx,True,medium,45,13.3,14.6,21.3,1,3.2,Medium
+NAG-JAI,Nagpur,NAG,Maharashtra,Jaipur,JAI,Rajasthan,723,885,estimated,True,long,45,19.7,21.7,27.7,2,4.3,Medium
+NAG-KOC,Nagpur,NAG,Maharashtra,Kochi,KOC,Kerala,1283,1565,estimated,True,very_long,45,34.8,38.3,58.8,3,6.7,High
+NAG-KOL,Nagpur,NAG,Maharashtra,Kolkata,KOL,West Bengal,970,1130,known_approx,True,long,45,25.1,27.6,41.1,2,5.1,High
+NAG-LON,Nagpur,NAG,Maharashtra,Lonavala,LON,Maharashtra,651,795,estimated,False,medium,45,17.7,19.5,25.7,2,2.9,Medium
+NAG-LKO,Nagpur,NAG,Maharashtra,Lucknow,LKO,Uttar Pradesh,661,805,estimated,True,long,45,17.9,19.7,25.9,2,4.0,Medium
+NAG-LDH,Nagpur,NAG,Maharashtra,Ludhiana,LDH,Punjab,1132,1380,estimated,True,long,45,30.7,33.8,54.7,3,6.1,High
+NAG-MUM,Nagpur,NAG,Maharashtra,Mumbai,MUM,Maharashtra,688,830,known_approx,False,long,45,18.4,20.2,26.4,2,3.0,Medium
+NAG-NSK,Nagpur,NAG,Maharashtra,Nashik,NSK,Maharashtra,566,690,estimated,False,medium,45,15.3,16.8,23.3,1,2.5,Medium
+NAG-PAT,Nagpur,NAG,Maharashtra,Patna,PAT,Bihar,791,965,estimated,True,long,45,21.4,23.5,37.4,2,4.5,Medium
+NAG-PUN,Nagpur,NAG,Maharashtra,Pune,PUN,Maharashtra,620,710,known_approx,False,medium,45,15.8,17.4,23.8,1,2.6,Medium
+NAG-RAT,Nagpur,NAG,Maharashtra,Ratnagiri,RAT,Maharashtra,763,930,estimated,False,long,45,20.7,22.8,36.7,2,3.4,Medium
+NAG-SUR,Nagpur,NAG,Maharashtra,Surat,SUR,Gujarat,649,790,estimated,True,medium,45,17.6,19.4,25.6,2,3.9,Medium
+NAG-VTZ,Nagpur,NAG,Maharashtra,Visakhapatnam,VTZ,Andhra Pradesh,579,705,estimated,True,medium,45,15.7,17.3,23.7,1,3.6,Medium
+NSK-AMD,Nashik,NSK,Maharashtra,Ahmedabad,AMD,Gujarat,359,440,estimated,True,medium,45,9.8,10.8,9.8,1,2.6,Medium
+NSK-AND,Nashik,NSK,Maharashtra,Anand,AND,Gujarat,299,365,estimated,True,medium,45,8.1,8.9,8.1,1,2.3,Medium
+NSK-BLR,Nashik,NSK,Maharashtra,Bengaluru,BLR,Karnataka,880,1075,estimated,True,long,45,23.9,26.3,39.9,2,4.9,High
+NSK-BPL,Nashik,NSK,Maharashtra,Bhopal,BPL,Madhya Pradesh,521,635,estimated,True,medium,45,14.1,15.5,22.1,1,3.3,Medium
+NSK-CHD,Nashik,NSK,Maharashtra,Chandigarh,CHD,Chandigarh,1231,1500,estimated,True,long,45,33.3,36.6,57.3,3,6.5,High
+NSK-CHE,Nashik,NSK,Maharashtra,Chennai,CHE,Tamil Nadu,1033,1260,estimated,True,long,45,28.0,30.8,44.0,2,5.6,High
+NSK-CJB,Nashik,NSK,Maharashtra,Coimbatore,CJB,Tamil Nadu,1055,1285,estimated,True,long,45,28.6,31.5,44.6,2,5.7,High
+NSK-DEL,Nashik,NSK,Maharashtra,Delhi,DEL,Delhi,1019,1245,estimated,True,long,45,27.7,30.5,43.7,2,5.6,High
+NSK-GAU,Nashik,NSK,Maharashtra,Guwahati,GAU,Assam,1957,2965,estimated,True,very_long,38,78.0,85.8,134.0,6,13.9,Critical
+NSK-HYD,Nashik,NSK,Maharashtra,Hyderabad,HYD,Telangana,574,700,estimated,True,medium,45,15.6,17.2,23.6,1,3.6,Medium
+NSK-IDR,Nashik,NSK,Maharashtra,Indore,IDR,Madhya Pradesh,371,450,estimated,True,medium,45,10.0,11.0,18.0,1,2.6,Medium
+NSK-JAI,Nashik,NSK,Maharashtra,Jaipur,JAI,Rajasthan,795,970,estimated,True,long,45,21.6,23.8,37.6,2,4.6,Medium
+NSK-KOC,Nashik,NSK,Maharashtra,Kochi,KOC,Kerala,1150,1405,estimated,True,long,45,31.2,34.3,55.2,3,6.1,High
+NSK-KOL,Nashik,NSK,Maharashtra,Kolkata,KOL,West Bengal,1536,2025,estimated,True,very_long,45,45.0,49.5,77.0,4,8.4,Critical
+NSK-LON,Nashik,NSK,Maharashtra,Lonavala,LON,Maharashtra,144,175,estimated,False,short,35,5.0,5.5,5.0,1,0.8,Low
+NSK-LKO,Nashik,NSK,Maharashtra,Lucknow,LKO,Uttar Pradesh,1055,1285,estimated,True,long,45,28.6,31.5,44.6,2,5.7,High
+NSK-LDH,Nashik,NSK,Maharashtra,Ludhiana,LDH,Punjab,1230,1500,estimated,True,long,45,33.3,36.6,57.3,3,6.5,High
+NSK-MUM,Nashik,NSK,Maharashtra,Mumbai,MUM,Maharashtra,140,170,known_approx,False,short,35,4.9,5.4,4.9,1,0.8,Low
+NSK-NAG,Nashik,NSK,Maharashtra,Nagpur,NAG,Maharashtra,566,690,estimated,False,medium,45,15.3,16.8,23.3,1,2.5,Medium
+NSK-PAT,Nashik,NSK,Maharashtra,Patna,PAT,Bihar,1318,1610,estimated,True,very_long,45,35.8,39.4,59.8,3,6.9,High
+NSK-PUN,Nashik,NSK,Maharashtra,Pune,PUN,Maharashtra,164,210,known_approx,False,short,45,4.7,5.2,4.7,1,0.8,Low
+NSK-RAT,Nashik,NSK,Maharashtra,Ratnagiri,RAT,Maharashtra,338,410,estimated,False,medium,45,9.1,10.0,9.1,1,1.5,Medium
+NSK-SUR,Nashik,NSK,Maharashtra,Surat,SUR,Gujarat,164,200,estimated,True,short,35,5.7,6.3,5.7,1,1.9,Low
+NSK-VTZ,Nashik,NSK,Maharashtra,Visakhapatnam,VTZ,Andhra Pradesh,1025,1250,estimated,True,long,45,27.8,30.6,43.8,2,5.6,High
+PAT-AMD,Patna,PAT,Bihar,Ahmedabad,AMD,Gujarat,1305,1590,estimated,True,very_long,45,35.3,38.8,59.3,3,6.8,High
+PAT-AND,Patna,PAT,Bihar,Anand,AND,Gujarat,1284,1565,estimated,True,very_long,45,34.8,38.3,58.8,3,6.7,High
+PAT-BLR,Patna,PAT,Bihar,Bengaluru,BLR,Karnataka,1610,2120,estimated,True,very_long,45,47.1,51.8,79.1,4,8.8,Critical
+PAT-BPL,Patna,PAT,Bihar,Bhopal,BPL,Madhya Pradesh,824,1005,estimated,True,long,45,22.3,24.5,38.3,2,4.7,High
+PAT-CHD,Patna,PAT,Bihar,Chandigarh,CHD,Chandigarh,998,1220,estimated,True,long,45,27.1,29.8,43.1,2,5.5,High
+PAT-CHE,Patna,PAT,Bihar,Chennai,CHE,Tamil Nadu,1481,1805,estimated,True,very_long,45,40.1,44.1,72.1,4,7.6,Critical
+PAT-CJB,Patna,PAT,Bihar,Coimbatore,CJB,Tamil Nadu,1835,2420,estimated,True,very_long,45,53.8,59.2,93.8,4,9.9,Critical
+PAT-DEL,Patna,PAT,Bihar,Delhi,DEL,Delhi,853,1080,known_approx,True,long,45,24.0,26.4,40.0,2,5.0,High
+PAT-GAU,Patna,PAT,Bihar,Guwahati,GAU,Assam,663,930,estimated,True,long,38,24.5,27.0,40.5,2,5.0,High
+PAT-HYD,Patna,PAT,Bihar,Hyderabad,HYD,Telangana,1143,1395,estimated,True,long,45,31.0,34.1,55.0,3,6.1,High
+PAT-IDR,Patna,PAT,Bihar,Indore,IDR,Madhya Pradesh,994,1215,estimated,True,long,45,27.0,29.7,43.0,2,5.5,High
+PAT-JAI,Patna,PAT,Bihar,Jaipur,JAI,Rajasthan,944,1150,estimated,True,long,45,25.6,28.2,41.6,2,5.2,High
+PAT-KOC,Patna,PAT,Bihar,Kochi,KOC,Kerala,1977,2605,estimated,True,very_long,45,57.9,63.7,97.9,5,10.6,Critical
+PAT-KOL,Patna,PAT,Bihar,Kolkata,KOL,West Bengal,469,590,known_approx,True,medium,45,13.1,14.4,21.1,1,3.2,Medium
+PAT-LON,Patna,PAT,Bihar,Lonavala,LON,Maharashtra,1426,1740,estimated,True,very_long,45,38.7,42.6,62.7,3,7.4,Critical
+PAT-LKO,Patna,PAT,Bihar,Lucknow,LKO,Uttar Pradesh,441,530,known_approx,True,medium,45,11.8,13.0,19.8,1,3.0,Medium
+PAT-LDH,Patna,PAT,Bihar,Ludhiana,LDH,Punjab,1083,1320,estimated,True,long,45,29.3,32.2,45.3,2,5.8,High
+PAT-MUM,Patna,PAT,Bihar,Mumbai,MUM,Maharashtra,1453,1775,estimated,True,very_long,45,39.4,43.3,63.4,3,7.5,Critical
+PAT-NAG,Patna,PAT,Bihar,Nagpur,NAG,Maharashtra,791,965,estimated,True,long,45,21.4,23.5,37.4,2,4.5,Medium
+PAT-NSK,Patna,PAT,Bihar,Nashik,NSK,Maharashtra,1318,1610,estimated,True,very_long,45,35.8,39.4,59.8,3,6.9,High
+PAT-PUN,Patna,PAT,Bihar,Pune,PUN,Maharashtra,1403,1710,estimated,True,very_long,45,38.0,41.8,62.0,3,7.3,Critical
+PAT-RAT,Patna,PAT,Bihar,Ratnagiri,RAT,Maharashtra,1554,2045,estimated,True,very_long,45,45.4,49.9,77.4,4,8.5,Critical
+PAT-SUR,Patna,PAT,Bihar,Surat,SUR,Gujarat,1348,1645,estimated,True,very_long,45,36.6,40.3,60.6,3,7.0,Critical
+PAT-VTZ,Patna,PAT,Bihar,Visakhapatnam,VTZ,Andhra Pradesh,901,1100,estimated,True,long,45,24.4,26.8,40.4,2,5.0,High
+PUN-AMD,Pune,PUN,Maharashtra,Ahmedabad,AMD,Gujarat,518,630,estimated,True,medium,45,14.0,15.4,22.0,1,3.3,Medium
+PUN-AND,Pune,PUN,Maharashtra,Anand,AND,Gujarat,460,560,estimated,True,medium,45,12.4,13.6,20.4,1,3.0,Medium
+PUN-BLR,Pune,PUN,Maharashtra,Bengaluru,BLR,Karnataka,735,840,known_approx,True,long,45,18.7,20.6,26.7,2,4.1,Medium
+PUN-BPL,Pune,PUN,Maharashtra,Bhopal,BPL,Madhya Pradesh,643,785,estimated,True,medium,45,17.4,19.1,25.4,2,3.9,Medium
+PUN-CHD,Pune,PUN,Maharashtra,Chandigarh,CHD,Chandigarh,1390,1695,estimated,True,very_long,45,37.7,41.5,61.7,3,7.2,Critical
+PUN-CHE,Pune,PUN,Maharashtra,Chennai,CHE,Tamil Nadu,914,1160,known_approx,True,long,45,25.8,28.4,41.8,2,5.3,High
+PUN-CJB,Pune,PUN,Maharashtra,Coimbatore,CJB,Tamil Nadu,898,1095,estimated,True,long,45,24.3,26.7,40.3,2,5.0,High
+PUN-DEL,Pune,PUN,Maharashtra,Delhi,DEL,Delhi,1173,1430,known_approx,True,long,45,31.8,35.0,55.8,3,6.2,High
+PUN-GAU,Pune,PUN,Maharashtra,Guwahati,GAU,Assam,2022,3065,estimated,True,very_long,38,80.7,88.8,144.7,7,14.3,Critical
+PUN-HYD,Pune,PUN,Maharashtra,Hyderabad,HYD,Telangana,506,560,known_approx,True,medium,45,12.4,13.6,20.4,1,3.0,Medium
+PUN-IDR,Pune,PUN,Maharashtra,Indore,IDR,Madhya Pradesh,511,625,estimated,True,medium,45,13.9,15.3,21.9,1,3.3,Medium
+PUN-JAI,Pune,PUN,Maharashtra,Jaipur,JAI,Rajasthan,954,1165,estimated,True,long,45,25.9,28.5,41.9,2,5.3,High
+PUN-KOC,Pune,PUN,Maharashtra,Kochi,KOC,Kerala,990,1205,estimated,True,long,45,26.8,29.5,42.8,2,5.4,High
+PUN-KOL,Pune,PUN,Maharashtra,Kolkata,KOL,West Bengal,1575,1900,known_approx,True,very_long,45,42.2,46.4,74.2,4,8.0,Critical
+PUN-LON,Pune,PUN,Maharashtra,Lonavala,LON,Maharashtra,54,65,known_approx,False,short,35,1.9,2.1,1.9,1,0.3,Low
+PUN-LKO,Pune,PUN,Maharashtra,Lucknow,LKO,Uttar Pradesh,1177,1435,estimated,True,long,45,31.9,35.1,55.9,3,6.3,High
+PUN-LDH,Pune,PUN,Maharashtra,Ludhiana,LDH,Punjab,1391,1695,estimated,True,very_long,45,37.7,41.5,61.7,3,7.2,Critical
+PUN-MUM,Pune,PUN,Maharashtra,Mumbai,MUM,Maharashtra,120,150,known_approx,False,short,35,4.3,4.7,4.3,1,0.7,Low
+PUN-NAG,Pune,PUN,Maharashtra,Nagpur,NAG,Maharashtra,620,710,known_approx,False,medium,45,15.8,17.4,23.8,1,2.6,Medium
+PUN-NSK,Pune,PUN,Maharashtra,Nashik,NSK,Maharashtra,164,210,known_approx,False,short,45,4.7,5.2,4.7,1,0.8,Low
+PUN-PAT,Pune,PUN,Maharashtra,Patna,PAT,Bihar,1403,1710,estimated,True,very_long,45,38.0,41.8,62.0,3,7.3,Critical
+PUN-RAT,Pune,PUN,Maharashtra,Ratnagiri,RAT,Maharashtra,180,330,known_approx,False,medium,45,7.3,8.0,7.3,1,1.2,Low
+PUN-SUR,Pune,PUN,Maharashtra,Surat,SUR,Gujarat,314,385,estimated,True,medium,45,8.6,9.5,8.6,1,2.4,Medium
+PUN-VTZ,Pune,PUN,Maharashtra,Visakhapatnam,VTZ,Andhra Pradesh,994,1210,estimated,True,long,45,26.9,29.6,42.9,2,5.4,High
+RAT-AMD,Ratnagiri,RAT,Maharashtra,Ahmedabad,AMD,Gujarat,675,825,estimated,True,long,45,18.3,20.1,26.3,2,4.0,Medium
+RAT-AND,Ratnagiri,RAT,Maharashtra,Anand,AND,Gujarat,621,755,estimated,True,medium,45,16.8,18.5,24.8,2,3.8,Medium
+RAT-BLR,Ratnagiri,RAT,Maharashtra,Bengaluru,BLR,Karnataka,642,785,estimated,True,medium,45,17.4,19.1,25.4,2,3.9,Medium
+RAT-BPL,Ratnagiri,RAT,Maharashtra,Bhopal,BPL,Madhya Pradesh,818,1000,estimated,True,long,45,22.2,24.4,38.2,2,4.7,High
+RAT-CHD,Ratnagiri,RAT,Maharashtra,Chandigarh,CHD,Chandigarh,1568,2065,estimated,True,very_long,45,45.9,50.5,77.9,4,8.6,Critical
+RAT-CHE,Ratnagiri,RAT,Maharashtra,Chennai,CHE,Tamil Nadu,866,1055,estimated,True,long,45,23.4,25.7,39.4,2,4.9,High
+RAT-CJB,Ratnagiri,RAT,Maharashtra,Coimbatore,CJB,Tamil Nadu,773,945,estimated,True,long,45,21.0,23.1,37.0,2,4.5,Medium
+RAT-DEL,Ratnagiri,RAT,Maharashtra,Delhi,DEL,Delhi,1352,1650,estimated,True,very_long,45,36.7,40.4,60.7,3,7.1,Critical
+RAT-GAU,Ratnagiri,RAT,Maharashtra,Guwahati,GAU,Assam,2157,3270,estimated,True,very_long,38,86.1,94.7,150.1,7,15.2,Critical
+RAT-HYD,Ratnagiri,RAT,Maharashtra,Hyderabad,HYD,Telangana,553,675,estimated,True,medium,45,15.0,16.5,23.0,1,3.5,Medium
+RAT-IDR,Ratnagiri,RAT,Maharashtra,Indore,IDR,Madhya Pradesh,690,840,estimated,True,long,45,18.7,20.6,26.7,2,4.1,Medium
+RAT-JAI,Ratnagiri,RAT,Maharashtra,Jaipur,JAI,Rajasthan,1132,1380,estimated,True,long,45,30.7,33.8,54.7,3,6.1,High
+RAT-KOC,Ratnagiri,RAT,Maharashtra,Kochi,KOC,Kerala,848,1035,estimated,True,long,45,23.0,25.3,39.0,2,4.8,High
+RAT-KOL,Ratnagiri,RAT,Maharashtra,Kolkata,KOL,West Bengal,1693,2230,estimated,True,very_long,45,49.6,54.6,81.6,4,9.2,Critical
+RAT-LON,Ratnagiri,RAT,Maharashtra,Lonavala,LON,Maharashtra,196,240,estimated,False,short,45,5.3,5.8,5.3,1,0.9,Low
+RAT-LKO,Ratnagiri,RAT,Maharashtra,Lucknow,LKO,Uttar Pradesh,1349,1645,estimated,True,very_long,45,36.6,40.3,60.6,3,7.0,Critical
+RAT-LDH,Ratnagiri,RAT,Maharashtra,Ludhiana,LDH,Punjab,1568,2065,estimated,True,very_long,45,45.9,50.5,77.9,4,8.6,Critical
+RAT-MUM,Ratnagiri,RAT,Maharashtra,Mumbai,MUM,Maharashtra,236,335,known_approx,False,medium,45,7.4,8.1,7.4,1,1.2,Medium
+RAT-NAG,Ratnagiri,RAT,Maharashtra,Nagpur,NAG,Maharashtra,763,930,estimated,False,long,45,20.7,22.8,36.7,2,3.4,Medium
+RAT-NSK,Ratnagiri,RAT,Maharashtra,Nashik,NSK,Maharashtra,338,410,estimated,False,medium,45,9.1,10.0,9.1,1,1.5,Medium
+RAT-PAT,Ratnagiri,RAT,Maharashtra,Patna,PAT,Bihar,1554,2045,estimated,True,very_long,45,45.4,49.9,77.4,4,8.5,Critical
+RAT-PUN,Ratnagiri,RAT,Maharashtra,Pune,PUN,Maharashtra,180,330,known_approx,False,medium,45,7.3,8.0,7.3,1,1.2,Low
+RAT-SUR,Ratnagiri,RAT,Maharashtra,Surat,SUR,Gujarat,467,570,estimated,True,medium,45,12.7,14.0,20.7,1,3.1,Medium
+RAT-VTZ,Ratnagiri,RAT,Maharashtra,Visakhapatnam,VTZ,Andhra Pradesh,1055,1290,estimated,True,long,45,28.7,31.6,44.7,2,5.7,High
+SUR-AMD,Surat,SUR,Gujarat,Ahmedabad,AMD,Gujarat,208,265,known_approx,False,short,45,5.9,6.5,5.9,1,1.0,Low
+SUR-AND,Surat,SUR,Gujarat,Anand,AND,Gujarat,155,215,known_approx,False,short,45,4.8,5.3,4.8,1,0.8,Low
+SUR-BLR,Surat,SUR,Gujarat,Bengaluru,BLR,Karnataka,1043,1270,estimated,True,long,45,28.2,31.0,44.2,2,5.6,High
+SUR-BPL,Surat,SUR,Gujarat,Bhopal,BPL,Madhya Pradesh,526,640,estimated,True,medium,45,14.2,15.6,22.2,1,3.3,Medium
+SUR-CHD,Surat,SUR,Gujarat,Chandigarh,CHD,Chandigarh,1134,1385,estimated,True,long,45,30.8,33.9,54.8,3,6.1,High
+SUR-CHE,Surat,SUR,Gujarat,Chennai,CHE,Tamil Nadu,1197,1460,estimated,True,long,45,32.4,35.6,56.4,3,6.3,High
+SUR-CJB,Surat,SUR,Gujarat,Coimbatore,CJB,Tamil Nadu,1212,1480,estimated,True,long,45,32.9,36.2,56.9,3,6.4,High
+SUR-DEL,Surat,SUR,Gujarat,Delhi,DEL,Delhi,938,1145,estimated,True,long,45,25.4,27.9,41.4,2,5.2,High
+SUR-GAU,Surat,SUR,Gujarat,Guwahati,GAU,Assam,2001,3030,estimated,True,very_long,38,79.7,87.7,135.7,6,14.2,Critical
+SUR-HYD,Surat,SUR,Gujarat,Hyderabad,HYD,Telangana,728,890,estimated,True,long,45,19.8,21.8,27.8,2,4.3,Medium
+SUR-IDR,Surat,SUR,Gujarat,Indore,IDR,Madhya Pradesh,357,435,estimated,True,medium,45,9.7,10.7,9.7,1,2.6,Medium
+SUR-JAI,Surat,SUR,Gujarat,Jaipur,JAI,Rajasthan,705,860,estimated,True,long,45,19.1,21.0,27.1,2,4.2,Medium
+SUR-KOC,Surat,SUR,Gujarat,Kochi,KOC,Kerala,1303,1590,estimated,True,very_long,45,35.3,38.8,59.3,3,6.8,High
+SUR-KOL,Surat,SUR,Gujarat,Kolkata,KOL,West Bengal,1610,2120,estimated,True,very_long,45,47.1,51.8,79.1,4,8.8,Critical
+SUR-LON,Surat,SUR,Gujarat,Lonavala,LON,Maharashtra,275,335,estimated,True,medium,45,7.4,8.1,7.4,1,2.2,Medium
+SUR-LKO,Surat,SUR,Gujarat,Lucknow,LKO,Uttar Pradesh,1038,1265,estimated,True,long,45,28.1,30.9,44.1,2,5.6,High
+SUR-LDH,Surat,SUR,Gujarat,Ludhiana,LDH,Punjab,1123,1370,estimated,True,long,45,30.4,33.4,54.4,3,6.0,High
+SUR-MUM,Surat,SUR,Gujarat,Mumbai,MUM,Maharashtra,233,285,known_approx,True,short,45,6.3,6.9,6.3,1,2.0,Low
+SUR-NAG,Surat,SUR,Gujarat,Nagpur,NAG,Maharashtra,649,790,estimated,True,medium,45,17.6,19.4,25.6,2,3.9,Medium
+SUR-NSK,Surat,SUR,Gujarat,Nashik,NSK,Maharashtra,164,200,estimated,True,short,35,5.7,6.3,5.7,1,1.9,Low
+SUR-PAT,Surat,SUR,Gujarat,Patna,PAT,Bihar,1348,1645,estimated,True,very_long,45,36.6,40.3,60.6,3,7.0,Critical
+SUR-PUN,Surat,SUR,Gujarat,Pune,PUN,Maharashtra,314,385,estimated,True,medium,45,8.6,9.5,8.6,1,2.4,Medium
+SUR-RAT,Surat,SUR,Gujarat,Ratnagiri,RAT,Maharashtra,467,570,estimated,True,medium,45,12.7,14.0,20.7,1,3.1,Medium
+SUR-VTZ,Surat,SUR,Gujarat,Visakhapatnam,VTZ,Andhra Pradesh,1156,1410,estimated,True,long,45,31.3,34.4,55.3,3,6.2,High
+VTZ-AMD,Visakhapatnam,VTZ,Andhra Pradesh,Ahmedabad,AMD,Gujarat,1258,1535,estimated,True,very_long,45,34.1,37.5,58.1,3,6.6,High
+VTZ-AND,Visakhapatnam,VTZ,Andhra Pradesh,Anand,AND,Gujarat,1203,1470,estimated,True,long,45,32.7,36.0,56.7,3,6.4,High
+VTZ-BLR,Visakhapatnam,VTZ,Andhra Pradesh,Bengaluru,BLR,Karnataka,799,975,estimated,True,long,45,21.7,23.9,37.7,2,4.6,Medium
+VTZ-BPL,Visakhapatnam,VTZ,Andhra Pradesh,Bhopal,BPL,Madhya Pradesh,866,1055,estimated,True,long,45,23.4,25.7,39.4,2,4.9,High
+VTZ-CHD,Visakhapatnam,VTZ,Andhra Pradesh,Chandigarh,CHD,Chandigarh,1590,2095,estimated,True,very_long,45,46.6,51.3,78.6,4,8.7,Critical
+VTZ-CHE,Visakhapatnam,VTZ,Andhra Pradesh,Chennai,CHE,Tamil Nadu,602,800,known_approx,True,medium,45,17.8,19.6,25.8,2,3.9,Medium
+VTZ-CJB,Visakhapatnam,VTZ,Andhra Pradesh,Coimbatore,CJB,Tamil Nadu,1002,1225,estimated,True,long,45,27.2,29.9,43.2,2,5.5,High
+VTZ-DEL,Visakhapatnam,VTZ,Andhra Pradesh,Delhi,DEL,Delhi,1361,1660,estimated,True,very_long,45,36.9,40.6,60.9,3,7.1,Critical
+VTZ-GAU,Visakhapatnam,VTZ,Andhra Pradesh,Guwahati,GAU,Assam,1286,1805,estimated,True,very_long,38,47.5,52.3,79.5,4,8.8,Critical
+VTZ-HYD,Visakhapatnam,VTZ,Andhra Pradesh,Hyderabad,HYD,Telangana,503,620,known_approx,True,medium,45,13.8,15.2,21.8,1,3.3,Medium
+VTZ-IDR,Visakhapatnam,VTZ,Andhra Pradesh,Indore,IDR,Madhya Pradesh,950,1160,estimated,True,long,45,25.8,28.4,41.8,2,5.3,High
+VTZ-JAI,Visakhapatnam,VTZ,Andhra Pradesh,Jaipur,JAI,Rajasthan,1279,1560,estimated,True,very_long,45,34.7,38.2,58.7,3,6.7,High
+VTZ-KOC,Visakhapatnam,VTZ,Andhra Pradesh,Kochi,KOC,Kerala,1143,1395,estimated,True,long,45,31.0,34.1,55.0,3,6.1,High
+VTZ-KOL,Visakhapatnam,VTZ,Andhra Pradesh,Kolkata,KOL,West Bengal,764,1030,known_approx,True,long,45,22.9,25.2,38.9,2,4.8,High
+VTZ-LON,Visakhapatnam,VTZ,Andhra Pradesh,Lonavala,LON,Maharashtra,1043,1275,estimated,True,long,45,28.3,31.1,44.3,2,5.7,High
+VTZ-LKO,Visakhapatnam,VTZ,Andhra Pradesh,Lucknow,LKO,Uttar Pradesh,1045,1275,estimated,True,long,45,28.3,31.1,44.3,2,5.7,High
+VTZ-LDH,Visakhapatnam,VTZ,Andhra Pradesh,Ludhiana,LDH,Punjab,1647,2170,estimated,True,very_long,45,48.2,53.0,80.2,4,9.0,Critical
+VTZ-MUM,Visakhapatnam,VTZ,Andhra Pradesh,Mumbai,MUM,Maharashtra,1102,1345,estimated,True,long,45,29.9,32.9,45.9,2,5.9,High
+VTZ-NAG,Visakhapatnam,VTZ,Andhra Pradesh,Nagpur,NAG,Maharashtra,579,705,estimated,True,medium,45,15.7,17.3,23.7,1,3.6,Medium
+VTZ-NSK,Visakhapatnam,VTZ,Andhra Pradesh,Nashik,NSK,Maharashtra,1025,1250,estimated,True,long,45,27.8,30.6,43.8,2,5.6,High
+VTZ-PAT,Visakhapatnam,VTZ,Andhra Pradesh,Patna,PAT,Bihar,901,1100,estimated,True,long,45,24.4,26.8,40.4,2,5.0,High
+VTZ-PUN,Visakhapatnam,VTZ,Andhra Pradesh,Pune,PUN,Maharashtra,994,1210,estimated,True,long,45,26.9,29.6,42.9,2,5.4,High
+VTZ-RAT,Visakhapatnam,VTZ,Andhra Pradesh,Ratnagiri,RAT,Maharashtra,1055,1290,estimated,True,long,45,28.7,31.6,44.7,2,5.7,High
+VTZ-SUR,Visakhapatnam,VTZ,Andhra Pradesh,Surat,SUR,Gujarat,1156,1410,estimated,True,long,45,31.3,34.4,55.3,3,6.2,High

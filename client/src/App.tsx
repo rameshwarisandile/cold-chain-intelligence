@@ -18,6 +18,7 @@ import AnomalyPage from './pages/ai/AnomalyPage';
 import RiskPage from './pages/ai/RiskPage';
 import RootCausePage from './pages/ai/RootCausePage';
 import WhatIfPage from './pages/ai/WhatIfPage';
+import DatasetIntelligencePage from './pages/DatasetIntelligencePage';
 
 import AlertsPage from './pages/rescue/AlertsPage';
 import RescuePage from './pages/rescue/RescuePage';
@@ -74,6 +75,7 @@ function App() {
           <Route path="ai/risk" element={<RiskPage />} />
           <Route path="ai/root-cause" element={<RootCausePage />} />
           <Route path="ai/what-if" element={<WhatIfPage />} />
+          <Route path="ai/datasets" element={<DatasetIntelligencePage />} />
           
           <Route path="alerts" element={<AlertsPage />} />
           <Route path="rescue" element={<RescuePage />} />

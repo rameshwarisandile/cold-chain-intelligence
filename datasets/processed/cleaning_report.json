@@ -1,0 +1,309 @@
+{
+  "generated_at": "2026-10-16T08:17:49.800663+00:00",
+  "copied_originals": [
+    {
+      "source": "C:\\Users\\cheta\\Downloads\\vehicles.csv",
+      "stored_as": "C:\\Users\\cheta\\OneDrive\\Desktop\\CPMeeting\\datasets\\external\\vehicles.csv",
+      "bytes": 2230
+    },
+    {
+      "source": "C:\\Users\\cheta\\Downloads\\users_sample.csv",
+      "stored_as": "C:\\Users\\cheta\\OneDrive\\Desktop\\CPMeeting\\datasets\\external\\users_sample.csv",
+      "bytes": 4944
+    },
+    {
+      "source": "C:\\Users\\cheta\\Downloads\\roles.csv",
+      "stored_as": "C:\\Users\\cheta\\OneDrive\\Desktop\\CPMeeting\\datasets\\external\\roles.csv",
+      "bytes": 2178
+    },
+    {
+      "source": "C:\\Users\\cheta\\Downloads\\reefer_fault_codes.csv",
+      "stored_as": "C:\\Users\\cheta\\OneDrive\\Desktop\\CPMeeting\\datasets\\external\\reefer_fault_codes.csv",
+      "bytes": 3265
+    },
+    {
+      "source": "C:\\Users\\cheta\\Downloads\\organizations.csv",
+      "stored_as": "C:\\Users\\cheta\\OneDrive\\Desktop\\CPMeeting\\datasets\\external\\organizations.csv",
+      "bytes": 4898
+    },
+    {
+      "source": "C:\\Users\\cheta\\Downloads\\product_categories.csv",
+      "stored_as": "C:\\Users\\cheta\\OneDrive\\Desktop\\CPMeeting\\datasets\\external\\product_categories.csv",
+      "bytes": 4888
+    },
+    {
+      "source": "C:\\Users\\cheta\\Downloads\\product_categories (1).csv",
+      "stored_as": "C:\\Users\\cheta\\OneDrive\\Desktop\\CPMeeting\\datasets\\external\\product_categories_duplicate.csv",
+      "bytes": 4888
+    },
+    {
+      "source": "C:\\Users\\cheta\\Downloads\\city_distance_matrix.csv",
+      "stored_as": "C:\\Users\\cheta\\OneDrive\\Desktop\\CPMeeting\\datasets\\external\\city_distance_matrix.csv",
+      "bytes": 69871
+    },
+    {
+      "source": "C:\\Users\\cheta\\Downloads\\city_monthly_weather.csv",
+      "stored_as": "C:\\Users\\cheta\\OneDrive\\Desktop\\CPMeeting\\datasets\\external\\city_monthly_weather.csv",
+      "bytes": 47679
+    },
+    {
+      "source": "C:\\Users\\cheta\\Downloads\\cold_storage_facilities.csv",
+      "stored_as": "C:\\Users\\cheta\\OneDrive\\Desktop\\CPMeeting\\datasets\\external\\cold_storage_facilities.csv",
+      "bytes": 43285
+    },
+    {
+      "source": "C:\\Users\\cheta\\Downloads\\india_temperature_seasonal_clean.csv",
+      "stored_as": "C:\\Users\\cheta\\OneDrive\\Desktop\\CPMeeting\\datasets\\external\\india_temperature_seasonal_clean.csv",
+      "bytes": 8952
+    },
+    {
+      "source": "C:\\Users\\cheta\\Downloads\\cold_chain_projects_clean.csv",
+      "stored_as": "C:\\Users\\cheta\\OneDrive\\Desktop\\CPMeeting\\datasets\\external\\cold_chain_projects_clean.csv",
+      "bytes": 35881
+    },
+    {
+      "source": "C:\\Users\\cheta\\Downloads\\cold_storage_by_state_clean.csv",
+      "stored_as": "C:\\Users\\cheta\\OneDrive\\Desktop\\CPMeeting\\datasets\\external\\cold_storage_by_state_clean.csv",
+      "bytes": 2595
+    },
+    {
+      "source": "C:\\Users\\cheta\\Downloads\\RS_Session_266_AU_1360_A_1.csv",
+      "stored_as": "C:\\Users\\cheta\\OneDrive\\Desktop\\CPMeeting\\datasets\\external\\RS_Session_266_AU_1360_A_1.csv",
+      "bytes": 22669
+    },
+    {
+      "source": "C:\\Users\\cheta\\Downloads\\RS_Session_269_AU_1465_B.1.csv",
+      "stored_as": "C:\\Users\\cheta\\OneDrive\\Desktop\\CPMeeting\\datasets\\external\\RS_Session_269_AU_1465_B.1.csv",
+      "bytes": 1168
+    },
+    {
+      "source": "C:\\Users\\cheta\\Downloads\\TEMP_ANNUAL_SEASONAL_MEAN.csv",
+      "stored_as": "C:\\Users\\cheta\\OneDrive\\Desktop\\CPMeeting\\datasets\\external\\TEMP_ANNUAL_SEASONAL_MEAN.csv",
+      "bytes": 4359
+    }
+  ],
+  "decisions": [
+    "Original CSVs were copied into datasets/external and were not overwritten.",
+    "product_categories (1).csv is a duplicate of product_categories.csv and was archived, not ingested twice.",
+    "RS_Session files are the parliamentary source tables; cleaned derivatives were preferred for analytics.",
+    "TEMP_ANNUAL_SEASONAL_MEAN.csv trailing blank/header rows were dropped; india_temperature_seasonal_clean.csv is the modeling source.",
+    "users_sample.csv and password hashes were not imported into the live users table.",
+    "Existing shipment, telemetry, and alert tables were not replaced.",
+    "heat_risk_level in city weather is a discretization of adjusted max temperature; it is used as a lookup, not as an ML target with the same temperature features."
+  ],
+  "profiles": [
+    {
+      "file": "india_temperature_seasonal_clean.csv",
+      "rows": 121,
+      "columns": [
+        "year",
+        "annual_mean_c",
+        "winter_janfeb_c",
+        "premonsoon_marmay_c",
+        "monsoon_junsep_c",
+        "postmonsoon_octdec_c",
+        "decade",
+        "anomaly_vs_1961_90_c",
+        "rolling_10yr_mean_c",
+        "hottest_season",
+        "seasonal_range_c",
+        "heat_risk_level"
+      ],
+      "missing_by_column": {},
+      "duplicate_full_rows": 0
+    },
+    {
+      "file": "TEMP_ANNUAL_SEASONAL_MEAN.csv",
+      "rows": 123,
+      "columns": [
+        "YEAR",
+        "ANNUAL",
+        "JAN-FEB",
+        "MAR-MAY",
+        "JUN-SEP",
+        "OCT-DEC"
+      ],
+      "missing_by_column": {
+        "YEAR": 2,
+        "ANNUAL": 1,
+        "JAN-FEB": 1,
+        "MAR-MAY": 1,
+        "JUN-SEP": 1,
+        "OCT-DEC": 1
+      },
+      "duplicate_full_rows": 0
+    },
+    {
+      "file": "city_monthly_weather.csv",
+      "rows": 300,
+      "columns": [
+        "city",
+        "city_key",
+        "state",
+        "latitude",
+        "longitude",
+        "month",
+        "month_name",
+        "season",
+        "avg_max_temp_c",
+        "avg_min_temp_c",
+        "avg_temp_c",
+        "daily_temp_range_c",
+        "avg_humidity_pct",
+        "avg_rainfall_mm",
+        "warming_adjustment_c",
+        "adj_avg_max_temp_c",
+        "heat_risk_level",
+        "humidity_level",
+        "rainfall_level",
+        "condensation_risk",
+        "ambient_risk_score",
+        "data_basis"
+      ],
+      "missing_by_column": {},
+      "duplicate_full_rows": 0
+    },
+    {
+      "file": "cold_storage_by_state_clean.csv",
+      "rows": 36,
+      "columns": [
+        "state",
+        "state_key",
+        "approved_projects",
+        "operational_projects",
+        "operational_rate_pct",
+        "num_storages",
+        "capacity_lakh_mt",
+        "capacity_mt",
+        "avg_capacity_per_storage_mt",
+        "capacity_share_pct",
+        "capacity_rank",
+        "coverage_tier",
+        "has_cold_storage"
+      ],
+      "missing_by_column": {},
+      "duplicate_full_rows": 0
+    },
+    {
+      "file": "cold_storage_facilities.csv",
+      "rows": 294,
+      "columns": [
+        "facility_id",
+        "project_id",
+        "facility_name",
+        "facility_category",
+        "city",
+        "district",
+        "state",
+        "latitude",
+        "longitude",
+        "nearest_hub_city",
+        "distance_to_hub_km",
+        "temp_min_c",
+        "temp_max_c",
+        "est_capacity_mt",
+        "state_capacity_lakh_mt",
+        "state_coverage_tier",
+        "approval_year",
+        "fully_funded",
+        "site_no",
+        "is_multi_site"
+      ],
+      "missing_by_column": {},
+      "duplicate_full_rows": 0
+    },
+    {
+      "file": "city_distance_matrix.csv",
+      "rows": 600,
+      "columns": [
+        "route_id",
+        "origin_city",
+        "origin_code",
+        "origin_state",
+        "destination_city",
+        "destination_code",
+        "destination_state",
+        "straight_line_km",
+        "road_distance_km",
+        "distance_source",
+        "crosses_state_border",
+        "route_category",
+        "avg_speed_kmph",
+        "driving_hours",
+        "transit_hours_team",
+        "transit_hours_solo",
+        "transit_days_solo",
+        "recommended_buffer_hours",
+        "delay_risk_level"
+      ],
+      "missing_by_column": {},
+      "duplicate_full_rows": 0
+    },
+    {
+      "file": "product_categories.csv",
+      "rows": 25,
+      "columns": [
+        "id",
+        "name",
+        "temp_min",
+        "temp_max",
+        "humidity_min",
+        "humidity_max",
+        "description",
+        "category_group",
+        "storage_class",
+        "example_products",
+        "sensitivity_level",
+        "max_excursion_minutes",
+        "door_open_limit_seconds",
+        "warning_margin_c",
+        "critical_margin_c",
+        "typical_shelf_life_days",
+        "monitoring_interval_min",
+        "temp_range_c",
+        "temp_band_width_c",
+        "requires_humidity_control"
+      ],
+      "missing_by_column": {},
+      "duplicate_full_rows": 0
+    },
+    {
+      "file": "reefer_fault_codes.csv",
+      "rows": 16,
+      "columns": [
+        "code",
+        "title",
+        "meaning",
+        "severity",
+        "category",
+        "suggested_action",
+        "typical_causes",
+        "escalate_after_min"
+      ],
+      "missing_by_column": {},
+      "duplicate_full_rows": 0
+    },
+    {
+      "file": "cold_chain_projects_clean.csv",
+      "rows": 284,
+      "columns": [
+        "project_id",
+        "project_name",
+        "facility_category",
+        "district",
+        "state",
+        "state_key",
+        "approval_date",
+        "approval_year",
+        "project_cost_cr",
+        "approved_grant_cr",
+        "grant_released_cr",
+        "grant_pending_cr",
+        "grant_release_pct",
+        "grant_share_of_cost_pct"
+      ],
+      "missing_by_column": {},
+      "duplicate_full_rows": 0
+    }
+  ]
+}

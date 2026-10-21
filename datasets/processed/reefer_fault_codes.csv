@@ -1,0 +1,17 @@
+code,title,meaning,severity,category,suggested_action,typical_causes,escalate_after_min
+RF-101,Compressor failure,Compressor stopped or tripped; no cooling output,critical,compressor,"Switch to standby/backup unit, stop and inspect compressor, call roadside reefer service","Mechanical wear, low oil, electrical fault",10
+RF-102,High pressure cut-out,Refrigerant discharge pressure too high,critical,compressor,"Check condenser coil and fan, clean blockage, restart after cooldown","Dirty condenser, fan failure, high ambient heat",15
+RF-103,Low refrigerant,Refrigerant level or suction pressure too low,high,refrigerant,"Inspect for leaks, schedule gas top-up at nearest service point","Slow leak, joint failure",30
+RF-104,Evaporator fan fault,Air circulation inside cargo area reduced,high,airflow,"Check fan motor and fuse, verify airflow, move cargo away from blocked vents","Fan motor failure, ice build-up, loose wiring",20
+RF-105,Condenser fan fault,"Heat rejection reduced, unit works harder",high,airflow,"Inspect condenser fan and belt, clean coil","Belt slip, motor failure, debris",30
+RF-106,Defrost failure,"Evaporator coil icing, airflow blocked",medium,defrost,"Run manual defrost cycle, check defrost sensor and heater","Faulty sensor, heater element failure",45
+RF-107,Return air sensor fault,Return air temperature sensor reading invalid,medium,sensor,"Cross-check with independent data logger, replace sensor at next stop","Loose connector, sensor drift",60
+RF-108,Supply air sensor fault,Supply air temperature sensor reading invalid,medium,sensor,"Cross-check with independent data logger, replace sensor at next stop","Water ingress, sensor drift",60
+RF-109,Power loss or battery low,Reefer electrical supply interrupted or battery weak,critical,power,"Check battery and alternator, connect standby power if parked, notify manager","Battery failure, loose terminal, standby power cut",10
+RF-110,Door open alarm,Cargo door open longer than allowed limit,high,door,"Close and re-seal door, record reason, verify cargo temperature","Loading delay, unauthorised access, latch failure",5
+RF-111,High temperature alarm,Cargo temperature above upper limit,critical,temperature,"Verify setpoint, inspect reefer, move cargo to nearest cold storage if not recovering in 30 min","Reefer fault, door open, heavy ambient heat",10
+RF-112,Low temperature alarm,Cargo temperature below lower limit (freeze risk),high,temperature,"Raise setpoint, check thermostat, inspect product for freezing","Setpoint error, thermostat fault",20
+RF-113,Low fuel,Diesel level for reefer genset is low,medium,fuel,"Refuel at next stop, keep reefer running during refuel","Long haul, delayed refuel",60
+RF-114,Alternator or charging fault,Charging system not supplying power to reefer,high,power,"Inspect alternator and belt, avoid engine shut-off","Alternator failure, belt break",20
+RF-115,Setpoint mismatch,Reefer setpoint differs from shipment temperature range,medium,configuration,Correct setpoint to shipment range and log the change,Wrong setting at loading,15
+RF-116,Telematics communication loss,No data from reefer or sensor gateway,medium,communication,"Check gateway power and SIM, ask driver for manual temperature reading","Network dead zone, gateway fault",30

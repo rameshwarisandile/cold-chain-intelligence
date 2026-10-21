@@ -1,97 +1,38 @@
-import React, { useState, useEffect } from 'react';
-import { useParams } from 'react-router-dom';
+import React, { useEffect, useState } from 'react';
+import { Link, useParams } from 'react-router-dom';
+import { ArrowLeft, Clock, FileText, IndianRupee, Package, Save, ShieldAlert } from 'lucide-react';
 import api from '../../utils/api';
-import { AlertTriangle, Clock, FileText, Camera, Activity } from 'lucide-react';
+import toast from 'react-hot-toast';
 
 export default function IncidentDetailPage() {
   const { id } = useParams<{ id: string }>();
-  const [activeTab, setActiveTab] = useState('details');
-  const [isEditing, setIsEditing] = useState(false);
   const [incident, setIncident] = useState<any>(null);
-
-  useEffect(() => {
-    api.get(`/incidents/${id}`).then(res => setIncident(res.data?.data)).catch(() => setIncident(null));
-  }, [id]);
-
-  const handleUpdate = async (e: React.FormEvent) => {
-    e.preventDefault();
-    await api.put(`/incidents/${id}`, incident);
-    setIsEditing(false);
+  const [damage, setDamage] = useState<any[]>([]);
+  const [tab, setTab] = useState('Overview');
+  const [loading, setLoading] = useState(true);
+  const [loss, setLoss] = useState({ affected_quantity: '', estimated_loss_value: '', confirmed_loss_value: '', recoverable_value: '', notes: '' });
+  const load = async () => {
+    try { const [incidentResponse, damageResponse] = await Promise.all([api.get(`/incidents/${id}`), api.get(`/incidents/${id}/damage`)]); setIncident(incidentResponse.data?.data); const rows = damageResponse.data?.data || []; setDamage(rows); if (rows[0]) setLoss({ affected_quantity: rows[0].affected_quantity || '', estimated_loss_value: rows[0].estimated_loss_value || '', confirmed_loss_value: rows[0].confirmed_loss_value || '', recoverable_value: rows[0].recoverable_value || '', notes: rows[0].notes || '' }); }
+    catch { setIncident(null); }
+    finally { setLoading(false); }
   };
-
-  if (!incident) return <div className="p-8 text-slate-500">Incident not found or unavailable.</div>;
-
-  return (
-    <div className="p-6 max-w-7xl mx-auto space-y-6">
-      <div className="bg-white rounded-lg shadow p-6">
-        <div className="flex justify-between items-start">
-          <div>
-            <h1 className="text-2xl font-bold text-gray-900">{incident.title}</h1>
-            <p className="text-sm text-gray-500">ID: {incident.id}</p>
-          </div>
-          <span className="px-3 py-1 bg-yellow-100 text-yellow-800 rounded-full text-sm font-medium">
-            {incident.status}
-          </span>
-        </div>
-      </div>
-
-      <div className="bg-white rounded-lg shadow">
-        <div className="flex border-b">
-          {['details', 'damage', 'timeline', 'evidence', 'actions'].map(tab => (
-            <button
-              key={tab}
-              onClick={() => setActiveTab(tab)}
-              className={`px-6 py-3 text-sm font-medium capitalize ${activeTab === tab ? 'border-b-2 border-blue-500 text-blue-600' : 'text-gray-500'}`}
-            >
-              {tab}
-            </button>
-          ))}
-        </div>
-
-        <div className="p-6">
-          {activeTab === 'details' && (
-            <div>
-              <div className="flex justify-between mb-4">
-                <h3 className="text-lg font-medium">Incident Details</h3>
-                <button onClick={() => setIsEditing(!isEditing)} className="text-blue-600 text-sm">
-                  {isEditing ? 'Cancel' : 'Edit Details'}
-                </button>
-              </div>
-              {isEditing ? (
-                <form onSubmit={handleUpdate} className="space-y-4 max-w-lg">
-                  <div>
-                    <label className="block text-sm font-medium mb-1">Description</label>
-                    <textarea className="w-full border rounded p-2" rows={4} value={incident.description} onChange={e => setIncident({...incident, description: e.target.value})} />
-                  </div>
-                  <button type="submit" className="bg-blue-600 text-white px-4 py-2 rounded">Save Changes</button>
-                </form>
-              ) : (
-                <p className="text-gray-700">{incident.description}</p>
-              )}
-            </div>
-          )}
-
-          {activeTab === 'damage' && (
-            <div className="max-w-lg space-y-4">
-              <h3 className="text-lg font-medium">Damage & Loss Assessment</h3>
-              <form onSubmit={handleUpdate} className="space-y-4">
-                <div>
-                  <label className="block text-sm font-medium mb-1">Estimated Loss ($)</label>
-                  <input type="number" className="w-full border rounded p-2" value={incident.damageEstimate} onChange={e => setIncident({...incident, damageEstimate: e.target.value})} />
-                </div>
-                <button type="submit" className="bg-blue-600 text-white px-4 py-2 rounded">Update Assessment</button>
-              </form>
-            </div>
-          )}
-
-          {activeTab === 'timeline' && (
-            <div className="space-y-4">
-              <div className="flex items-start space-x-3"><Clock className="text-gray-400 mt-1" /><div><p className="font-medium">Detected</p><p className="text-sm text-gray-500">{incident.detected_at ? new Date(incident.detected_at).toLocaleString() : 'Time unavailable'}</p></div></div>
-              <div className="flex items-start space-x-3"><Activity className="text-gray-400 mt-1" /><div><p className="font-medium">Current status</p><p className="text-sm text-gray-500 capitalize">{incident.status}</p></div></div>
-            </div>
-          )}
-        </div>
-      </div>
-    </div>
-  );
+  useEffect(() => { load(); }, [id]);
+  const saveLoss = async (event: React.FormEvent) => {
+    event.preventDefault();
+    try { await api.post(`/incidents/${id}/damage`, { ...loss, affected_quantity: Number(loss.affected_quantity) || null, estimated_loss_value: Number(loss.estimated_loss_value) || 0, confirmed_loss_value: Number(loss.confirmed_loss_value) || null, recoverable_value: Number(loss.recoverable_value) || null }); toast.success('Loss assessment recorded.'); await load(); }
+    catch { toast.error('Loss assessment could not be saved.'); }
+  };
+  if (loading) return <div className="page-container text-sm text-slate-500">Loading incident…</div>;
+  if (!incident) return <div className="page-container"><p className="text-slate-600">Incident not found or unavailable.</p><Link to="/incidents" className="mt-3 inline-flex text-cold-700">← Incident register</Link></div>;
+  const total = (field: string) => damage.reduce((sum, row) => sum + Number(row[field] || 0), 0);
+  return <div className="page-container space-y-5">
+    <Link to="/incidents" className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-slate-800"><ArrowLeft size={16}/> Incident register</Link>
+    <section className="card flex flex-wrap items-start justify-between gap-4 p-6"><div><p className="text-xs font-medium uppercase tracking-wider text-slate-400">{incident.incident_code}</p><h1 className="mt-1 text-2xl font-bold text-slate-900">{incident.title}</h1><p className="mt-2 text-sm text-slate-500">{incident.shipment_code || `Shipment #${incident.shipment_id}`} · <span className="capitalize">{String(incident.incident_type).replaceAll('_',' ')}</span> · <span className="capitalize">{incident.severity}</span></p></div><span className="rounded-full bg-amber-50 px-3 py-1.5 text-sm font-medium capitalize text-amber-700">{incident.status}</span></section>
+    <div className="grid gap-4 sm:grid-cols-3"><div className="card p-4"><p className="text-xs text-slate-500">Reported</p><p className="mt-1 flex items-center gap-2 text-sm font-medium"><Clock size={15} className="text-cold-700"/>{incident.detected_at ? new Date(incident.detected_at).toLocaleString() : '—'}</p></div><div className="card p-4"><p className="text-xs text-slate-500">Estimated loss</p><p className="mt-1 flex items-center gap-1 text-lg font-semibold"><IndianRupee size={16}/>{total('estimated_loss_value').toLocaleString('en-IN')}</p></div><div className="card p-4"><p className="text-xs text-slate-500">Affected quantity</p><p className="mt-1 flex items-center gap-2 text-lg font-semibold"><Package size={16} className="text-cold-700"/>{total('affected_quantity') || 'Not assessed'}</p></div></div>
+    <section className="card overflow-hidden"><nav className="flex gap-1 overflow-x-auto border-b border-slate-100 px-4">{['Overview','Loss assessment','Response history'].map(label => <button key={label} onClick={() => setTab(label)} className={`whitespace-nowrap border-b-2 px-4 py-3 text-sm ${tab === label ? 'border-cold-600 font-medium text-cold-700' : 'border-transparent text-slate-500'}`}>{label}</button>)}</nav><div className="p-6">
+      {tab === 'Overview' && <div className="grid gap-6 md:grid-cols-2"><div><h2 className="font-semibold text-slate-800">What happened</h2><p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-slate-600">{incident.description || 'No incident description has been recorded.'}</p>{incident.possible_cause && <div className="mt-5 rounded-lg bg-slate-50 p-4"><p className="flex items-center gap-2 text-sm font-medium"><ShieldAlert size={16} className="text-amber-600"/>Suspected cause</p><p className="mt-2 text-sm text-slate-600">{incident.possible_cause}</p></div>}</div><div className="rounded-lg border border-slate-100 p-4"><h3 className="flex items-center gap-2 font-semibold text-slate-800"><FileText size={16}/> Investigation guide</h3><p className="mt-2 text-sm leading-6 text-slate-500">Use this record to document the affected product quantity, estimate financial impact, note recoverable value, and keep a traceable response history for claims and operations.</p></div></div>}
+      {tab === 'Loss assessment' && <div className="grid gap-8 lg:grid-cols-2"><form onSubmit={saveLoss} className="space-y-4"><div><h2 className="font-semibold">Record product damage and financial impact</h2><p className="mt-1 text-sm text-slate-500">Values are stored as an incident damage record in INR.</p></div>{[['affected_quantity','Affected quantity'],['estimated_loss_value','Estimated loss (₹)'],['confirmed_loss_value','Confirmed loss (₹)'],['recoverable_value','Recoverable value (₹)']].map(([key,label]) => <label className="block text-sm text-slate-600" key={key}>{label}<input type="number" min="0" step="0.01" value={(loss as any)[key]} onChange={e => setLoss({...loss,[key]:e.target.value})} className="input mt-1"/></label>)}<label className="block text-sm text-slate-600">Assessment notes<textarea rows={3} value={loss.notes} onChange={e => setLoss({...loss,notes:e.target.value})} className="input mt-1"/></label><button className="btn-primary inline-flex items-center gap-2"><Save size={15}/> Save assessment</button></form><div><h3 className="font-semibold text-slate-800">Saved assessments</h3>{damage.length ? <div className="mt-3 space-y-3">{damage.map(row => <article key={row.id} className="rounded-lg border border-slate-100 p-4"><div className="flex justify-between text-sm"><span className="font-medium">{row.affected_quantity || 0} affected</span><span className="font-semibold">₹{Number(row.estimated_loss_value || 0).toLocaleString('en-IN')}</span></div><p className="mt-2 text-xs text-slate-500">Confirmed ₹{Number(row.confirmed_loss_value || 0).toLocaleString('en-IN')} · Recoverable ₹{Number(row.recoverable_value || 0).toLocaleString('en-IN')}</p>{row.notes && <p className="mt-2 text-sm text-slate-600">{row.notes}</p>}</article>)}</div> : <p className="mt-3 rounded-lg bg-slate-50 p-5 text-sm text-slate-500">No loss assessment has been entered.</p>}</div></div>}
+      {tab === 'Response history' && <div className="space-y-4"><div className="flex items-start gap-3"><Clock className="mt-0.5 text-cold-700" size={17}/><div><p className="text-sm font-medium">Incident detected</p><p className="text-sm text-slate-500">{incident.detected_at ? new Date(incident.detected_at).toLocaleString() : 'Time unavailable'}</p></div></div>{incident.resolved_at && <div className="flex items-start gap-3"><Clock className="mt-0.5 text-emerald-700" size={17}/><div><p className="text-sm font-medium">Incident resolved</p><p className="text-sm text-slate-500">{new Date(incident.resolved_at).toLocaleString()}</p>{incident.recovery_notes && <p className="mt-1 text-sm text-slate-500">{incident.recovery_notes}</p>}</div></div>}{!incident.resolved_at && <p className="text-sm text-slate-500">No resolution has been recorded yet. Current status: <span className="capitalize">{incident.status}</span>.</p>}</div>}
+    </div></section>
+  </div>;
 }

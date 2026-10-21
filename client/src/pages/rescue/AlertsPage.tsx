@@ -47,6 +47,18 @@ const tabs: { key: AlertStatus | 'all'; label: string }[] = [
   { key: 'resolved', label: 'Resolved' },
 ];
 
+const normalizeAlert = (item: any): AlertItem => ({
+  id: String(item.id),
+  severity: (['critical', 'high', 'medium', 'low'].includes(item.severity) ? item.severity : 'medium') as Severity,
+  type: item.alert_type || item.type || 'general',
+  shipmentCode: item.shipment_code || item.shipmentCode || 'Shipment',
+  title: item.title || (item.alert_type || item.type || 'Alert').replace(/_/g, ' '),
+  description: item.description || item.title || 'Review shipment telemetry and take the recommended action.',
+  timestamp: item.triggered_at || item.timestamp || new Date().toISOString(),
+  status: (['new', 'acknowledged', 'in_progress', 'resolved', 'dismissed'].includes(item.status) ? item.status : 'new') as AlertStatus,
+  assignedTo: item.assigned_to || item.assigned_name || item.assignedTo,
+});
+
 const AlertsPage = () => {
   const { user } = useAuth();
   const [alerts, setAlerts] = useState<AlertItem[]>([]);
@@ -60,24 +72,14 @@ const AlertsPage = () => {
     setLoading(true);
     try {
       const { data } = await api.get('/alerts');
-      const alertsData: AlertItem[] = (data?.data || []).map((item: any) => ({
-        id: String(item.id),
-        severity: item.severity,
-        type: item.alert_type,
-        shipmentCode: item.shipment_code,
-        title: item.title || item.alert_type,
-        description: item.description || item.title,
-        timestamp: item.triggered_at,
-        status: item.status,
-        assignedTo: item.assigned_to || item.assigned_name,
-      }));
+      const alertsData: AlertItem[] = (data?.data || []).map(normalizeAlert);
       if (alertsData.length) {
         setAlerts(alertsData);
       } else {
-        setAlerts(getFilteredDataForRole(user?.role_name).alerts as unknown as AlertItem[]);
+        setAlerts(getFilteredDataForRole(user?.role_name).alerts.map(normalizeAlert));
       }
     } catch {
-      setAlerts(getFilteredDataForRole(user?.role_name).alerts as unknown as AlertItem[]);
+      setAlerts(getFilteredDataForRole(user?.role_name).alerts.map(normalizeAlert));
     } finally {
       setLoading(false);
     }
@@ -133,12 +135,22 @@ const AlertsPage = () => {
 
   const countForTab = (key: AlertStatus | 'all') =>
     key === 'all' ? alerts.length : alerts.filter(a => a.status === key).length;
+  const role = (user?.role_name || 'Operations').toLowerCase();
+  const roleGuidance = role.includes('driver') || role.includes('transporter')
+    ? 'Review alerts for your assigned loads, acknowledge issues quickly, and resolve them after the on-road check is complete.'
+    : role.includes('warehouse') || role.includes('receiver')
+      ? 'Prioritize incoming and handover alerts. Check temperature evidence and confirm shipment condition before accepting custody.'
+      : role.includes('quality') || role.includes('qa') || role.includes('qc')
+        ? 'Prioritize temperature and humidity excursions. Review sensor readings and document product quality decisions.'
+        : role.includes('fleet')
+          ? 'Prioritize reefer, route, and driver alerts. Assign maintenance or dispatch follow-up to keep shipments moving.'
+          : 'Prioritize critical and high severity alerts, assign an owner, and track each issue through resolution.';
 
   return (
     <div className="page-container">
       <PageHeader
         title="Smart Alerts"
-        subtitle="Real-time anomaly detection and incident notifications across your cold-chain fleet."
+        subtitle={`Priority alerts and recommended actions for ${user?.role_name || 'your'} operations.`}
         icon={ShieldAlert}
         statusChip={{ label: autoRefresh ? 'Auto-refresh ON' : 'Auto-refresh OFF', color: autoRefresh ? 'green' : 'cold' }}
         actions={
@@ -203,6 +215,11 @@ const AlertsPage = () => {
           </div>
         </div>
       </div>
+
+      <section className="card p-4 md:p-5 border-l-4 border-cold-500 flex items-start gap-3">
+        <div className="p-2 rounded-xl bg-cold-50 text-cold-700"><ShieldAlert size={20} /></div>
+        <div><div className="text-xs uppercase tracking-wider font-bold text-cold-700">{user?.role_name || 'Operations'} · Alert focus</div><p className="text-sm text-slate-600 mt-1">{roleGuidance}</p></div>
+      </section>
 
       {/* Tabs + filters */}
       <div className="card p-3">

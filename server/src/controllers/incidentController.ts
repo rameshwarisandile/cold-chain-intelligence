@@ -15,10 +15,11 @@ export const getIncidents = async (req: AuthRequest, res: Response, next: NextFu
     if (shipment_id) { where += ' AND i.shipment_id = ?'; params.push(shipment_id); }
     
     const [rows] = await pool.execute(
-      `SELECT i.*, s.shipment_code, u.full_name as reported_by_name
+      `SELECT i.*, s.shipment_code, u.full_name as reported_by_name, COALESCE(loss.estimated_loss_value, 0) AS estimated_loss_value
        FROM incidents i
        LEFT JOIN shipments s ON i.shipment_id = s.id
-      LEFT JOIN users u ON i.owner_id = u.id
+       LEFT JOIN users u ON i.owner_id = u.id
+       LEFT JOIN (SELECT incident_id, SUM(estimated_loss_value) AS estimated_loss_value FROM damage_records GROUP BY incident_id) loss ON loss.incident_id = i.id
        ${where} ORDER BY i.created_at DESC LIMIT ? OFFSET ?`,
       [...params, Number(limit), offset]
     );

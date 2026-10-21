@@ -1,188 +1,46 @@
-import React, { useState, useEffect } from 'react';
-import { AlertCircle, CheckCircle, Clock, Plus, Search, Edit2, XCircle, Eye } from 'lucide-react';
-import api from '../../utils/api';
+import React, { useEffect, useMemo, useState } from 'react';
+import { AlertCircle, CheckCircle, Clock, Plus, Search, Eye, IndianRupee, Package } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import api from '../../utils/api';
+import toast from 'react-hot-toast';
 
-interface Incident {
-  id: string;
-  title: string;
-  type: string;
-  status: 'Open' | 'Investigating' | 'Resolved';
-  date: string;
-  severity: 'High' | 'Medium' | 'Low';
-}
+type Incident = { id: number; incident_code: string; title: string; incident_type: string; status: string; severity: string; detected_at: string; shipment_code?: string; estimated_loss_value?: number };
+const statusTone: Record<string, string> = { open: 'bg-rose-50 text-rose-700', investigating: 'bg-amber-50 text-amber-700', resolved: 'bg-emerald-50 text-emerald-700', closed: 'bg-slate-100 text-slate-600' };
+const severityTone: Record<string, string> = { critical: 'text-rose-700', high: 'text-orange-700', medium: 'text-amber-700', low: 'text-slate-500' };
 
 export default function IncidentListPage() {
   const [incidents, setIncidents] = useState<Incident[]>([]);
   const [loading, setLoading] = useState(true);
-  const [isModalOpen, setIsModalOpen] = useState(false);
-  const [newIncident, setNewIncident] = useState({ title: '', type: '', severity: 'Medium' });
+  const [query, setQuery] = useState('');
+  const [showForm, setShowForm] = useState(false);
+  const [shipments, setShipments] = useState<any[]>([]);
+  const [form, setForm] = useState({ shipment_id: '', incident_type: 'temperature_breach', severity: 'high', title: '', description: '' });
 
-  useEffect(() => {
-    fetchIncidents();
-  }, []);
+  const refresh = async () => {
+    setLoading(true);
+    try { const res = await api.get('/incidents', { params: { limit: 100 } }); setIncidents(res.data?.data || []); }
+    catch { toast.error('Incident records could not be loaded.'); }
+    finally { setLoading(false); }
+  };
+  useEffect(() => { refresh(); api.get('/shipments', { params: { limit: 100 } }).then(res => { const rows = res.data?.data || []; setShipments(rows); if (rows[0]) setForm(current => ({ ...current, shipment_id: String(rows[0].id) })); }).catch(() => undefined); }, []);
 
-  const fetchIncidents = async () => {
-    try {
-      const res = await api.get('/incidents');
-      setIncidents((res.data?.data || []).map((incident: any) => ({ id: incident.incident_code || incident.id, title: incident.title, type: incident.incident_type, status: incident.status, date: incident.detected_at || incident.created_at, severity: incident.severity })));
-    } catch (error) {
-      console.error(error);
-    } finally {
-      setLoading(false);
-    }
+  const filtered = useMemo(() => incidents.filter(item => `${item.incident_code} ${item.title} ${item.shipment_code || ''} ${item.incident_type}`.toLowerCase().includes(query.toLowerCase())), [incidents, query]);
+  const totalLoss = incidents.reduce((sum, item) => sum + Number(item.estimated_loss_value || 0), 0);
+  const handleCreate = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!form.shipment_id) { toast.error('Create or select a shipment first.'); return; }
+    try { await api.post('/incidents', { ...form, shipment_id: Number(form.shipment_id) }); toast.success('Incident recorded.'); setShowForm(false); setForm(current => ({ ...current, title: '', description: '' })); await refresh(); }
+    catch { toast.error('Incident could not be saved. Check the selected type and shipment.'); }
   };
 
-  const handleCreate = async (e: React.FormEvent) => {
-    e.preventDefault();
-    try {
-      const shipment = await api.get('/shipments', { params: { limit: 1 } });
-      const res = await api.post('/incidents', { ...newIncident, shipment_id: shipment.data?.data?.[0]?.id, incident_type: newIncident.type.toLowerCase() });
-      await fetchIncidents();
-      setIsModalOpen(false);
-    } catch (error) {
-      console.error(error);
-    }
-  };
-
-  const stats = {
-    open: incidents.filter(i => i.status === 'Open').length,
-    investigating: incidents.filter(i => i.status === 'Investigating').length,
-    resolved: incidents.filter(i => i.status === 'Resolved').length,
-    total: incidents.length
-  };
-
-  return (
-    <div className="p-6 max-w-7xl mx-auto space-y-6">
-      <div className="flex justify-between items-center">
-        <h1 className="text-2xl font-bold text-gray-900">Incident Management</h1>
-      </div>
-
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-        <div className="bg-white p-4 rounded-lg shadow border-l-4 border-red-500">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm text-gray-500">Open</p>
-              <p className="text-2xl font-bold">{stats.open}</p>
-            </div>
-            <AlertCircle className="text-red-500" />
-          </div>
-        </div>
-        <div className="bg-white p-4 rounded-lg shadow border-l-4 border-yellow-500">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm text-gray-500">Investigating</p>
-              <p className="text-2xl font-bold">{stats.investigating}</p>
-            </div>
-            <Clock className="text-yellow-500" />
-          </div>
-        </div>
-        <div className="bg-white p-4 rounded-lg shadow border-l-4 border-green-500">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm text-gray-500">Resolved</p>
-              <p className="text-2xl font-bold">{stats.resolved}</p>
-            </div>
-            <CheckCircle className="text-green-500" />
-          </div>
-        </div>
-        <div className="bg-white p-4 rounded-lg shadow border-l-4 border-blue-500">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm text-gray-500">Total Incidents</p>
-              <p className="text-2xl font-bold">{stats.total}</p>
-            </div>
-            <AlertCircle className="text-blue-500" />
-          </div>
-        </div>
-      </div>
-
-      <div className="bg-white rounded-lg shadow overflow-hidden">
-        <div className="p-4 border-b flex justify-between items-center">
-          <div className="relative">
-            <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400 w-4 h-4" />
-            <input type="text" placeholder="Search incidents..." className="pl-10 pr-4 py-2 border rounded-md" />
-          </div>
-        </div>
-        <table className="w-full text-left">
-          <thead className="bg-gray-50">
-            <tr>
-              <th className="px-6 py-3 text-xs font-medium text-gray-500 uppercase">ID</th>
-              <th className="px-6 py-3 text-xs font-medium text-gray-500 uppercase">Title</th>
-              <th className="px-6 py-3 text-xs font-medium text-gray-500 uppercase">Type</th>
-              <th className="px-6 py-3 text-xs font-medium text-gray-500 uppercase">Status</th>
-              <th className="px-6 py-3 text-xs font-medium text-gray-500 uppercase">Date</th>
-              <th className="px-6 py-3 text-xs font-medium text-gray-500 uppercase">Actions</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-gray-200">
-            {incidents.map((inc) => (
-              <tr key={inc.id} className="hover:bg-gray-50">
-                <td className="px-6 py-4 text-sm font-medium text-gray-900">{inc.id}</td>
-                <td className="px-6 py-4 text-sm text-gray-500">{inc.title}</td>
-                <td className="px-6 py-4 text-sm text-gray-500">{inc.type}</td>
-                <td className="px-6 py-4 text-sm">
-                  <span className={`px-2 py-1 text-xs rounded-full ${
-                    inc.status === 'Open' ? 'bg-red-100 text-red-800' :
-                    inc.status === 'Investigating' ? 'bg-yellow-100 text-yellow-800' :
-                    'bg-green-100 text-green-800'
-                  }`}>
-                    {inc.status}
-                  </span>
-                </td>
-                <td className="px-6 py-4 text-sm text-gray-500">{inc.date}</td>
-                <td className="px-6 py-4 text-sm font-medium space-x-2">
-                  <Link to={`/incidents/${inc.id}`} className="text-blue-600 hover:text-blue-900"><Eye className="w-4 h-4 inline" /></Link>
-                  <button className="text-gray-600 hover:text-gray-900"><Edit2 className="w-4 h-4 inline" /></button>
-                  <button className="text-red-600 hover:text-red-900"><XCircle className="w-4 h-4 inline" /></button>
-                </td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      <button
-        onClick={() => setIsModalOpen(true)}
-        className="fixed bottom-8 right-8 bg-blue-600 text-white p-4 rounded-full shadow-lg hover:bg-blue-700 transition-colors"
-      >
-        <Plus className="w-6 h-6" />
-      </button>
-
-      {isModalOpen && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-lg p-6 w-full max-w-md">
-            <h2 className="text-xl font-bold mb-4">Create Incident</h2>
-            <form onSubmit={handleCreate} className="space-y-4">
-              <div>
-                <label className="block text-sm font-medium mb-1">Title</label>
-                <input required type="text" className="w-full border rounded p-2" value={newIncident.title} onChange={e => setNewIncident({...newIncident, title: e.target.value})} />
-              </div>
-              <div>
-                <label className="block text-sm font-medium mb-1">Type</label>
-                <select className="w-full border rounded p-2" value={newIncident.type} onChange={e => setNewIncident({...newIncident, type: e.target.value})}>
-                  <option value="">Select Type</option>
-                  <option value="Temperature">Temperature</option>
-                  <option value="Shock">Shock</option>
-                  <option value="Theft">Theft</option>
-                </select>
-              </div>
-              <div>
-                <label className="block text-sm font-medium mb-1">Severity</label>
-                <select className="w-full border rounded p-2" value={newIncident.severity} onChange={e => setNewIncident({...newIncident, severity: e.target.value as any})}>
-                  <option value="High">High</option>
-                  <option value="Medium">Medium</option>
-                  <option value="Low">Low</option>
-                </select>
-              </div>
-              <div className="flex justify-end space-x-2 mt-6">
-                <button type="button" onClick={() => setIsModalOpen(false)} className="px-4 py-2 border rounded hover:bg-gray-50">Cancel</button>
-                <button type="submit" className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700">Create</button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
+  return <div className="page-container space-y-6">
+    <div className="flex flex-wrap items-end justify-between gap-4"><div><p className="text-xs font-semibold uppercase tracking-wider text-cold-700">Operations / Recovery</p><h1 className="mt-1 text-2xl font-bold text-slate-900">Incidents &amp; Loss</h1><p className="mt-1 max-w-2xl text-sm text-slate-500">Track cold-chain failures, investigation status and recorded product loss. Open a record to document damage, recovery and evidence.</p></div><button onClick={() => setShowForm(true)} className="btn-primary inline-flex items-center gap-2"><Plus size={16}/> Report incident</button></div>
+    <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+      {[['Open', incidents.filter(i => i.status === 'open').length, AlertCircle, 'text-rose-600'], ['Investigating', incidents.filter(i => i.status === 'investigating').length, Clock, 'text-amber-600'], ['Resolved / closed', incidents.filter(i => ['resolved', 'closed'].includes(i.status)).length, CheckCircle, 'text-emerald-600'], ['Estimated loss', `₹${totalLoss.toLocaleString('en-IN')}`, IndianRupee, 'text-cold-700']].map(([label, value, Icon, color]: any) => <div className="card flex items-center justify-between p-5" key={label}><div><p className="text-sm text-slate-500">{label}</p><p className="mt-1 text-2xl font-semibold text-slate-900">{value}</p></div><Icon className={color} size={22}/></div>)}
     </div>
-  );
+    <section className="card overflow-hidden"><div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 p-4"><h2 className="font-semibold text-slate-800">Incident register <span className="ml-1 text-sm font-normal text-slate-400">{filtered.length}</span></h2><div className="relative"><Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={16}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search incidents or shipments" className="input pl-9"/></div></div>
+      {loading ? <div className="p-12 text-center text-sm text-slate-500">Loading incident records…</div> : filtered.length === 0 ? <div className="p-12 text-center"><Package className="mx-auto text-slate-300" size={30}/><h3 className="mt-3 font-semibold text-slate-700">No incidents recorded</h3><p className="mt-1 text-sm text-slate-500">Incidents are temperature breaches, reefer faults, door events, route deviations, delays or handling issues.</p></div> : <div className="overflow-x-auto"><table className="w-full min-w-[800px] text-left"><thead className="bg-slate-50 text-xs uppercase text-slate-500"><tr>{['Incident / shipment','Type','Severity','Status','Detected','Est. loss',''].map(label => <th className="px-5 py-3 font-medium" key={label}>{label}</th>)}</tr></thead><tbody className="divide-y divide-slate-100">{filtered.map(item => <tr key={item.id} className="hover:bg-slate-50/70"><td className="px-5 py-4"><p className="font-medium text-slate-800">{item.title}</p><p className="mt-0.5 text-xs text-slate-400">{item.incident_code} · {item.shipment_code || 'Shipment'}</p></td><td className="px-5 py-4 text-sm capitalize text-slate-600">{item.incident_type.replaceAll('_', ' ')}</td><td className={`px-5 py-4 text-sm font-medium capitalize ${severityTone[item.severity] || 'text-slate-600'}`}>{item.severity}</td><td className="px-5 py-4"><span className={`rounded-full px-2.5 py-1 text-xs font-medium capitalize ${statusTone[item.status] || statusTone.closed}`}>{item.status}</span></td><td className="px-5 py-4 text-sm text-slate-500">{item.detected_at ? new Date(item.detected_at).toLocaleString() : '—'}</td><td className="px-5 py-4 text-sm text-slate-600">{Number(item.estimated_loss_value || 0) ? `₹${Number(item.estimated_loss_value).toLocaleString('en-IN')}` : 'Not assessed'}</td><td className="px-5 py-4"><Link to={`/incidents/${item.id}`} className="inline-flex items-center gap-1 text-sm font-medium text-cold-700 hover:text-cold-900"><Eye size={15}/> Details</Link></td></tr>)}</tbody></table></div>}
+    </section>
+    {showForm && <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 p-4"><form onSubmit={handleCreate} className="w-full max-w-lg space-y-4 rounded-xl bg-white p-6 shadow-xl"><div><h2 className="text-lg font-semibold">Report a cold-chain incident</h2><p className="text-sm text-slate-500">Choose the affected shipment and record what happened.</p></div><label className="block text-sm">Shipment<select required value={form.shipment_id} onChange={e => setForm({...form, shipment_id:e.target.value})} className="input mt-1"><option value="">Select shipment</option>{shipments.map(s => <option key={s.id} value={s.id}>{s.shipment_code}</option>)}</select></label><label className="block text-sm">Incident type<select value={form.incident_type} onChange={e => setForm({...form, incident_type:e.target.value})} className="input mt-1">{[['temperature_breach','Temperature breach'],['reefer_failure','Reefer failure'],['door_event','Door event'],['route_deviation','Route deviation'],['delay','Delay'],['handling_issue','Handling issue']].map(([value,label]) => <option value={value} key={value}>{label}</option>)}</select></label><div className="grid grid-cols-2 gap-3"><label className="block text-sm">Severity<select value={form.severity} onChange={e => setForm({...form, severity:e.target.value})} className="input mt-1">{['low','medium','high','critical'].map(value => <option key={value}>{value}</option>)}</select></label><label className="block text-sm">Title<input required value={form.title} onChange={e => setForm({...form, title:e.target.value})} className="input mt-1"/></label></div><label className="block text-sm">What happened?<textarea value={form.description} onChange={e => setForm({...form, description:e.target.value})} rows={3} className="input mt-1"/></label><div className="flex justify-end gap-2"><button type="button" onClick={() => setShowForm(false)} className="btn-secondary">Cancel</button><button className="btn-primary">Save incident</button></div></form></div>}
+  </div>;
 }

@@ -22,8 +22,18 @@ import * as stCtrl from '../controllers/sensorTrustController';
 import * as userCtrl from '../controllers/userController';
 import * as vehicleCtrl from '../controllers/vehicleController';
 import * as escalationCtrl from '../controllers/escalationController';
+import * as datasetCtrl from '../controllers/datasetController';
+import * as predictionCtrl from '../controllers/predictionController';
 
 const router = Router();
+
+// Dataset-backed cold-chain intelligence
+router.get('/datasets/overview', authenticate, datasetCtrl.getDatasetOverview);
+router.get('/datasets/facilities', authenticate, datasetCtrl.getFacilities);
+router.get('/datasets/routes', authenticate, datasetCtrl.getRoutes);
+router.get('/predictions/temperature/model', authenticate, predictionCtrl.getModelReport);
+router.post('/predictions/temperature', authenticate, predictionCtrl.predictTemperature);
+router.post('/predictions/exposure', authenticate, predictionCtrl.predictExposure);
 
 // Auth
 router.post('/auth/register', authCtrl.register);
@@ -112,8 +122,10 @@ router.patch('/incidents/:id/close', authenticate, incidentCtrl.closeIncident);
 
 // Evidence
 router.get('/evidence', authenticate, evidenceCtrl.getEvidence);
+router.get('/evidence/shipment/:shipmentId', authenticate, evidenceCtrl.getEvidenceChain);
 router.get('/evidence/chain/:shipmentId', authenticate, evidenceCtrl.getEvidenceChain);
-router.post('/evidence', authenticate, evidenceCtrl.createEvidence);
+router.get('/evidence/files/:filename', authenticate, evidenceCtrl.getEvidenceFile);
+router.post('/evidence', authenticate, evidenceCtrl.uploadEvidence.single('file'), evidenceCtrl.createEvidence);
 router.patch('/evidence/:id/verify', authenticate, evidenceCtrl.verifyEvidence);
 router.delete('/evidence/:id', authenticate, evidenceCtrl.deleteEvidence);
 

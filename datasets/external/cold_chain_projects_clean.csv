@@ -1,0 +1,285 @@
+project_id,project_name,facility_category,district,state,state_key,approval_date,approval_year,project_cost_cr,approved_grant_cr,grant_released_cr,grant_pending_cr,grant_release_pct,grant_share_of_cost_pct
+CCP-001,Synthite Industries Ltd,other,Prakasam,Andhra Pradesh,andhra_pradesh,2011-05-26,2011,29.43,5.82,5.82,0.0,100.0,19.8
+CCP-002,Nekkanti Sea Foods Ltd,seafood_aqua,East Godavari,Andhra Pradesh,andhra_pradesh,2015-05-22,2015,48.32,10.0,10.0,0.0,100.0,20.7
+CCP-003,Farm Gate Agro Milch Private Limited,dairy,Chittoor,Andhra Pradesh,andhra_pradesh,2017-04-17,2017,55.44,9.84,9.84,0.0,100.0,17.7
+CCP-004,Devi Aqua Tech Private Limited,seafood_aqua,East Godavari,Andhra Pradesh,andhra_pradesh,2017-04-17,2017,63.7,10.0,10.0,0.0,100.0,15.7
+CCP-005,Sandhya Marines Ltd.,seafood_aqua,West Godavari,Andhra Pradesh,andhra_pradesh,2017-04-19,2017,13.43,4.22,4.22,0.0,100.0,31.4
+CCP-006,Sai Marine Exports Private Limited,seafood_aqua,Visakhapatnam,Andhra Pradesh,andhra_pradesh,2018-10-12,2018,63.25,8.93,8.93,0.0,100.0,14.1
+CCP-007,Mourya Aquex Private Limited,other,West Godavari,Andhra Pradesh,andhra_pradesh,2018-10-29,2018,44.77,9.83,9.83,0.0,100.0,22.0
+CCP-008,Sandhya Aqua Exports Private Limited,seafood_aqua,East Godavari,Andhra Pradesh,andhra_pradesh,2018-10-22,2018,55.04,9.6,9.6,0.0,100.0,17.4
+CCP-009,Sangam Milk Producer Company Limited,dairy,Chittoor,Andhra Pradesh,andhra_pradesh,2018-11-09,2018,28.0,10.0,10.0,0.0,100.0,35.7
+CCP-010,Fedora Sea Foods Private Limited,seafood_aqua,Nellore,Andhra Pradesh,andhra_pradesh,2019-01-07,2019,38.48,8.94,8.94,0.0,100.0,23.2
+CCP-011,N K Marine Exports LLP,seafood_aqua,West Godavari,Andhra Pradesh,andhra_pradesh,2019-01-02,2019,52.5,9.28,9.28,0.0,100.0,17.7
+CCP-012,Srichakra Milk Products LLP,dairy,Anantpur,Andhra Pradesh,andhra_pradesh,2020-09-22,2020,22.05,6.95,6.95,0.0,100.0,31.5
+CCP-013,Veerabhadra Exports Private Limited.,other,East Godavari,Andhra Pradesh,andhra_pradesh,2020-09-28,2020,36.38,9.88,9.88,0.0,100.0,27.2
+CCP-014,Jaya Lakshmi Sea Foods Private Limited,seafood_aqua,Krishna,Andhra Pradesh,andhra_pradesh,2020-11-23,2020,74.23,10.0,9.63,0.37,96.3,13.5
+CCP-015,Coastal Corporation Limited,seafood_aqua,East Godavari,Andhra Pradesh,andhra_pradesh,2020-11-24,2020,71.16,9.95,9.95,0.0,100.0,14.0
+CCP-016,Varma Marine,seafood_aqua,West Godavari,Andhra Pradesh,andhra_pradesh,2020-11-23,2020,26.44,9.9,9.83,0.07,99.3,37.4
+CCP-017,Aparna Marine Exports,seafood_aqua,Guntur,Andhra Pradesh,andhra_pradesh,2021-03-31,2021,40.67,9.53,9.53,0.0,100.0,23.4
+CCP-018,Mulpuri Aqua Processors,seafood_aqua,Krishna,Andhra Pradesh,andhra_pradesh,2021-03-31,2021,37.07,10.0,9.58,0.42,95.8,27.0
+CCP-019,Krishna Coastal Foods Private Limited,seafood_aqua,Krishna,Andhra Pradesh,andhra_pradesh,2021-05-31,2021,6.65,1.69,1.62,0.07,95.9,25.4
+CCP-020,SAM Aqua Exports LLP,seafood_aqua,Krishna,Andhra Pradesh,andhra_pradesh,2022-05-25,2022,43.49,10.0,9.56,0.44,95.6,23.0
+CCP-021,Andman Cold Chain,storage_logistics,Port Blair,Andaman and Nicobar Islands,andaman_and_nicobar_islands,2017-05-04,2017,5.0,2.81,2.81,0.0,100.0,56.2
+CCP-022,Gangri Food Products,other,Tawang,Arunachal Pradesh,arunachal_pradesh,2017-04-17,2017,15.32,6.46,6.46,0.0,100.0,42.2
+CCP-023,Global Entrade,other,Guwahati,Assam,assam,2012-08-06,2012,24.28,9.09,9.09,0.0,100.0,37.4
+CCP-024,E-appliances,other,Guwahati,Assam,assam,2013-12-24,2013,14.0,8.28,8.28,0.0,100.0,59.1
+CCP-025,Ganga Dairy Ltd.,dairy,Begusarai,Bihar,bihar,2009-03-27,2009,22.6,9.35,9.35,0.0,100.0,41.4
+CCP-026,RK Agri Biz LLP,other,Muzaffarpur,Bihar,bihar,2017-05-04,2017,22.79,7.48,7.48,0.0,100.0,32.8
+CCP-027,ABZ Agro Private Limited,fruit_veg_agro,Kishanganj,Bihar,bihar,2019-07-24,2019,43.34,10.0,10.0,0.0,100.0,23.1
+CCP-028,L.L. Logistics Private Limited,storage_logistics,Raipur,Chhattisgarh,chhattisgarh,2012-07-25,2012,18.68,5.5,5.5,0.0,100.0,29.4
+CCP-029,Utsav Organic and Cold Chain,storage_logistics,Raipur,Chhattisgarh,chhattisgarh,2012-08-22,2012,20.65,6.02,6.02,0.0,100.0,29.2
+CCP-030,Hi-Tech Frozen Facilities Private Limited.,frozen_food,Surat,Gujarat,gujarat,2009-03-27,2009,16.83,7.19,7.19,0.0,100.0,42.7
+CCP-031,Sabarkantha Dist. Co-op Society,other,Sabarkantha,Gujarat,gujarat,2011-05-25,2011,23.8,5.72,5.72,0.0,100.0,24.0
+CCP-032,Natural Frozen and Dehydrated Foods,frozen_food,Bhavnagar,Gujarat,gujarat,2011-05-26,2011,12.5,2.9,2.9,0.0,100.0,23.2
+CCP-033,Gayatri Dairy Products Private Limited,dairy,Mehsana,Gujarat,gujarat,2012-07-04,2012,15.15,4.5,4.5,0.0,100.0,29.7
+CCP-034,Asandas and Sons,other,Mehsana,Gujarat,gujarat,2013-09-20,2013,46.12,7.67,7.67,0.0,100.0,16.6
+CCP-035,Innovative Cuisine Private Limited.,other,Vadodara,Gujarat,gujarat,2013-09-20,2013,20.72,7.46,7.46,0.0,100.0,36.0
+CCP-036,Panchmahal Dist Co-Operative Milk Producers' Union Ltd.,dairy,Panchmhal,Gujarat,gujarat,2013-10-04,2013,28.8,8.12,8.12,0.0,100.0,28.2
+CCP-037,Vimal Dairy Private Limited,dairy,Mehsana,Gujarat,gujarat,2015-05-22,2015,28.86,10.0,10.0,0.0,100.0,34.7
+CCP-038,Mehsana Dairy and Food Products Ltd,dairy,Mehsana,Gujarat,gujarat,2017-04-17,2017,34.45,8.57,8.57,0.0,100.0,24.9
+CCP-039,Kitchen Xpress Overseas Ltd.,other,Mehsana,Gujarat,gujarat,2017-04-17,2017,26.2,8.59,8.59,0.0,100.0,32.8
+CCP-040,Sabarkantha District Co-operative Milk Producers' Union Limited,dairy,Sabarkantha,Gujarat,gujarat,2017-04-17,2017,33.32,9.61,9.61,0.0,100.0,28.8
+CCP-041,Ahmedabad District Co – operative Milk Producer’s Union Limited,dairy,Ahmedabad,Gujarat,gujarat,2017-04-20,2017,176.74,9.82,9.82,0.0,100.0,5.6
+CCP-042,Saraf Foods Ltd,other,Vadodara,Gujarat,gujarat,2017-04-25,2017,44.97,10.0,10.0,0.0,100.0,22.2
+CCP-043,Teknofine Foods Private Limited,other,Banaskantha,Gujarat,gujarat,2017-04-26,2017,46.0,10.0,10.0,0.0,100.0,21.7
+CCP-044,Wholesome Foods,other,Kheda,Gujarat,gujarat,2017-04-27,2017,34.8,9.96,9.96,0.0,100.0,28.6
+CCP-045,Instafarm Products Private Limited.,other,Mehsana,Gujarat,gujarat,2018-01-24,2018,33.51,9.36,9.36,0.0,100.0,27.9
+CCP-046,Asandas and Sons,other,Mehsana,Gujarat,gujarat,2018-11-06,2018,93.01,9.83,9.83,0.0,100.0,10.6
+CCP-047,Phoenix Frozen foods,frozen_food,Anand,Gujarat,gujarat,2018-12-27,2018,22.69,7.98,7.98,0.0,100.0,35.2
+CCP-048,Funwave Foods LLP,other,Morbi,Gujarat,gujarat,2020-11-23,2020,30.9,9.8,9.8,0.0,100.0,31.7
+CCP-049,Bizz Corporation,other,Morbi,Gujarat,gujarat,2021-03-31,2021,43.2,10.0,9.53,0.47,95.3,23.1
+CCP-050,Suri Agro Fresh Private Limited.,fruit_veg_agro,Sonepat,Haryana,haryana,2009-03-27,2009,23.52,9.84,9.84,0.0,100.0,41.8
+CCP-051,Aligned Industries Ltd,other,Rewari,Haryana,haryana,2012-07-04,2012,22.02,7.21,7.21,0.0,100.0,32.7
+CCP-052,M J Logistic Services Ltd.,storage_logistics,Palwal,Haryana,haryana,2012-08-01,2012,21.38,4.21,4.21,0.0,100.0,19.7
+CCP-053,Fresh Food Processing,fruit_veg_agro,Hissar,Haryana,haryana,2014-01-30,2014,15.92,6.88,6.88,0.0,100.0,43.2
+CCP-054,Hind Terminals Private Limited,other,Palwal,Haryana,haryana,2015-05-22,2015,38.69,8.8,8.8,0.0,100.0,22.7
+CCP-055,Transport Corporation of India Ltd,other,Gurugram,Haryana,haryana,2015-05-22,2015,36.92,2.5,2.5,0.0,100.0,6.8
+CCP-056,Skylark Foods Private Limited,other,Sonepat,Haryana,haryana,2017-04-19,2017,12.8,4.0,4.0,0.0,100.0,31.2
+CCP-057,VSM Food Cold Chain and Processors LLP,storage_logistics,Mewat,Haryana,haryana,2017-04-26,2017,29.8,8.32,8.32,0.0,100.0,27.9
+CCP-058,Shell Mount Fresh,fruit_veg_agro,Sonepat,Haryana,haryana,2017-04-27,2017,24.08,8.64,8.64,0.0,100.0,35.9
+CCP-059,Sterling Agro Industries Limited,fruit_veg_agro,Sonepat,Haryana,haryana,2017-04-17,2017,21.9,4.59,4.59,0.0,100.0,21.0
+CCP-060,Microtrol Sterilisation Services,other,Bawal,Haryana,haryana,2018-12-18,2018,17.47,6.58,6.58,0.0,100.0,37.7
+CCP-061,Zanders Resorts Private Limited,other,Sirsa,Haryana,haryana,2020-09-22,2020,26.81,10.0,9.61,0.39,96.1,37.3
+CCP-062,Nutrimed Dairy LLP,dairy,Faridabad,Haryana,haryana,2020-09-28,2020,30.44,8.89,8.89,0.0,100.0,29.2
+CCP-063,Ambrozia Frozen Foods,frozen_food,Panchkula,Haryana,haryana,2021-02-03,2021,12.88,3.59,3.47,0.12,96.7,27.9
+CCP-064,BVEG Foods Private Limited.,other,Sonepat,Haryana,haryana,2021-03-31,2021,33.67,9.51,9.25,0.26,97.3,28.2
+CCP-065,Dev Bhumi Cold Chain Ltd,storage_logistics,Shimla,Himachal Pradesh,himachal_pradesh,2011-05-23,2011,14.25,8.05,8.05,0.0,100.0,56.5
+CCP-066,Aromatrix Flora Private Limited,other,Solan,Himachal Pradesh,himachal_pradesh,2011-05-25,2011,15.65,9.75,9.75,0.0,100.0,62.3
+CCP-067,Hillcrest Foods,other,Solan,Himachal Pradesh,himachal_pradesh,2011-05-25,2011,15.61,7.69,7.69,0.0,100.0,49.3
+CCP-068,Canvas Integrated Cold Chain,storage_logistics,Una,Himachal Pradesh,himachal_pradesh,2011-05-26,2011,14.63,7.42,7.42,0.0,100.0,50.7
+CCP-069,Fresh Produce Impex,fruit_veg_agro,Shimla,Himachal Pradesh,himachal_pradesh,2013-09-20,2013,13.3,8.21,8.21,0.0,100.0,61.7
+CCP-070,Himalaya Cotton Yarn Ltd.,other,Solan,Himachal Pradesh,himachal_pradesh,2013-09-20,2013,12.3,4.99,4.99,0.0,100.0,40.6
+CCP-071,Adani Agri Fresh Ltd.,fruit_veg_agro,Shimla,Himachal Pradesh,himachal_pradesh,2013-10-04,2013,26.31,7.68,7.68,0.0,100.0,29.2
+CCP-072,Him Fresh Produce Co.,fruit_veg_agro,Shimla,Himachal Pradesh,himachal_pradesh,2013-10-04,2013,16.49,9.1,9.1,0.0,100.0,55.2
+CCP-073,Paonta Sahib Food Corporation,other,Solan,Himachal Pradesh,himachal_pradesh,2013-10-04,2013,20.89,7.17,7.17,0.0,100.0,34.3
+CCP-074,Pulkit Fresh and Healthy,fruit_veg_agro,Solan,Himachal Pradesh,himachal_pradesh,2016-08-31,2016,15.4,10.0,10.0,0.0,100.0,64.9
+CCP-075,Sai All Season Fruits and Vegetable,fruit_veg_agro,Solan,Himachal Pradesh,himachal_pradesh,2018-10-12,2018,16.94,9.91,9.91,0.0,100.0,58.5
+CCP-076,Vision Fresh and Frozen,frozen_food,Una,Himachal Pradesh,himachal_pradesh,2019-01-08,2019,21.13,9.64,9.15,0.49,94.9,45.6
+CCP-077,Bija Agrifresh Private Limited,fruit_veg_agro,Kullu,Himachal Pradesh,himachal_pradesh,2020-11-23,2020,35.0,9.88,9.88,0.0,100.0,28.2
+CCP-078,Kachroo Integrated Cold Chain,storage_logistics,Baramula,Jammu and Kashmir,jammu_and_kashmir,2013-09-20,2013,14.26,9.95,9.95,0.0,100.0,69.8
+CCP-079,Mir Agro Industries,fruit_veg_agro,Pulwama,Jammu and Kashmir,jammu_and_kashmir,2013-09-20,2013,16.38,9.21,9.21,0.0,100.0,56.2
+CCP-080,FIL Industries Ltd,other,Rangreth,Jammu and Kashmir,jammu_and_kashmir,2014-01-30,2014,13.8,6.21,6.21,0.0,100.0,45.0
+CCP-081,Khyber Agro Farms Private Limited,fruit_veg_agro,Pulwama,Jammu and Kashmir,jammu_and_kashmir,2017-04-19,2017,10.26,5.0,5.0,0.0,100.0,48.7
+CCP-082,Hyacinth Product,other,Srinagar,Jammu and Kashmir,jammu_and_kashmir,2017-05-09,2017,7.89,2.46,2.46,0.0,100.0,31.2
+CCP-083,Atharvass Traders Private Limited,other,"Hassan, Belgam, Bangalore",Karnataka,karnataka,2009-10-30,2009,28.61,7.5,7.5,0.0,100.0,26.2
+CCP-084,Innova Agri Bio Park Ltd,other,Kolar,Karnataka,karnataka,2011-06-07,2011,14.0,3.36,3.36,0.0,100.0,24.0
+CCP-085,Vijaykant Dairy and Food Products Ltd,dairy,Belgaum,Karnataka,karnataka,2013-09-20,2013,8.66,2.8,2.8,0.0,100.0,32.3
+CCP-086,Basweshwar Industry,other,Belgaum,Karnataka,karnataka,2013-10-04,2013,18.2,7.8,7.8,0.0,100.0,42.9
+CCP-087,Namdhari Animal Genetics Private Limited,other,Tumkur,Karnataka,karnataka,2017-04-17,2017,18.38,3.92,3.92,0.0,100.0,21.3
+CCP-088,Dairy Classic Ice Creams Private Limited,dairy,Ramnagara,Karnataka,karnataka,2017-04-20,2017,29.81,7.61,7.61,0.0,100.0,25.5
+CCP-089,Srikrishna Milks Private Limited,dairy,Uttar Kannada,Karnataka,karnataka,2017-04-24,2017,26.96,5.67,5.67,0.0,100.0,21.0
+CCP-090,Malpefresh Marine Exports Private Limited,seafood_aqua,Udipi,Karnataka,karnataka,2017-08-08,2017,18.1,4.37,4.37,0.0,100.0,24.1
+CCP-091,Hitech Food Process,other,Bijapur,Karnataka,karnataka,2018-11-05,2018,15.0,8.46,8.46,0.0,100.0,56.4
+CCP-092,Ideal Icecream,other,Dakshin Kannada,Karnataka,karnataka,2018-11-05,2018,36.54,9.86,9.86,0.0,100.0,27.0
+CCP-093,Yashaswi Fish Meal and Oil Company,seafood_aqua,Dakshin Kannada,Karnataka,karnataka,2018-11-12,2018,73.05,10.0,10.0,0.0,100.0,13.7
+CCP-094,BAMUL,other,Ramnagara,Karnataka,karnataka,2019-01-16,2019,49.45,7.26,7.26,0.0,100.0,14.7
+CCP-095,Square Meal Private Limited,other,Bangalore,Karnataka,karnataka,2020-09-28,2020,9.97,3.76,3.57,0.19,94.9,37.7
+CCP-096,Golden Hatcheries,seafood_aqua,Haveri,Karnataka,karnataka,2020-09-28,2020,38.03,9.88,9.38,0.5,94.9,26.0
+CCP-097,Inkal Ventures Private Limited,other,Pattanamthitta,Kerala,kerala,2011-05-26,2011,15.85,2.36,2.36,0.0,100.0,14.9
+CCP-098,S H Cold Storage Private Limited.,storage_logistics,Alappuzha,Kerala,kerala,2011-05-26,2011,23.97,6.98,6.98,0.0,100.0,29.1
+CCP-099,Abad Fisheries Private Limited,seafood_aqua,Kochi,Kerala,kerala,2017-04-17,2017,10.36,2.22,2.22,0.0,100.0,21.4
+CCP-100,Sun Aquatic Products Private Limited,seafood_aqua,Alappuzha,Kerala,kerala,2017-04-17,2017,27.31,10.0,9.63,0.37,96.3,36.6
+CCP-101,Om Agro Products,fruit_veg_agro,Jabalpur,Madhya Pradesh,madhya_pradesh,2012-07-25,2012,17.22,3.97,3.97,0.0,100.0,23.1
+CCP-102,Bhanu Farms Ltd.,fruit_veg_agro,Jabalpur,Madhya Pradesh,madhya_pradesh,2013-09-20,2013,39.5,9.48,9.48,0.0,100.0,24.0
+CCP-103,Brij Dairy,dairy,Betul,Madhya Pradesh,madhya_pradesh,2013-10-18,2013,8.06,2.43,2.43,0.0,100.0,30.1
+CCP-104,Sahara Frozen Foods,frozen_food,Morena,Madhya Pradesh,madhya_pradesh,2018-10-12,2018,23.88,10.0,10.0,0.0,100.0,41.9
+CCP-105,Jamnadas Industries,other,Indore,Madhya Pradesh,madhya_pradesh,2018-12-17,2018,30.8,8.86,8.86,0.0,100.0,28.8
+CCP-106,Vardhman Agrofresh Products,fruit_veg_agro,Bhopal,Madhya Pradesh,madhya_pradesh,2019-07-19,2019,13.04,4.49,4.4,0.09,98.0,34.4
+CCP-107,Ariba Foods Private Limited,other,Ujjain,Madhya Pradesh,madhya_pradesh,2021-03-31,2021,31.22,9.89,9.53,0.36,96.4,31.7
+CCP-108,Triveni Food Processors,other,Barwani,Madhya Pradesh,madhya_pradesh,2021-03-31,2021,11.61,6.1,5.86,0.24,96.1,52.5
+CCP-109,Freshtrop Fruits Ltd.,fruit_veg_agro,Nashik,Maharashtra,maharashtra,2009-03-27,2009,32.75,8.47,8.47,0.0,100.0,25.9
+CCP-110,I.G. International,other,Amravati,Maharashtra,maharashtra,2011-05-25,2011,22.25,8.96,8.96,0.0,100.0,40.3
+CCP-111,Saastha Warehousing Ltd,storage_logistics,Raigad,Maharashtra,maharashtra,2011-05-25,2011,42.81,9.21,9.21,0.0,100.0,21.5
+CCP-112,Savla Foods and Cold Storage Private Limited,storage_logistics,Mumbai,Maharashtra,maharashtra,2011-05-25,2011,27.0,7.2,7.2,0.0,100.0,26.7
+CCP-113,"Warana Dairy and Agro Industries Ltd,",dairy,Sholapur,Maharashtra,maharashtra,2011-06-01,2011,43.31,9.15,9.15,0.0,100.0,21.1
+CCP-114,Blue Fin Frozen Private Limited,frozen_food,Raigad,Maharashtra,maharashtra,2012-07-04,2012,25.46,6.16,6.16,0.0,100.0,24.2
+CCP-115,B. Y. Agro and Infra Private Limited,fruit_veg_agro,Nagpur,Maharashtra,maharashtra,2012-07-05,2012,34.94,7.25,7.25,0.0,100.0,20.7
+CCP-116,Western Hill Foods Ltd,other,Pune,Maharashtra,maharashtra,2012-07-31,2012,20.96,7.42,7.42,0.0,100.0,35.4
+CCP-117,Haldiram Foods Intl. Limited,other,Nagpur,Maharashtra,maharashtra,2012-08-28,2012,28.0,6.11,6.11,0.0,100.0,21.8
+CCP-118,Cold Star Logistics Private Limited.,storage_logistics,Raigad,Maharashtra,maharashtra,2012-09-05,2012,23.26,9.24,9.24,0.0,100.0,39.7
+CCP-119,Baramati Agro Limited,fruit_veg_agro,Pune,Maharashtra,maharashtra,2013-09-20,2013,9.11,3.89,3.89,0.0,100.0,42.7
+CCP-120,Elaf Cold Storage,storage_logistics,Raigad,Maharashtra,maharashtra,2013-09-20,2013,17.56,7.16,7.16,0.0,100.0,40.8
+CCP-121,Indapur Dairy and Milk Products Ltd,dairy,Pune,Maharashtra,maharashtra,2013-09-20,2013,16.03,7.07,7.07,0.0,100.0,44.1
+CCP-122,Mhetre Foods Private Limited,other,Pune,Maharashtra,maharashtra,2013-09-20,2013,12.51,4.78,4.78,0.0,100.0,38.2
+CCP-123,Omni Fresh Agro,fruit_veg_agro,Nashik,Maharashtra,maharashtra,2013-09-20,2013,19.63,5.65,5.65,0.0,100.0,28.8
+CCP-124,Saikrupa Industries,other,Nashik,Maharashtra,maharashtra,2013-09-20,2013,5.44,2.06,2.06,0.0,100.0,37.9
+CCP-125,Shivtirth Dairy and Agro Producers Company Ltd,dairy,Sangli,Maharashtra,maharashtra,2013-09-20,2013,8.2,2.45,2.45,0.0,100.0,29.9
+CCP-126,Sunfresh Agro Industries Private Limited,fruit_veg_agro,Ahmednagar,Maharashtra,maharashtra,2013-09-20,2013,46.18,9.55,9.55,0.0,100.0,20.7
+CCP-127,Tirupati Balaji Agro Products Private Limited,fruit_veg_agro,Pune,Maharashtra,maharashtra,2013-09-20,2013,50.41,7.66,7.66,0.0,100.0,15.2
+CCP-128,D.J. Exports Pvt.Ltd.,other,"Thane, Pune",Maharashtra,maharashtra,2013-10-04,2013,18.31,5.19,5.19,0.0,100.0,28.3
+CCP-129,Forstar Frozen Food Private Limited.,frozen_food,Navi Mumbai,Maharashtra,maharashtra,2013-10-04,2013,36.68,10.0,10.0,0.0,100.0,27.3
+CCP-130,Global Foods,other,Nagpur,Maharashtra,maharashtra,2013-10-04,2013,24.28,9.55,9.55,0.0,100.0,39.3
+CCP-131,VaishVik Foods Pvt.LTd.,other,Satara,Maharashtra,maharashtra,2013-10-04,2013,26.53,7.39,7.39,0.0,100.0,27.9
+CCP-132,Swaraj India Industries Ltd.,other,Satara,Maharashtra,maharashtra,2013-11-20,2013,26.21,8.46,8.46,0.0,100.0,32.3
+CCP-133,Gonglu Agro Private Limited,fruit_veg_agro,Nashik,Maharashtra,maharashtra,2015-05-22,2015,20.47,7.69,7.69,0.0,100.0,37.6
+CCP-134,Western Superfresh Corporation,fruit_veg_agro,Raigad,Maharashtra,maharashtra,2015-05-22,2015,38.7,8.46,8.46,0.0,100.0,21.9
+CCP-135,Rishi Ice and Cold Storage Private Limited,frozen_food,Navi Mumbai,Maharashtra,maharashtra,2016-09-30,2016,24.87,7.85,7.85,0.0,100.0,31.6
+CCP-136,Farmico Cold Chain and Logistics Limited,fruit_veg_agro,Nagpur,Maharashtra,maharashtra,2017-04-17,2017,31.29,6.24,6.24,0.0,100.0,19.9
+CCP-137,Anant Dudh Private Limited,other,Pune,Maharashtra,maharashtra,2017-04-17,2017,27.41,7.25,7.25,0.0,100.0,26.5
+CCP-138,Prabhat Dairy Ltd,dairy,Srirampur,Maharashtra,maharashtra,2017-04-17,2017,29.66,8.44,8.44,0.0,100.0,28.5
+CCP-139,P.D. Shah and Sons Cold Storage Private Limited,storage_logistics,Satara,Maharashtra,maharashtra,2017-04-17,2017,27.09,4.05,4.05,0.0,100.0,15.0
+CCP-140,Manganga Dairy Industries,dairy,Solapur,Maharashtra,maharashtra,2017-04-17,2017,6.07,1.53,1.53,0.0,100.0,25.2
+CCP-141,Kisan Mitra Cold Storage Private Limited,storage_logistics,Latur,Maharashtra,maharashtra,2017-04-17,2017,17.96,3.75,3.75,0.0,100.0,20.9
+CCP-142,Balmer Lawrie and Co. Ltd.,other,Raigad,Maharashtra,maharashtra,2017-04-19,2017,57.27,6.71,6.71,0.0,100.0,11.7
+CCP-143,Seasaga Enterprises Private Limited,other,Raigad,Maharashtra,maharashtra,2017-04-19,2017,51.46,10.0,10.0,0.0,100.0,19.4
+CCP-144,Swapnapurti Food Products Private Limited,other,Chandrapur,Maharashtra,maharashtra,2017-04-19,2017,7.59,2.53,2.53,0.0,100.0,33.3
+CCP-145,Sri Sri Milk and Food Product,dairy,Pune,Maharashtra,maharashtra,2017-04-19,2017,10.66,3.35,3.35,0.0,100.0,31.4
+CCP-146,Nature Delight Dairy and Dairy Products Private Limited,dairy,Pune,Maharashtra,maharashtra,2017-04-20,2017,37.61,9.54,9.54,0.0,100.0,25.4
+CCP-147,Kool Solutions India Private Limited,frozen_food,Mumbai,Maharashtra,maharashtra,2017-04-20,2017,64.9,9.25,9.25,0.0,100.0,14.3
+CCP-148,RGA Fresh Fruits Private Limited,fruit_veg_agro,Thane,Maharashtra,maharashtra,2017-04-25,2017,37.9,8.19,8.19,0.0,100.0,21.6
+CCP-149,Siva Sai Exports,other,Nashik,Maharashtra,maharashtra,2017-04-25,2017,27.84,10.0,10.0,0.0,100.0,35.9
+CCP-150,Varun Agro Processing Foods Private Limited,fruit_veg_agro,Nashik,Maharashtra,maharashtra,2017-04-25,2017,29.06,6.96,6.96,0.0,100.0,24.0
+CCP-151,Fortune Dairy Industries Private Limited,dairy,Pune,Maharashtra,maharashtra,2017-04-17,2017,31.81,7.74,7.74,0.0,100.0,24.3
+CCP-152,Icee Box Integrated Cold Chain,storage_logistics,Nagpur,Maharashtra,maharashtra,2018-01-29,2018,14.26,3.03,2.95,0.08,97.4,21.2
+CCP-153,VKM Foods Private Limited,other,Thane,Maharashtra,maharashtra,2018-04-12,2018,16.25,4.22,4.22,0.0,100.0,26.0
+CCP-154,Polisetty Somasundaram Agro Exports,fruit_veg_agro,Nashik,Maharashtra,maharashtra,2018-10-30,2018,30.36,10.0,9.82,0.18,98.2,32.9
+CCP-155,Healthy Foods,other,Nashik,Maharashtra,maharashtra,2018-10-31,2018,10.11,3.54,3.54,0.0,100.0,35.0
+CCP-156,DJ Exports Private Limited,other,Nashik,Maharashtra,maharashtra,2018-11-05,2018,14.87,3.64,3.64,0.0,100.0,24.5
+CCP-157,Dairy Power Limited,dairy,Nashik,Maharashtra,maharashtra,2018-11-08,2018,44.8,9.45,9.45,0.0,100.0,21.1
+CCP-158,Heritage Foods Limited,other,Palghar,Maharashtra,maharashtra,2018-11-13,2018,46.06,9.82,9.82,0.0,100.0,21.3
+CCP-159,Yashganga Cold Storage and Food Processing,storage_logistics,Pune,Maharashtra,maharashtra,2018-12-11,2018,21.0,7.31,7.23,0.08,98.9,34.8
+CCP-160,PMD Milk and Foods,dairy,Pune,Maharashtra,maharashtra,2018-12-27,2018,15.61,4.34,4.34,0.0,100.0,27.8
+CCP-161,Elaf Cold Storage,storage_logistics,Navi Mumbai,Maharashtra,maharashtra,2019-01-18,2019,29.99,10.0,9.83,0.17,98.3,33.3
+CCP-162,Kalya Exports,other,Nashik,Maharashtra,maharashtra,2019-01-07,2019,24.15,3.93,3.93,0.0,100.0,16.3
+CCP-163,Indapur Dairy and Milk Products Ltd.,dairy,Pune,Maharashtra,maharashtra,2019-01-23,2019,50.0,8.38,8.38,0.0,100.0,16.8
+CCP-164,Trimurti Dairy Farm,dairy,Pune,Maharashtra,maharashtra,2019-03-18,2019,5.39,0.88,0.88,0.0,100.0,16.3
+CCP-165,Bharat Dairy Foods LLP,dairy,Kolhapur,Maharashtra,maharashtra,2022-12-08,2022,38.0,9.04,9.03,0.01,99.9,23.8
+CCP-166,Associate Action for Progressive Dev. Society,other,Senapati,Manipur,manipur,2011-05-26,2011,18.49,9.96,9.96,0.0,100.0,53.9
+CCP-167,Mizofa Fish Seed Farm,seafood_aqua,Aizawal,Mizoram,mizoram,2011-11-11,2011,5.2,3.03,3.03,0.0,100.0,58.3
+CCP-168,Zoram Fish Seeds Production Centre,seafood_aqua,Aizawal,Mizoram,mizoram,2012-07-30,2012,17.26,9.74,9.74,0.0,100.0,56.4
+CCP-169,Nagaland Integrated Cold Chain (ST),storage_logistics,Dimapur,Nagaland,nagaland,2017-04-17,2017,18.59,6.98,6.98,0.0,100.0,37.5
+CCP-170,Om Oil and Flour Mills Ltd.,fruit_veg_agro,Cuttak,Odisha,odisha,2013-09-20,2013,13.45,2.08,2.08,0.0,100.0,15.5
+CCP-171,Falcon Marine Exports Limited,seafood_aqua,Balasore,Odisha,odisha,2017-04-17,2017,77.18,10.0,10.0,0.0,100.0,13.0
+CCP-172,Highland Agro,fruit_veg_agro,Balasore,Odisha,odisha,2019-07-19,2019,53.08,10.0,9.3,0.7,93.0,18.8
+CCP-173,Sabri Food Products Private Limited.,other,Khurda,Odisha,odisha,2021-03-31,2021,49.39,10.0,9.5,0.5,95.0,20.2
+CCP-174,B.D. Agro,fruit_veg_agro,Kapurthala,Punjab,punjab,2011-05-25,2011,22.64,9.84,9.84,0.0,100.0,43.5
+CCP-175,Alchemist Foods Ltd,other,Ropar,Punjab,punjab,2012-02-27,2012,40.71,3.05,3.05,0.0,100.0,7.5
+CCP-176,International Fresh Farm Products (India) Ltd.,fruit_veg_agro,Sangrur,Punjab,punjab,2012-07-20,2012,28.81,7.26,7.26,0.0,100.0,25.2
+CCP-177,Kool Tech Infra and Logistics,frozen_food,Kapurthala,Punjab,punjab,2013-10-04,2013,24.9,9.38,9.38,0.0,100.0,37.7
+CCP-178,Pagro Frozen Foods Private Limited.,frozen_food,Fatehgarh Sahib,Punjab,punjab,2013-10-04,2013,40.0,10.0,10.0,0.0,100.0,25.0
+CCP-179,Supreme Agro Foods Private Limited.,fruit_veg_agro,Ludhiana,Punjab,punjab,2013-10-04,2013,31.17,8.07,8.07,0.0,100.0,25.9
+CCP-180,Resource Foods Private Limited,other,Patiala,Punjab,punjab,2013-12-06,2013,21.56,7.3,7.3,0.0,100.0,33.9
+CCP-181,Chanakya Dairy Products Limited,dairy,Fatehgarh Sahib,Punjab,punjab,2015-05-22,2015,31.0,10.0,10.0,0.0,100.0,32.3
+CCP-182,K.F. Milk Foods,dairy,Jalandhar,Punjab,punjab,2015-05-22,2015,26.83,3.83,3.83,0.0,100.0,14.3
+CCP-183,Sangha Refrigeration,other,Jalandhar,Punjab,punjab,2015-05-22,2015,26.21,10.0,10.0,0.0,100.0,38.2
+CCP-184,Goyal Farm Fresh,fruit_veg_agro,Mohali,Punjab,punjab,2017-04-11,2017,26.2,9.5,9.5,0.0,100.0,36.3
+CCP-185,Asianlak Health Foods Ltd.,other,Ludhiana,Punjab,punjab,2017-04-17,2017,22.77,7.59,7.59,0.0,100.0,33.3
+CCP-186,Kathpal Dairies Unit-II,other,Moga,Punjab,punjab,2017-04-19,2017,11.31,3.56,3.56,0.0,100.0,31.5
+CCP-187,Siberian Tiger Foods,other,Amritsar,Punjab,punjab,2017-04-25,2017,12.96,4.66,4.66,0.0,100.0,36.0
+CCP-188,Pagro Frozen Foods Private Limited,frozen_food,Fatehgarh Sahib,Punjab,punjab,2017-05-02,2017,12.0,3.98,3.98,0.0,100.0,33.2
+CCP-189,Hargur Milk Products Private Limited,dairy,Patiala,Punjab,punjab,2018-03-09,2018,10.94,2.62,2.62,0.0,100.0,23.9
+CCP-190,A.S.Frozen Foods,frozen_food,Nawansher,Punjab,punjab,2018-10-29,2018,17.31,6.35,6.35,0.0,100.0,36.7
+CCP-191,PRS Milk Products Private Limited,dairy,Fatehgarh Sahib,Punjab,punjab,2018-11-05,2018,3.9,0.91,0.91,0.0,100.0,23.3
+CCP-192,Native Farm Food (SC),fruit_veg_agro,Fazilka,Punjab,punjab,2019-07-19,2019,1.47,0.71,0.71,0.0,100.0,48.3
+CCP-193,P. Star Agro Products,fruit_veg_agro,Hoshiarpur,Punjab,punjab,2020-11-23,2020,16.12,5.24,5.11,0.13,97.5,32.5
+CCP-194,Jhunsons Chemicals Private Limited,other,Alwar,Rajasthan,rajasthan,2009-01-20,2009,17.73,7.06,7.06,0.0,100.0,39.8
+CCP-195,Shiv Health Foods LLP,other,Kota,Rajasthan,rajasthan,2013-10-04,2013,33.0,6.59,6.59,0.0,100.0,20.0
+CCP-196,Shree Shubham Logistics Ltd,storage_logistics,Kota,Rajasthan,rajasthan,2013-11-27,2013,28.41,8.48,8.48,0.0,100.0,29.8
+CCP-197,Fidelo Farms Private Limited,fruit_veg_agro,Jaipur,Rajasthan,rajasthan,2015-05-22,2015,2.5,0.83,0.83,0.0,100.0,33.2
+CCP-198,B.L.Agro Industries,fruit_veg_agro,Bikaner,Rajasthan,rajasthan,2017-04-11,2017,14.29,4.35,4.35,0.0,100.0,30.4
+CCP-199,Dev Milk Foods Private Limited,dairy,Jaipur,Rajasthan,rajasthan,2017-04-17,2017,29.21,5.94,5.94,0.0,100.0,20.3
+CCP-200,Friends Agro Industries,fruit_veg_agro,Bundi,Rajasthan,rajasthan,2017-04-20,2017,23.43,7.96,7.96,0.0,100.0,34.0
+CCP-201,Nokha Agrotech Private Limited,fruit_veg_agro,Bikaner,Rajasthan,rajasthan,2017-04-20,2017,32.11,7.66,7.66,0.0,100.0,23.9
+CCP-202,Raghunandan Cold Chember LLP,other,Dholpur,Rajasthan,rajasthan,2017-04-26,2017,20.06,5.47,5.47,0.0,100.0,27.3
+CCP-203,Rajendra and Ursula Joshi Food Industries Private Limited,other,Jaipur,Rajasthan,rajasthan,2018-01-24,2018,53.73,9.28,9.28,0.0,100.0,17.3
+CCP-204,Satyam Food Processing Company,other,Hanumangarh,Rajasthan,rajasthan,2019-07-22,2019,10.79,3.34,3.34,0.0,100.0,31.0
+CCP-205,Mewar Foods Private Limited,other,Jaipur,Rajasthan,rajasthan,2020-09-22,2020,15.84,6.19,6.19,0.0,100.0,39.1
+CCP-206,Farm Fresh Banana,fruit_veg_agro,Theni,Tamil Nadu,tamil_nadu,2009-02-02,2009,15.54,6.06,6.06,0.0,100.0,39.0
+CCP-207,Frozen Fruits and Vegetables,frozen_food,Theni,Tamil Nadu,tamil_nadu,2011-05-25,2011,25.34,7.17,7.17,0.0,100.0,28.3
+CCP-208,SKM Animal Feeds and Foods (India) Limited,other,"Chennai, Coimbatore, Madurai, Hosur, Trichy, Tuticorin, Salem",Tamil Nadu,tamil_nadu,2015-05-22,2015,24.75,4.85,4.85,0.0,100.0,19.6
+CCP-209,Marble Valley Foods and Beverages Private Limited,other,Tirunilveli,Tamil Nadu,tamil_nadu,2017-04-19,2017,32.47,8.24,8.24,0.0,100.0,25.4
+CCP-210,Hatsun Agro Product Ltd,fruit_veg_agro,Kanchipuram & Palacode,Tamil Nadu,tamil_nadu,2017-05-02,2017,47.67,10.0,10.0,0.0,100.0,21.0
+CCP-211,Aachi Masala Foods Private Limited,other,Thiruvallur,Tamil Nadu,tamil_nadu,2017-05-04,2017,45.57,8.14,8.14,0.0,100.0,17.9
+CCP-212,Monsoon Bounty Foods Manufacturing Private Limited,other,Thiruvallur,Tamil Nadu,tamil_nadu,2017-08-18,2017,11.37,3.42,3.42,0.0,100.0,30.1
+CCP-213,Cocoland Agro Private Limited,fruit_veg_agro,Coimbatore,Tamil Nadu,tamil_nadu,2018-04-17,2018,9.66,2.94,2.43,0.51,82.7,30.4
+CCP-214,Swami Chickens Private Limited,meat_poultry,Dindigul,Tamil Nadu,tamil_nadu,2019-07-24,2019,48.56,9.82,9.82,0.0,100.0,20.2
+CCP-215,Shanthi Feeds Private Limited,other,Dindigul,Tamil Nadu,tamil_nadu,2019-07-24,2019,46.7,9.9,9.9,0.0,100.0,21.2
+CCP-216,Sivasakthi Milk Dairy,dairy,Erode,Tamil Nadu,tamil_nadu,2020-09-28,2020,16.75,4.96,4.8,0.16,96.8,29.6
+CCP-217,GRB Dairy Foods Private Limited,dairy,Dindigul,Tamil Nadu,tamil_nadu,2020-09-22,2020,24.24,6.3,5.99,0.31,95.1,26.0
+CCP-218,Gamma Tech India Private Limited,other,Tuticorin,Tamil Nadu,tamil_nadu,2020-09-28,2020,20.11,5.73,5.73,0.0,100.0,28.5
+CCP-219,Creamline Dairy Products Ltd.,dairy,Hyderabad,Telangana,telangana,2009-01-28,2009,23.86,9.75,9.75,0.0,100.0,40.9
+CCP-220,Dodla Dairy Ltd.,dairy,Rangareddy,Telangana,telangana,2012-07-13,2012,32.0,4.08,4.08,0.0,100.0,12.8
+CCP-221,Prasad Seeds Private Limited.,other,Medak,Telangana,telangana,2013-09-20,2013,30.82,9.72,9.72,0.0,100.0,31.5
+CCP-222,Gubba Cold Private Limited,other,Rangareddy,Telangana,telangana,2017-04-11,2017,24.99,7.41,7.3,0.11,98.5,29.7
+CCP-223,Prima Foodtech Private Limited,other,Medak,Telangana,telangana,2017-04-12,2017,29.37,6.95,6.95,0.0,100.0,23.7
+CCP-224,Srinivasa Farms Private Limited.,fruit_veg_agro,Medak,Telangana,telangana,2018-01-24,2018,34.99,5.24,5.24,0.0,100.0,15.0
+CCP-225,Chandana Milk Products,dairy,Vikarabad,Telangana,telangana,2018-11-06,2018,28.96,8.79,8.79,0.0,100.0,30.4
+CCP-226,Karimnagar Milk Prodiucer Company Ltd,dairy,Karimnagar,Telangana,telangana,2018-11-06,2018,63.06,10.0,9.82,0.18,98.2,15.9
+CCP-227,Vallhabha Milk Products Private Limited,dairy,Yadadari Bhavanagiri,Telangana,telangana,2018-11-09,2018,31.94,7.88,6.05,1.83,76.8,24.7
+CCP-228,Sneha Farms Private Limited,fruit_veg_agro,Mehboobnagar,Telangana,telangana,2019-07-22,2019,64.09,10.0,9.44,0.56,94.4,15.6
+CCP-229,Impartial Agrotech Private Limited,fruit_veg_agro,Unnao,Uttar Pradesh,uttar_pradesh,2011-05-25,2011,14.79,6.31,6.31,0.0,100.0,42.7
+CCP-230,Imperial Frozen Food,frozen_food,Agra,Uttar Pradesh,uttar_pradesh,2011-06-01,2011,9.93,3.6,3.6,0.0,100.0,36.3
+CCP-231,Rajshree Integrated Cold Chain Projects,storage_logistics,Gautam Buddh Nagar,Uttar Pradesh,uttar_pradesh,2011-06-01,2011,22.57,10.0,10.0,0.0,100.0,44.3
+CCP-232,Akashdeep Cold Storage Private Limited,storage_logistics,Kanpur Dehat,Uttar Pradesh,uttar_pradesh,2012-08-22,2012,27.06,2.85,2.85,0.0,100.0,10.5
+CCP-233,MKC Agro Fresh Ltd.,fruit_veg_agro,Gautam Buddh Nagar,Uttar Pradesh,uttar_pradesh,2013-09-20,2013,36.55,10.0,10.0,0.0,100.0,27.4
+CCP-234,Gopaljee Dairy ProdcutsPrivate Limited,dairy,Panchsheel Nagar,Uttar Pradesh,uttar_pradesh,2013-10-04,2013,41.2,9.8,9.8,0.0,100.0,23.8
+CCP-235,S.R. Food Chain,other,Shahjahanpur,Uttar Pradesh,uttar_pradesh,2015-05-22,2015,19.95,8.53,8.4,0.13,98.5,42.8
+CCP-236,Shri Balaji Foods,other,Agra,Uttar Pradesh,uttar_pradesh,2015-05-22,2015,23.47,10.0,10.0,0.0,100.0,42.6
+CCP-237,"Vedant Edible Products (P) Ltd.,",other,Auraiya,Uttar Pradesh,uttar_pradesh,2015-05-22,2015,18.47,7.98,7.98,0.0,100.0,43.2
+CCP-238,AOV Exports Private Limited,other,Unnao,Uttar Pradesh,uttar_pradesh,2017-04-11,2017,33.59,7.45,7.45,0.0,100.0,22.2
+CCP-239,R.C Foods,other,Badaun,Uttar Pradesh,uttar_pradesh,2017-04-17,2017,27.15,9.74,9.74,0.0,100.0,35.9
+CCP-240,Manglam Milk India Private Limited,dairy,Allahabad,Uttar Pradesh,uttar_pradesh,2017-04-17,2017,18.97,7.61,7.61,0.0,100.0,40.1
+CCP-241,Mrs Bectors Food Speciality Ltd,other,Gautam Buddh Nagar,Uttar Pradesh,uttar_pradesh,2017-04-20,2017,26.1,7.55,7.48,0.07,99.1,28.9
+CCP-242,NUFARM Foods,other,Amroha,Uttar Pradesh,uttar_pradesh,2017-04-20,2017,25.62,9.19,9.19,0.0,100.0,35.9
+CCP-243,Shanti Sheet Grah Private Limited,other,Jalaun,Uttar Pradesh,uttar_pradesh,2017-04-27,2017,26.24,8.48,8.48,0.0,100.0,32.3
+CCP-244,Solas Industries,other,Mathura,Uttar Pradesh,uttar_pradesh,2018-12-28,2018,22.76,7.26,7.08,0.18,97.5,31.9
+CCP-245,Shree Laxmi Frozen Foods,frozen_food,Farukhhabad,Uttar Pradesh,uttar_pradesh,2022-05-25,2022,14.93,5.61,5.6,0.01,99.8,37.6
+CCP-246,Bio Life Foods Private Limited,other,Nainital,Uttarakhand,uttarakhand,2009-02-13,2009,17.71,9.81,9.81,0.0,100.0,55.4
+CCP-247,Brar Frozen Foods,frozen_food,Udham Singh Nagar,Uttarakhand,uttarakhand,2011-05-25,2011,14.8,7.07,7.07,0.0,100.0,47.8
+CCP-248,Sharda Agri Foods Private Limited,other,Udham Singh Nagar,Uttarakhand,uttarakhand,2012-07-26,2012,17.4,9.82,9.82,0.0,100.0,56.4
+CCP-249,Aalishan International Private Limited,other,Udham Singh Nagar,Uttarakhand,uttarakhand,2013-09-20,2013,16.83,10.0,10.0,0.0,100.0,59.4
+CCP-250,Bajpai Refrigerating and Bakers Co,other,Udham Singh Nagar,Uttarakhand,uttarakhand,2013-09-20,2013,15.54,8.85,8.85,0.0,100.0,56.9
+CCP-251,Cheema Frozen Foods,frozen_food,Udham Singh Nagar,Uttarakhand,uttarakhand,2013-09-20,2013,14.0,8.69,8.69,0.0,100.0,62.1
+CCP-252,Rajshree Milk Products,dairy,Udham Singh Nagar,Uttarakhand,uttarakhand,2013-10-04,2013,18.39,7.58,7.58,0.0,100.0,41.2
+CCP-253,Rana Frozen Foods,frozen_food,Haridwar,Uttarakhand,uttarakhand,2013-10-04,2013,16.88,10.0,10.0,0.0,100.0,59.2
+CCP-254,Shri Ram Solvent Extraction Private Limited,other,Udham Singh Nagar,Uttarakhand,uttarakhand,2013-10-07,2013,12.38,7.56,7.56,0.0,100.0,61.1
+CCP-255,Konark Industries,other,Udham Singh Nagar,Uttarakhand,uttarakhand,2013-10-18,2013,19.97,8.98,8.98,0.0,100.0,45.0
+CCP-256,Gupta Agro Products,fruit_veg_agro,Haridwar,Uttarakhand,uttarakhand,2015-05-22,2015,26.42,10.0,10.0,0.0,100.0,37.9
+CCP-257,B.P. Frozen Foods,frozen_food,Udham Singh Nagar,Uttarakhand,uttarakhand,2015-05-22,2015,17.25,10.0,10.0,0.0,100.0,58.0
+CCP-258,Neutrons Agri Produce,other,Udham Singh Nagar,Uttarakhand,uttarakhand,2015-05-22,2015,16.26,9.71,9.71,0.0,100.0,59.7
+CCP-259,Powercon Industries Limited,other,Udham Singh Nagar,Uttarakhand,uttarakhand,2015-05-22,2015,16.98,7.94,7.94,0.0,100.0,46.8
+CCP-260,Pal Frozen Foods,frozen_food,Nainital,Uttarakhand,uttarakhand,2016-09-05,2016,16.12,10.0,10.0,0.0,100.0,62.0
+CCP-261,Mohyal Foods Private Limited,other,Haridwar,Uttarakhand,uttarakhand,2018-02-15,2018,16.46,9.55,9.55,0.0,100.0,58.0
+CCP-262,S. K. Frozen Foods,frozen_food,Udham Singh Nagar,Uttarakhand,uttarakhand,2018-02-16,2018,15.6,9.29,9.29,0.0,100.0,59.6
+CCP-263,Shanti Frozen Foods,frozen_food,Udham Singh Nagar,Uttarakhand,uttarakhand,2018-02-16,2018,17.54,9.81,9.81,0.0,100.0,55.9
+CCP-264,Stellar Cold Chain Inc.,storage_logistics,Kashipur,Uttarakhand,uttarakhand,2018-02-16,2018,18.03,9.65,9.65,0.0,100.0,53.5
+CCP-265,Agarwal Frozen Foods,frozen_food,Udham Singh Nagar,Uttarakhand,uttarakhand,2018-03-09,2018,16.75,6.14,6.14,0.0,100.0,36.7
+CCP-266,Anand Foods,other,Udham Singh Nagar,Uttarakhand,uttarakhand,2018-10-26,2018,23.14,10.0,10.0,0.0,100.0,43.2
+CCP-267,Shri Ram Solvent Extractions Private Limited,other,Udham Singh Nagar,Uttarakhand,uttarakhand,2018-11-05,2018,14.0,7.09,7.09,0.0,100.0,50.6
+CCP-268,Jai Kissan Foods,other,Udham Singh Nagar,Uttarakhand,uttarakhand,2018-12-17,2018,23.01,10.0,10.0,0.0,100.0,43.5
+CCP-269,RK Food Products,other,Udham Singh Nagar,Uttarakhand,uttarakhand,2020-11-23,2020,18.33,10.0,9.69,0.31,96.9,54.6
+CCP-270,Nature Frozen Foods,frozen_food,Udham Singh Nagar,Uttarakhand,uttarakhand,2020-11-23,2020,14.92,9.67,9.17,0.5,94.8,64.8
+CCP-271,Kiran Foods,other,Udham Singh Nagar,Uttarakhand,uttarakhand,2021-03-31,2021,17.6,10.0,9.94,0.06,99.4,56.8
+CCP-272,Zippy Edible Products Private Limited,other,Udham Singh Nagar,Uttarakhand,uttarakhand,2021-03-31,2021,26.13,9.86,9.36,0.5,94.9,37.7
+CCP-273,Ascon Agro Products Exporters and Builders Private Limited,fruit_veg_agro,Hooghly,West Bengal,west_bengal,2009-03-27,2009,21.27,6.44,6.44,0.0,100.0,30.3
+CCP-274,Keventer Agro Ltd.,fruit_veg_agro,North 24 Paragnas,West Bengal,west_bengal,2011-05-25,2011,31.11,7.3,7.3,0.0,100.0,23.5
+CCP-275,Prime Cold Stores Private Limited,other,Howrah,West Bengal,west_bengal,2011-05-24,2011,20.02,4.44,4.44,0.0,100.0,22.2
+CCP-276,Basukinath Food Processors Private Limited,other,Paschim Medinipur,West Bengal,west_bengal,2011-06-08,2011,33.92,5.09,5.09,0.0,100.0,15.0
+CCP-277,Shimla Horticulture,fruit_veg_agro,Howrah,West Bengal,west_bengal,2011-12-05,2011,14.8,4.27,4.27,0.0,100.0,28.9
+CCP-278,Amicus Healthcare Services and Solution Private Limited.,other,South 24 Paragnas,West Bengal,west_bengal,2012-07-25,2012,16.28,4.45,4.45,0.0,100.0,27.3
+CCP-279,Revati Commercial Private Limited,other,Hooghly,West Bengal,west_bengal,2015-05-28,2015,17.41,7.16,7.16,0.0,100.0,41.1
+CCP-280,Megaa Moda Private Limited,other,Howrah,West Bengal,west_bengal,2017-04-20,2017,35.28,8.27,8.27,0.0,100.0,23.4
+CCP-281,NDM Sea Food Processors and Exporters Private Limited,seafood_aqua,Hooghly,West Bengal,west_bengal,2018-10-29,2018,36.08,9.65,9.65,0.0,100.0,26.7
+CCP-282,Shalimar Hatcheries Limited,seafood_aqua,Barddhaman,West Bengal,west_bengal,2018-11-05,2018,28.78,6.8,6.8,0.0,100.0,23.6
+CCP-283,Sagar Multipurpose Storage Private Limited,storage_logistics,Howrah,West Bengal,west_bengal,2019-07-19,2019,15.46,4.6,4.43,0.17,96.3,29.8
+CCP-284,Pasupati Aquatics Private Limited,seafood_aqua,Medinipur,West Bengal,west_bengal,2019-07-22,2019,49.5,9.82,9.82,0.0,100.0,19.8
