@@ -11,6 +11,7 @@ import { useAuth } from '../../contexts/AuthContext';
 import { SeverityBadge } from '../../components/common/SeverityBadge';
 import { mockAnomalies, mockShipments, getFilteredDataForRole } from '../../data/mockData';
 import toast from 'react-hot-toast';
+import { PageHeader } from '../../components/common/PageHeader';
 
 const COLORS: Record<string, string> = {
   low: '#22c55e',
@@ -109,32 +110,9 @@ export default function AnomalyPage() {
 
   return (
     <div className="page-container">
-      {/* AI banner */}
-      <div className="card flex items-start gap-4 border-slate-200 bg-white p-5">
-        <div className="flex items-start gap-4">
-          <div className="rounded-lg border border-cold-100 bg-cold-50 p-3">
-            <ShieldAlert className="h-6 w-6 text-cold-700" />
-          </div>
-          <div>
-            <h2 className="flex items-center gap-2 text-lg font-semibold text-slate-900">
-              AI Anomaly Detection Engine
-              <span className="rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wide text-slate-500">Z-Score Model</span>
-            </h2>
-            <p className="mt-1 text-sm text-slate-500">
-              Statistical anomaly detection on live telemetry streams. Results are model-based estimates — verify before action.
-            </p>
-          </div>
-        </div>
-      </div>
-
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <ShieldAlert className="text-indigo-600" size={26} />
-          <h1 className="text-2xl font-bold text-slate-900">Anomaly Detection</h1>
-        </div>
-        <div className="flex items-center gap-3">
+      <PageHeader title="Anomaly detection" subtitle="Inspect unusual readings in cold-chain telemetry and review the affected shipments." icon={ShieldAlert} actions={<div className="flex flex-col gap-2 sm:flex-row sm:items-center">
           <select
+            aria-label="Filter anomalies by shipment"
             className="input max-w-[280px]"
             value={selectedShipment}
             onChange={(e) => setSelectedShipment(e.target.value)}
@@ -152,8 +130,7 @@ export default function AnomalyPage() {
             {loadingDetect ? <Loader2 className="w-4 h-4 animate-spin" /> : <Play className="w-4 h-4" />}
             <span>Detect Anomalies</span>
           </button>
-        </div>
-      </div>
+        </div>} />
 
       {/* Stat cards */}
       <div className="grid grid-cols-2 md:grid-cols-5 gap-4">

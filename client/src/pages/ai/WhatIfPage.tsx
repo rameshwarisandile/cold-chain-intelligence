@@ -3,7 +3,7 @@ import {
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, Legend, Cell,
 } from 'recharts';
 import {
-  Sliders, AlertTriangle, Zap, TrendingUp, Clock, Package, IndianRupee,
+  Sliders, Zap, TrendingUp, Clock, Package, IndianRupee,
   Refrigerator, DoorOpen, Timer, Thermometer, Sparkles, RotateCcw,
 } from 'lucide-react';
 import api from '../../utils/api';
@@ -142,20 +142,6 @@ export default function WhatIfPage() {
 
   return (
     <div className="page-container">
-      <div className="card flex items-start gap-3 p-5">
-        <div className="flex items-start gap-3">
-          <div className="rounded-lg border border-amber-200 bg-amber-50 p-2">
-            <AlertTriangle className="h-5 w-5 text-amber-700" />
-          </div>
-          <div>
-            <h3 className="text-sm font-semibold text-slate-900">Simulation estimate</h3>
-            <p className="mt-0.5 text-sm text-slate-600">
-              These results are scenario-based calculations for planning purposes only. Not a validated scientific prediction.
-            </p>
-          </div>
-        </div>
-      </div>
-
       <PageHeader
         title="What-If Simulator"
         subtitle="Model risk scenarios and estimate operational impact before they occur."

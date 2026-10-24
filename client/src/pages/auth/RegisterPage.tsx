@@ -61,6 +61,6 @@ export const RegisterPage: React.FC = () => {
       <div className="auth-role-note full"><strong>Role Access</strong><br />Your role determines which features and data you can access in the platform.</div>
       <button className="auth-submit full" disabled={submitting}>{submitting ? 'Creating account...' : 'Create Account  →'}</button>
     </form>
-    <div className="auth-divider">OR</div><button className="auth-social" type="button">🌐 &nbsp; Continue with Google</button><p className="auth-security"><Link to="/login" className="auth-link">← Back to Login</Link></p>
+    <p className="auth-security"><Link to="/login" className="auth-link">← Back to Login</Link></p>
   </>;
 };

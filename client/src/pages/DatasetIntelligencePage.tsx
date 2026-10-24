@@ -3,6 +3,7 @@ import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, ResponsiveContaine
 import { Database, MapPinned, Route, Thermometer, Warehouse, Wind } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from '../utils/api';
+import { PageHeader } from '../components/common/PageHeader';
 
 const payload = (response: any) => response?.data?.data;
 const monthOptions = Array.from({ length: 12 }, (_, index) => ({ value: index + 1, label: new Date(2024, index, 1).toLocaleString(undefined, { month: 'long' }) }));
@@ -50,7 +51,7 @@ export default function DatasetIntelligencePage() {
 
   const kpis = overview?.kpis || {};
   return <div className="page-container space-y-6">
-    <div><div className="flex items-center gap-2 text-cold-700 text-xs uppercase font-bold tracking-widest"><Database size={15}/> Dataset intelligence</div><h1 className="text-2xl font-bold text-slate-900 mt-1">Cold-chain context and route exposure</h1><p className="text-sm text-slate-500 mt-1">Processed India climate, road corridor, cold-storage, product-band, and reefer-fault datasets. These are planning references, separate from live shipment telemetry.</p></div>
+    <PageHeader title="Cold-chain context & route exposure" subtitle="India climate, road corridor, cold-storage, product-band and reefer-fault references for planning. These datasets are separate from live shipment telemetry." icon={Database} />
     {loading && <div className="card p-5 text-slate-500">Loading dataset bundle and model...</div>}
     {!loading && overview && <>
       <div className="grid grid-cols-2 xl:grid-cols-4 gap-4">

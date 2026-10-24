@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import {
-  Search, Info, GitMerge, FileText, Check, Loader2, AlertTriangle,
+  Search, GitMerge, FileText, Check, Loader2, AlertTriangle,
   Wrench, Thermometer, User, ClipboardList, Package,
 } from 'lucide-react';
 import api from '../../utils/api';
@@ -132,21 +132,6 @@ export default function RootCausePage() {
 
   return (
     <div className="page-container">
-      {/* Disclaimer banner */}
-      <div className="card flex items-start gap-3 border-slate-200 bg-white p-5">
-        <div className="flex items-start gap-3">
-          <div className="rounded-lg border border-amber-200 bg-amber-50 p-2">
-            <Info className="h-5 w-5 text-amber-700" />
-          </div>
-          <div>
-            <h3 className="text-sm font-semibold text-slate-900">Analysis note</h3>
-            <p className="mt-0.5 text-sm text-slate-600">
-              Causes shown are AI-generated correlations based on sensor data patterns. Manually verify before taking corrective action.
-            </p>
-          </div>
-        </div>
-      </div>
-
       <PageHeader
         title="Root Cause Analysis"
         subtitle="AI-driven root cause investigation for shipment anomalies."

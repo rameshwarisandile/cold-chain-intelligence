@@ -1,10 +1,11 @@
 import React from 'react';
 import { Bell, Lock, Globe } from 'lucide-react';
+import { PageHeader } from '../components/common/PageHeader';
 
 export default function SettingsPage() {
   return (
     <div className="page-container max-w-4xl">
-      <div><p className="text-xs font-semibold uppercase tracking-[0.14em] text-slate-400">Account / Preferences</p><h1 className="mt-1 text-2xl font-semibold text-slate-950">Settings</h1><p className="mt-1 text-sm text-slate-500">Review notification, regional and account security preferences.</p></div>
+      <PageHeader title="Settings" subtitle="Review notification, regional, and account security preferences." icon={Lock} />
       
       <div className="card divide-y divide-slate-100 overflow-hidden">
         <div className="p-6 flex items-start space-x-4">

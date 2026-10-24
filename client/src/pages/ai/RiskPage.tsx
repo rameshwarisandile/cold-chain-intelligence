@@ -10,6 +10,7 @@ import api from '../../utils/api';
 import { useAuth } from '../../contexts/AuthContext';
 import { mockRiskPrediction, mockRiskHistory, mockShipments, getFilteredDataForRole } from '../../data/mockData';
 import toast from 'react-hot-toast';
+import { PageHeader } from '../../components/common/PageHeader';
 
 const getScoreColor = (score: number) => {
   if (score >= 80) return 'text-red-500';
@@ -140,14 +141,10 @@ export default function RiskPage() {
 
   return (
     <div className="page-container">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <Activity className="text-indigo-600" size={26} />
-          <h1 className="text-2xl font-bold text-slate-900">Risk Assessment</h1>
-        </div>
-        <div className="flex items-center gap-3">
+      <PageHeader title="Shipment risk assessment" subtitle="Review exposure signals and calculate a risk assessment for a selected shipment." icon={Activity} actions={<div className="flex flex-col gap-2 sm:flex-row sm:items-center">
           <select
-            className="input max-w-[280px]"
+            aria-label="Select shipment for risk assessment"
+            className="input min-w-56"
             value={selectedShipment}
             onChange={(e) => setSelectedShipment(e.target.value)}
           >
@@ -164,8 +161,7 @@ export default function RiskPage() {
             {loading ? <Activity className="w-4 h-4 animate-spin" /> : <AlertCircle className="w-4 h-4" />}
             <span>Calculate Risk</span>
           </button>
-        </div>
-      </div>
+        </div>} />
 
       {!riskData && !loading && (
         <div className="card p-12 text-center">

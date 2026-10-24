@@ -12,8 +12,8 @@ export const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({ size = 'md' }) =
   };
 
   return (
-    <div className="flex justify-center items-center">
-      <div className={`animate-spin rounded-full border-b-2 border-blue-500 ${sizeClasses[size]}`}></div>
+    <div className="flex items-center justify-center" role="status" aria-label="Loading">
+      <div className={`animate-spin rounded-full border-[3px] border-blue-100 border-t-blue-600 ${sizeClasses[size]}`}></div>
     </div>
   );
 };

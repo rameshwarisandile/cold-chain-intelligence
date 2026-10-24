@@ -1,8 +1,9 @@
 ﻿import { useEffect, useMemo, useState } from 'react';
 import { Bar, BarChart, CartesianGrid, Cell, Line, LineChart, Pie, PieChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { Download, LoaderCircle } from 'lucide-react';
+import { BarChart3, Download, LoaderCircle } from 'lucide-react';
 import toast from 'react-hot-toast';
 import api from '../utils/api';
+import { PageHeader } from '../components/common/PageHeader';
 
 const COLORS = ['#0284c7', '#f97316', '#dc2626', '#16a34a', '#7c3aed'];
 const unwrap = (response: any) => response?.data?.data ?? [];
@@ -50,7 +51,7 @@ export default function AnalyticsPage() {
   const risks = (metrics.risk || []).map(row => ({ name: row.risk_level, count: Number(row.count) }));
 
   return <div className="page-container space-y-6">
-    <div className="flex flex-wrap items-center justify-between gap-3"><div><h1 className="text-2xl font-bold text-slate-900">Analytics</h1><p className="text-sm text-slate-500 mt-1">Operational trends calculated from shipment, telemetry, incident, and protection records.</p></div><div className="flex gap-2"><select value={range} onChange={event => setRange(event.target.value)} className="input"><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="180">Last 6 months</option></select><button onClick={() => exportCsv('chillnet-analytics.csv', allRows)} className="btn-secondary inline-flex items-center gap-2"><Download size={16}/> Export CSV</button></div></div>
+    <PageHeader title="Analytics" subtitle="Operational trends calculated from shipment, telemetry, incident, and protection records." icon={BarChart3} actions={<><select aria-label="Analytics date range" value={range} onChange={event => setRange(event.target.value)} className="input w-auto"><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="180">Last 6 months</option></select><button onClick={() => exportCsv('chillnet-analytics.csv', allRows)} className="btn-secondary"><Download size={16}/> Export CSV</button></>} />
     {loading && <div className="card p-4 text-slate-500 flex items-center gap-2"><LoaderCircle size={16} className="animate-spin"/>Loading analytics...</div>}
     <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
       {charts.map(chart => <section key={chart.title} className="card p-4 h-80"><h2 className="font-semibold text-slate-800 mb-3">{chart.title}</h2>{chart.rows.length ? <ResponsiveContainer width="100%" height="90%">{chart.line ? <LineChart data={chart.rows}><CartesianGrid strokeDasharray="3 3"/><XAxis dataKey="label"/><YAxis/><Tooltip/><Line type="monotone" dataKey={chart.key} stroke={chart.color} strokeWidth={2}/></LineChart> : <BarChart data={chart.rows}><CartesianGrid strokeDasharray="3 3"/><XAxis dataKey="label"/><YAxis/><Tooltip/><Bar dataKey={chart.key} fill={chart.color}/></BarChart>}</ResponsiveContainer> : <div className="h-[85%] flex items-center justify-center text-sm text-slate-400">No records for this period</div>}</section>)}

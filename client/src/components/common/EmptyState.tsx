@@ -9,12 +9,12 @@ interface EmptyStateProps {
 
 export const EmptyState: React.FC<EmptyStateProps> = ({ icon, title, message, actionButton }) => {
   return (
-    <div className="text-center p-8 bg-gray-50 rounded-lg border-2 border-dashed border-gray-300">
-      <div className="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-gray-100 mb-4">
+    <div className="empty-state rounded-2xl border border-dashed border-slate-300 bg-gradient-to-b from-white to-slate-50/80 p-10 text-center">
+      <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl border border-blue-100 bg-blue-50 text-blue-600 shadow-sm">
         {icon}
       </div>
-      <h3 className="mt-2 text-sm font-medium text-gray-900">{title}</h3>
-      <p className="mt-1 text-sm text-gray-500">{message}</p>
+      <h3 className="mt-2 text-base font-semibold text-slate-900">{title}</h3>
+      <p className="mx-auto mt-2 max-w-md text-sm leading-6 text-slate-500">{message}</p>
       {actionButton && <div className="mt-6">{actionButton}</div>}
     </div>
   );

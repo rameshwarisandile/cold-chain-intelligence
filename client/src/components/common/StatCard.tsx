@@ -12,12 +12,12 @@ export const StatCard: React.FC<StatCardProps> = ({ label, value, icon, change, 
   const Icon = icon;
 
   return (
-    <div className="card flex items-center justify-between gap-4 p-5">
+    <div className="kpi-card card flex items-center justify-between gap-4 p-5">
       <div className="min-w-0">
         <p className="truncate text-xs font-semibold uppercase tracking-wide text-slate-500">{label}</p>
-        <p className={`mt-1 text-2xl font-semibold tracking-tight ${color}`}>{value}</p>
+        <p className={`mt-1.5 text-2xl font-bold tracking-tight ${color}`}>{value}</p>
         {change && (
-          <p className="mt-1 text-sm font-medium text-emerald-700">
+          <p className="mt-1.5 text-xs font-semibold text-emerald-700">
             {change}
           </p>
         )}

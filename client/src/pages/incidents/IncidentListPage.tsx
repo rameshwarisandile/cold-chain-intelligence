@@ -3,6 +3,7 @@ import { AlertCircle, CheckCircle, Clock, Plus, Search, Eye, IndianRupee, Packag
 import { Link } from 'react-router-dom';
 import api from '../../utils/api';
 import toast from 'react-hot-toast';
+import { PageHeader } from '../../components/common/PageHeader';
 
 type Incident = { id: number; incident_code: string; title: string; incident_type: string; status: string; severity: string; detected_at: string; shipment_code?: string; estimated_loss_value?: number };
 const statusTone: Record<string, string> = { open: 'bg-rose-50 text-rose-700', investigating: 'bg-amber-50 text-amber-700', resolved: 'bg-emerald-50 text-emerald-700', closed: 'bg-slate-100 text-slate-600' };
@@ -34,7 +35,7 @@ export default function IncidentListPage() {
   };
 
   return <div className="page-container space-y-6">
-    <div className="flex flex-wrap items-end justify-between gap-4"><div><p className="text-xs font-semibold uppercase tracking-wider text-cold-700">Operations / Recovery</p><h1 className="mt-1 text-2xl font-bold text-slate-900">Incidents &amp; Loss</h1><p className="mt-1 max-w-2xl text-sm text-slate-500">Track cold-chain failures, investigation status and recorded product loss. Open a record to document damage, recovery and evidence.</p></div><button onClick={() => setShowForm(true)} className="btn-primary inline-flex items-center gap-2"><Plus size={16}/> Report incident</button></div>
+    <PageHeader title="Incidents & loss" subtitle="Track cold-chain failures, investigations, product loss, recovery and evidence." icon={AlertCircle} actions={<button onClick={() => setShowForm(true)} className="btn-primary"><Plus size={16}/> Report incident</button>} />
     <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
       {[['Open', incidents.filter(i => i.status === 'open').length, AlertCircle, 'text-rose-600'], ['Investigating', incidents.filter(i => i.status === 'investigating').length, Clock, 'text-amber-600'], ['Resolved / closed', incidents.filter(i => ['resolved', 'closed'].includes(i.status)).length, CheckCircle, 'text-emerald-600'], ['Estimated loss', `₹${totalLoss.toLocaleString('en-IN')}`, IndianRupee, 'text-cold-700']].map(([label, value, Icon, color]: any) => <div className="card flex items-center justify-between p-5" key={label}><div><p className="text-sm text-slate-500">{label}</p><p className="mt-1 text-2xl font-semibold text-slate-900">{value}</p></div><Icon className={color} size={22}/></div>)}
     </div>

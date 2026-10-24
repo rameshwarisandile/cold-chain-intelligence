@@ -1,7 +1,6 @@
 import { useEffect, useMemo, useState, type ComponentType, type FormEvent } from 'react';
 import { Truck, Ship, Plane, Plus, Warehouse, Train, Clock, Thermometer, X, MapPin, Route } from 'lucide-react';
 import api from '../../utils/api';
-import { mockTransportLegs, mockShipments } from '../../data/mockData';
 import { PageHeader } from '../../components/common/PageHeader';
 import toast from 'react-hot-toast';
 
@@ -10,16 +9,22 @@ type LegStatus = 'completed' | 'active' | 'in_progress' | 'pending' | string;
 interface TransportLeg {
   id: number | string;
   shipment_id?: number;
+  leg_order?: number;
   mode: string;
   origin: string;
   destination: string;
   carrier?: string;
+  carrier_name?: string;
   status: LegStatus;
   temp_min?: number;
   temp_max?: number;
+  temperature_requirement?: number;
   started_at?: string | null;
   ended_at?: string | null;
+  completed_at?: string | null;
   vehicle?: string;
+  vehicle_number?: string;
+  notes?: string;
 }
 
 interface LegForm {
@@ -32,11 +37,9 @@ interface LegForm {
 const MODE_META: Record<string, { label: string; icon: ComponentType<{ className?: string }>; color: string; bg: string }> = {
   road: { label: 'Road', icon: Truck, color: 'text-blue-600', bg: 'bg-blue-100' },
   truck: { label: 'Road', icon: Truck, color: 'text-blue-600', bg: 'bg-blue-100' },
-  ship: { label: 'Sea', icon: Ship, color: 'text-cyan-700', bg: 'bg-cyan-100' },
   sea: { label: 'Sea', icon: Ship, color: 'text-cyan-700', bg: 'bg-cyan-100' },
   air: { label: 'Air', icon: Plane, color: 'text-indigo-600', bg: 'bg-indigo-100' },
   plane: { label: 'Air', icon: Plane, color: 'text-indigo-600', bg: 'bg-indigo-100' },
-  train: { label: 'Rail', icon: Train, color: 'text-amber-700', bg: 'bg-amber-100' },
   rail: { label: 'Rail', icon: Train, color: 'text-amber-700', bg: 'bg-amber-100' },
   cold_storage: { label: 'Cold Storage', icon: Warehouse, color: 'text-cold-700', bg: 'bg-cold-100' },
 };
@@ -50,37 +53,66 @@ const statusStyle = (status: string) => {
 
 const normalizeStatus = (status: string) => status.toLowerCase().replace(/\s+/g, '_');
 
+function normalizeLeg(row: any): TransportLeg {
+  return {
+    ...row,
+    id: row.id,
+    mode: row.mode === 'ship' ? 'sea' : row.mode === 'train' ? 'rail' : row.mode,
+    origin: row.origin || 'Origin not recorded',
+    destination: row.destination || 'Destination not recorded',
+    carrier: row.carrier_name || row.carrier || row.vehicle_number || row.vehicle || '',
+    vehicle: row.vehicle_number || row.vehicle || '',
+    status: row.status || 'pending',
+    started_at: row.started_at || null,
+    ended_at: row.completed_at || row.ended_at || null,
+    temperature_requirement: row.temperature_requirement == null ? undefined : Number(row.temperature_requirement),
+  };
+}
+
+function processSteps(mode: string) {
+  switch (mode) {
+    case 'sea': return ['Port loading', 'Ocean transit', 'Port arrival & handover'];
+    case 'air': return ['Cargo acceptance', 'Flight transit', 'Arrival & clearance'];
+    case 'rail': return ['Rail loading', 'Rail transit', 'Terminal handover'];
+    case 'cold_storage': return ['Facility check-in', 'Temperature-monitored storage', 'Release & handover'];
+    default: return ['Pickup & dispatch', 'Road transit', 'Destination handover'];
+  }
+}
+
 export default function MultiModalPage() {
-  const [legs, setLegs] = useState<TransportLeg[]>(mockTransportLegs.filter(l => l.shipment_id === 2));
-  const [shipmentId, setShipmentId] = useState<number>(2);
+  const [legs, setLegs] = useState<TransportLeg[]>([]);
+  const [shipment, setShipment] = useState<any>(null);
+  const [shipmentId, setShipmentId] = useState<number | null>(null);
+  const [selectedLegId, setSelectedLegId] = useState<number | string | null>(null);
+  const [loading, setLoading] = useState(true);
   const [showAdd, setShowAdd] = useState(false);
   const [saving, setSaving] = useState(false);
   const [form, setForm] = useState<LegForm>({ mode: 'road', origin: '', destination: '', carrier: '' });
-
-  const shipment = mockShipments.find(s => s.id === shipmentId) || mockShipments[1];
 
   useEffect(() => {
     api.get('/shipments', { params: { limit: 1 } })
       .then(async response => {
         const found = response.data?.data?.[0];
         if (!found) return;
+        setShipment(found);
         setShipmentId(found.id);
         const legsResponse = await api.get(`/shipments/${found.id}/legs`);
-        const list = legsResponse.data?.data;
-        if (Array.isArray(list) && list.length) {
-          setLegs(list);
-        } else {
-          setLegs(mockTransportLegs.filter(l => l.shipment_id === found.id || l.shipment_id === 2));
-        }
+        const list = Array.isArray(legsResponse.data?.data) ? legsResponse.data.data.map(normalizeLeg) : [];
+        setLegs(list);
+        setSelectedLegId(list.find((leg: TransportLeg) => ['active', 'in_progress'].includes(normalizeStatus(leg.status)))?.id ?? list[0]?.id ?? null);
       })
-      .catch(() => {
-        setLegs(mockTransportLegs.filter(l => l.shipment_id === 2));
-      });
+      .catch(() => toast.error('Journey legs could not be loaded. Check the API connection.'))
+      .finally(() => setLoading(false));
   }, []);
+
+  useEffect(() => {
+    if (selectedLegId != null && !legs.some(leg => String(leg.id) === String(selectedLegId))) setSelectedLegId(legs[0]?.id ?? null);
+  }, [legs, selectedLegId]);
 
   const completed = legs.filter(l => normalizeStatus(l.status) === 'completed').length;
   const progressPct = legs.length ? Math.round((completed / legs.length) * 100) : 0;
   const activeIndex = legs.findIndex(l => ['active', 'in_progress'].includes(normalizeStatus(l.status)));
+  const selectedLeg = legs.find(leg => String(leg.id) === String(selectedLegId));
 
   const journeyNodes = useMemo(() => {
     if (!legs.length) return [];
@@ -98,36 +130,39 @@ export default function MultiModalPage() {
       return;
     }
     setSaving(true);
-    const payload: TransportLeg = {
-      id: `local-${Date.now()}`,
-      shipment_id: shipmentId,
-      mode: form.mode,
+    const payload = {
+      leg_order: legs.length + 1,
+      mode: form.mode === 'ship' ? 'sea' : form.mode === 'train' ? 'rail' : form.mode,
       origin: form.origin.trim(),
       destination: form.destination.trim(),
-      carrier: form.carrier.trim() || 'Unassigned carrier',
-      status: 'pending',
-      temp_min: shipment.temp_min,
-      temp_max: shipment.temp_max,
-      started_at: null,
-      ended_at: null,
+      carrier_name: form.carrier.trim() || null,
+      temperature_requirement: shipment?.target_temp ?? null,
+      notes: null,
     };
     try {
-      await api.post(`/shipments/${shipmentId}/legs`, payload);
-    } catch {
-      /* local add */
+      if (!shipmentId) throw new Error('No shipment is selected for this journey.');
+      const response = await api.post(`/shipments/${shipmentId}/legs`, payload);
+      const createdId = response.data?.legId;
+      const legsResponse = await api.get(`/shipments/${shipmentId}/legs`);
+      const refreshedLegs = Array.isArray(legsResponse.data?.data) ? legsResponse.data.data.map(normalizeLeg) : [];
+      setLegs(refreshedLegs);
+      const newLeg = refreshedLegs.find((leg: TransportLeg) => String(leg.id) === String(createdId)) || refreshedLegs.at(-1);
+      setSelectedLegId(newLeg?.id ?? null);
+      setShowAdd(false);
+      setForm({ mode: 'road', origin: '', destination: '', carrier: '' });
+      toast.success('Transport leg added. Select a leg below to review its process.');
+    } catch (error: any) {
+      toast.error(error?.response?.data?.message || error?.message || 'Transport leg could not be saved.');
+    } finally {
+      setSaving(false);
     }
-    setLegs(prev => [...prev, payload]);
-    setShowAdd(false);
-    setForm({ mode: 'road', origin: '', destination: '', carrier: '' });
-    setSaving(false);
-    toast.success('Transport leg added.');
   };
 
   return (
     <div className="page-container">
       <PageHeader
         title="Multi-Modal Journey"
-        subtitle={`${shipment.shipment_code} · ${shipment.product_name} · ${shipment.origin_city} → ${shipment.destination_city}`}
+        subtitle={shipment ? `${shipment.shipment_code} / ${shipment.product_name} / ${shipment.origin_city} to ${shipment.destination_city}` : "Select a shipment to view its transport legs."}
         icon={Route}
         statusChip={{ label: `${completed}/${legs.length || 0} legs complete`, color: 'cold' }}
         actions={
@@ -146,7 +181,7 @@ export default function MultiModalPage() {
           <div className="h-full bg-gradient-to-r from-cold-500 to-navy-600 rounded-full transition-all" style={{ width: `${progressPct}%` }} />
         </div>
 
-        <div className="overflow-x-auto pb-2">
+        {loading ? <div className="flex h-24 items-center justify-center gap-3 text-sm text-slate-500"><span className="h-5 w-5 animate-spin rounded-full border-2 border-blue-100 border-t-blue-600" />Loading journey legs…</div> : <div className="overflow-x-auto pb-2">
           <div className="flex items-center min-w-[640px]">
             {journeyNodes.map((node, i) => {
               const done = i < completed || (activeIndex >= 0 && i <= activeIndex);
@@ -167,7 +202,7 @@ export default function MultiModalPage() {
               );
             })}
           </div>
-        </div>
+        </div>}
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
@@ -176,19 +211,19 @@ export default function MultiModalPage() {
           const Icon = meta.icon;
           const active = ['active', 'in_progress'].includes(normalizeStatus(leg.status));
           return (
-            <div key={leg.id} className={`card p-5 ${active ? 'ring-2 ring-cold-400' : ''}`}>
+            <button type="button" key={leg.id} aria-pressed={String(selectedLegId) === String(leg.id)} onClick={() => setSelectedLegId(leg.id)} className={`card w-full p-5 text-left transition-all ${String(selectedLegId) === String(leg.id) ? 'border-blue-300 ring-2 ring-blue-100 shadow-md' : active ? 'ring-1 ring-cold-200' : 'hover:border-slate-300'}`}>
               <div className="flex items-start justify-between gap-3">
                 <div className="flex items-center gap-3">
                   <div className={`w-12 h-12 rounded-xl ${meta.bg} ${meta.color} flex items-center justify-center`}>
                     <Icon className="w-6 h-6" />
                   </div>
                   <div>
-                    <p className="text-xs text-slate-400 font-semibold uppercase tracking-wide">Leg {idx + 1} · {meta.label}</p>
+                    <p className="text-xs text-slate-400 font-semibold uppercase tracking-wide">Leg {leg.leg_order || idx + 1} / {meta.label}</p>
                     <h3 className="font-bold text-slate-900 leading-tight">{leg.origin}</h3>
                     <p className="text-sm text-slate-500">→ {leg.destination}</p>
                   </div>
                 </div>
-                <span className={statusStyle(leg.status)}>{leg.status.replace('_', ' ')}</span>
+                <span className={statusStyle(leg.status)}>{normalizeStatus(leg.status).replace(/_/g, ' ')}</span>
               </div>
               <div className="mt-4 grid grid-cols-2 gap-3 text-xs text-slate-500">
                 <div className="flex items-center gap-1.5">
@@ -197,7 +232,7 @@ export default function MultiModalPage() {
                 </div>
                 <div className="flex items-center gap-1.5">
                   <Thermometer className="w-3.5 h-3.5" />
-                  {leg.temp_min ?? '—'}° to {leg.temp_max ?? '—'}°C
+                  {leg.temp_min != null && leg.temp_max != null ? `${leg.temp_min}° to ${leg.temp_max}°C` : leg.temperature_requirement != null ? `Target ${leg.temperature_requirement}°C` : 'No setpoint recorded'}
                 </div>
                 <div className="flex items-center gap-1.5 col-span-2">
                   <Clock className="w-3.5 h-3.5" />
@@ -205,7 +240,8 @@ export default function MultiModalPage() {
                   {leg.ended_at ? ` · ended ${new Date(leg.ended_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}` : ''}
                 </div>
               </div>
-            </div>
+              <span className={`mt-4 inline-flex items-center gap-1 text-xs font-semibold ${String(selectedLegId) === String(leg.id) ? 'text-blue-700' : 'text-slate-400'}`}>{String(selectedLegId) === String(leg.id) ? 'Viewing leg process' : 'View this leg process'} <span aria-hidden="true">→</span></span>
+            </button>
           );
         })}
         {!legs.length && (
@@ -214,6 +250,43 @@ export default function MultiModalPage() {
           </div>
         )}
       </div>
+
+      {selectedLeg && (() => {
+        const meta = MODE_META[selectedLeg.mode] || MODE_META.road;
+        const ModeIcon = meta.icon;
+        const stageLabels = processSteps(selectedLeg.mode);
+        const status = normalizeStatus(selectedLeg.status);
+        const isComplete = status === 'completed';
+        const isMoving = ['active', 'in_progress', 'in_transit'].includes(status);
+        const currentStage = isComplete ? stageLabels.length : isMoving ? (selectedLeg.started_at ? 1 : 0) : -1;
+        return <section className="card overflow-hidden" aria-live="polite">
+          <div className="flex flex-col gap-4 border-b border-slate-100 bg-gradient-to-r from-blue-50/80 to-white p-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+            <div className="flex items-center gap-3"><span className={`flex h-10 w-10 items-center justify-center rounded-xl ${meta.bg} ${meta.color}`}><ModeIcon className="h-5 w-5" /></span><div><p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-blue-700">Selected leg process</p><h2 className="mt-0.5 font-semibold text-slate-900">Leg {selectedLeg.leg_order || legs.findIndex(leg => leg.id === selectedLeg.id) + 1}: {selectedLeg.origin} <span className="text-slate-400">→</span> {selectedLeg.destination}</h2></div></div>
+            <span className={statusStyle(selectedLeg.status)}>{status.replace(/_/g, ' ')}</span>
+          </div>
+          <div className="p-5 sm:p-6">
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              {stageLabels.map((label, index) => {
+                const done = isComplete || currentStage > index;
+                const current = !isComplete && currentStage === index;
+                return <div key={label} className={`relative rounded-xl border p-4 ${done ? 'border-emerald-200 bg-emerald-50/60' : current ? 'border-blue-200 bg-blue-50/70' : 'border-slate-200 bg-slate-50/70'}`}>
+                  {index < stageLabels.length - 1 && <span aria-hidden="true" className="absolute -right-3 top-1/2 z-10 hidden h-px w-3 bg-slate-200 sm:block" />}
+                  <div className="flex items-center gap-2"><span className={`flex h-6 w-6 items-center justify-center rounded-full text-[11px] font-bold ${done ? 'bg-emerald-600 text-white' : current ? 'bg-blue-600 text-white' : 'bg-slate-200 text-slate-500'}`}>{done ? '✓' : index + 1}</span><span className="text-sm font-semibold text-slate-800">{label}</span></div>
+                  <p className={`mt-2 pl-8 text-xs ${done ? 'text-emerald-700' : current ? 'text-blue-700' : 'text-slate-400'}`}>{done ? 'Completed' : current ? 'In progress' : 'Upcoming'}</p>
+                  {index === 0 && selectedLeg.started_at && <p className="mt-1 pl-8 text-[11px] text-slate-500">Started {new Date(selectedLeg.started_at).toLocaleString()}</p>}
+                  {index === stageLabels.length - 1 && selectedLeg.ended_at && <p className="mt-1 pl-8 text-[11px] text-slate-500">Completed {new Date(selectedLeg.ended_at).toLocaleString()}</p>}
+                </div>;
+              })}
+            </div>
+            <div className="mt-5 grid grid-cols-1 gap-3 border-t border-slate-100 pt-4 text-sm sm:grid-cols-3">
+              <div><p className="text-xs text-slate-400">Transport mode</p><p className="mt-1 font-medium text-slate-700">{meta.label}</p></div>
+              <div><p className="text-xs text-slate-400">Carrier / vehicle</p><p className="mt-1 font-medium text-slate-700">{selectedLeg.carrier || selectedLeg.vehicle || 'Not assigned'}</p></div>
+              <div><p className="text-xs text-slate-400">Temperature control</p><p className="mt-1 inline-flex items-center gap-1.5 font-medium text-slate-700"><Thermometer size={14} className="text-blue-600" />{selectedLeg.temperature_requirement != null ? `Target ${selectedLeg.temperature_requirement}°C` : selectedLeg.temp_min != null && selectedLeg.temp_max != null ? `${selectedLeg.temp_min}° to ${selectedLeg.temp_max}°C` : 'No setpoint recorded'}</p></div>
+            </div>
+            {selectedLeg.notes && <p className="mt-4 rounded-lg bg-slate-50 p-3 text-sm leading-5 text-slate-600">{selectedLeg.notes}</p>}
+          </div>
+        </section>;
+      })()}
 
       {showAdd && (
         <div className="fixed inset-0 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4 z-50">

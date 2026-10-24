@@ -1,6 +1,6 @@
 ﻿import { useState, useEffect } from 'react';
 import {
-  Package, AlertTriangle, Activity, TrendingDown, Clock, ShieldCheck,
+  Package, AlertTriangle, Activity, TrendingDown, Clock, ShieldCheck, Snowflake,
   TrendingUp as TrendingUpIcon, MapPin, PackageCheck,
 } from 'lucide-react';
 import {
@@ -38,13 +38,13 @@ interface StatCardProps {
 
 function StatCard({ label, value, icon: Icon, accent }: StatCardProps) {
   return (
-    <div className="card p-5 flex items-center justify-between gap-4">
+    <div className="kpi-card card p-5 flex items-center justify-between gap-4">
       <div className="min-w-0">
         <p className="text-xs font-semibold text-slate-500 uppercase tracking-wide">{label}</p>
         <p className="mt-1 text-3xl font-bold text-slate-900">{value}</p>
       </div>
       <div className={`p-3 rounded-xl ${accent} shrink-0`}>
-        <Icon className="w-6 h-6 text-white" />
+        <Icon className="w-5 h-5" />
       </div>
     </div>
   );
@@ -113,32 +113,32 @@ export default function DashboardPage() {
   return (
     <div className="page-container">
       {/* Greeting header */}
-      <div className="flex flex-col gap-6 rounded-2xl border border-slate-800 bg-[#102a43] p-6 text-white shadow-sm md:p-8 lg:flex-row lg:items-center lg:justify-between">
-        <div>
-          <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3 py-1 text-xs font-medium text-cyan-100">Operational overview <span className="h-1 w-1 rounded-full bg-white/50" /> {new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'short' })}</span>
-          <h1 className="text-3xl md:text-4xl font-bold text-white mt-3">Welcome back, <span className="text-cyan-300">{user?.full_name?.split(' ')[0] || 'User'}</span></h1>
-          <p className="text-sm md:text-base text-blue-100 mt-2 max-w-xl">Your cold chain is {stats.avg_protection_score}% protected. {stats.at_risk_shipments} shipments need attention right now.</p>
+      <div className="dashboard-hero relative isolate flex flex-col gap-6 overflow-hidden rounded-2xl p-6 text-white shadow-sm md:p-8 lg:flex-row lg:items-center lg:justify-between">
+        <div className="relative z-10 max-w-2xl">
+          <span className="inline-flex items-center gap-2 rounded-full border border-cyan-200/20 bg-white/10 px-3 py-1 text-xs font-medium text-cyan-100"><Snowflake size={14} /> COLD CHAIN CONTROL CENTER <span className="h-1 w-1 rounded-full bg-cyan-300" /> {new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'short' })}</span>
+          <h1 className="mt-4 text-3xl font-bold tracking-tight md:text-4xl">Shipment health, <span className="text-cyan-300">at a glance.</span></h1>
+          <p className="mt-3 max-w-xl text-sm leading-6 text-blue-100 md:text-base">Welcome back, {user?.full_name?.split(' ')[0] || 'User'}. Monitor temperature-sensitive cargo, spot emerging risk, and coordinate a faster response.</p>
         </div>
-        <div className="grid grid-cols-3 gap-2 sm:gap-3 min-w-[min(100%,360px)]">
-          {[[stats.active_shipments, 'IN TRANSIT', 'text-cyan-300'], [Math.max(0, stats.active_shipments - stats.at_risk_shipments), 'RECOVERED', 'text-emerald-300'], [stats.critical_alerts, 'INCIDENTS', 'text-amber-300']].map(([value, label, color]) => <div key={String(label)} className="rounded-2xl bg-white/10 border border-white/10 px-3 py-4 text-center"><div className={`text-2xl font-bold ${color}`}>{value}</div><div className="text-[10px] tracking-widest text-blue-100 mt-1">{label}</div></div>)}
+        <div className="relative z-10 grid min-w-[min(100%,360px)] grid-cols-3 gap-2 sm:gap-3">
+          {[[stats.active_shipments, 'IN TRANSIT', 'text-cyan-300'], [Math.max(0, stats.active_shipments - stats.at_risk_shipments), 'PROTECTED', 'text-emerald-300'], [stats.critical_alerts, 'CRITICAL ALERTS', 'text-amber-300']].map(([value, label, color]) => <div key={String(label)} className="rounded-xl border border-white/10 bg-white/[0.08] px-3 py-4 text-center backdrop-blur-sm"><div className={`text-2xl font-bold ${color}`}>{value}</div><div className="mt-1 text-[9px] font-semibold tracking-wider text-blue-100 sm:text-[10px]">{label}</div></div>)}
         </div>
       </div>
       {/* Stat cards */}
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-        <StatCard label="Active Shipments" value={stats.active_shipments} icon={Package} accent="bg-cold-700" />
-        <StatCard label="At Risk" value={stats.at_risk_shipments} icon={AlertTriangle} accent="bg-rose-700" />
-        <StatCard label="Critical Alerts" value={stats.critical_alerts} icon={Activity} accent="bg-amber-600" />
-        <StatCard label="Delayed" value={stats.delayed_shipments} icon={Clock} accent="bg-orange-600" />
-        <StatCard label="Loss Prevented" value={`â‚¹${(stats.estimated_loss_inr / 100000).toFixed(1)}L`} icon={TrendingDown} accent="bg-emerald-700" />
-        <StatCard label="Avg Protection" value={`${stats.avg_protection_score}%`} icon={ShieldCheck} accent="bg-indigo-700" />
+        <StatCard label="Active Shipments" value={stats.active_shipments} icon={Package} accent="bg-blue-50 text-blue-600" />
+        <StatCard label="At Risk" value={stats.at_risk_shipments} icon={AlertTriangle} accent="bg-rose-50 text-rose-600" />
+        <StatCard label="Critical Alerts" value={stats.critical_alerts} icon={Activity} accent="bg-amber-50 text-amber-600" />
+        <StatCard label="Delayed" value={stats.delayed_shipments} icon={Clock} accent="bg-amber-50 text-amber-600" />
+        <StatCard label="Loss Prevented" value={`â‚¹${(stats.estimated_loss_inr / 100000).toFixed(1)}L`} icon={TrendingDown} accent="bg-emerald-50 text-emerald-600" />
+        <StatCard label="Avg Protection" value={`${stats.avg_protection_score}%`} icon={ShieldCheck} accent="bg-indigo-50 text-indigo-600" />
       </div>
 
       {/* Map + side panels */}
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="lg:col-span-2 card overflow-hidden">
           <div className="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
-            <h2 className="font-semibold text-slate-800 flex items-center gap-2">
-              <MapPin size={18} className="text-cold-600" /> Shipment GPS Map
+            <h2 className="font-semibold text-slate-900 flex items-center gap-2">
+              <MapPin size={18} className="text-blue-600" /> Live shipment routes
             </h2>
             <span className="text-xs text-slate-500">{mapShipments.length} active shipments with GPS positions</span>
           </div>

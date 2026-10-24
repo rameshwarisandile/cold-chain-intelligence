@@ -39,6 +39,6 @@ export const LoginPage: React.FC = () => {
       <div className="auth-options"><label><input type="checkbox" checked={rememberMe} onChange={e => setRememberMe(e.target.checked)} /> Remember me</label><Link className="auth-link" to="/forgot-password">Forgot Password?</Link></div>
       <button className="auth-submit" disabled={submitting}>{submitting ? 'Signing in...' : 'Login  →'}</button>
     </form>
-    <div className="auth-divider">OR</div><button className="auth-social" type="button">🌐 &nbsp; Continue with Google</button><button className="auth-social" type="button">▦ &nbsp; Continue with Microsoft</button><p className="auth-security">◉ Secure Login&nbsp;&nbsp; | &nbsp;&nbsp;Your data is protected</p>
+    <p className="auth-security">Secure Login&nbsp;&nbsp; | &nbsp;&nbsp;Your data is protected</p>
   </>;
 };

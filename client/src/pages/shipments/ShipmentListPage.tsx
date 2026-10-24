@@ -1,8 +1,9 @@
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import { Plus, Search, RefreshCw, SlidersHorizontal, Eye } from 'lucide-react';
+import { Plus, Search, RefreshCw, SlidersHorizontal, Eye, Package } from 'lucide-react';
 import { StatusBadge } from '../../components/common/StatusBadge';
 import { getShipments } from '../../services/shipmentService';
+import { PageHeader } from '../../components/common/PageHeader';
 
 export default function ShipmentListPage() {
   const navigate = useNavigate();
@@ -29,10 +30,7 @@ export default function ShipmentListPage() {
 
   return (
     <div className="page-container">
-      <div className="flex flex-col gap-4 sm:flex-row sm:justify-between sm:items-end">
-        <div><p className="text-xs font-semibold tracking-widest text-cold-700 uppercase">Operations / Cold chain</p><h1 className="text-3xl font-bold text-slate-900 mt-1">Shipments</h1><p className="text-sm text-slate-500 mt-1">Manage, monitor and protect temperature-sensitive shipments across their complete logistics journey.</p></div>
-        <Link to="/shipments/create" className="btn-primary flex items-center gap-2"><Plus size={16} /> Create Shipment</Link>
-      </div>
+      <PageHeader title="Shipments" subtitle="Manage and protect temperature-sensitive cargo across its logistics journey." icon={Package} actions={<Link to="/shipments/create" className="btn-primary"><Plus size={16} /> Create shipment</Link>} />
 
       <div className="card">
         <div className="p-4 border-b border-slate-200 flex flex-col lg:flex-row gap-3">

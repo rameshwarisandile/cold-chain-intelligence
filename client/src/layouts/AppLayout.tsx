@@ -52,13 +52,13 @@ const navItems = [
 ];
 
 const sectionAccents: Record<string, { dot: string; icon: string; active: string }> = {
-  MAIN: { dot: 'bg-cyan-600', icon: 'border-cyan-100 bg-cyan-50 text-cyan-800', active: 'bg-cyan-50 text-cyan-900' },
+  MAIN: { dot: 'bg-blue-600', icon: 'border-blue-100 bg-blue-50 text-blue-700', active: 'bg-blue-50 text-blue-900' },
   'AI INTELLIGENCE': { dot: 'bg-indigo-600', icon: 'border-indigo-100 bg-indigo-50 text-indigo-800', active: 'bg-indigo-50 text-indigo-900' },
-  RESPONSE: { dot: 'bg-rose-600', icon: 'border-rose-100 bg-rose-50 text-rose-800', active: 'bg-rose-50 text-rose-900' },
-  EVIDENCE: { dot: 'bg-emerald-600', icon: 'border-emerald-100 bg-emerald-50 text-emerald-800', active: 'bg-emerald-50 text-emerald-900' },
+  RESPONSE: { dot: 'bg-blue-600', icon: 'border-blue-100 bg-blue-50 text-blue-700', active: 'bg-blue-50 text-blue-900' },
+  EVIDENCE: { dot: 'bg-teal-600', icon: 'border-teal-100 bg-teal-50 text-teal-800', active: 'bg-teal-50 text-teal-900' },
   'INCIDENTS & LOSS': { dot: 'bg-amber-600', icon: 'border-amber-100 bg-amber-50 text-amber-800', active: 'bg-amber-50 text-amber-900' },
   ADVANCED: { dot: 'bg-violet-600', icon: 'border-violet-100 bg-violet-50 text-violet-800', active: 'bg-violet-50 text-violet-900' },
-  REPORTS: { dot: 'bg-sky-600', icon: 'border-sky-100 bg-sky-50 text-sky-800', active: 'bg-sky-50 text-sky-900' },
+  REPORTS: { dot: 'bg-blue-600', icon: 'border-blue-100 bg-blue-50 text-blue-700', active: 'bg-blue-50 text-blue-900' },
   ACCOUNT: { dot: 'bg-slate-500', icon: 'border-slate-200 bg-slate-50 text-slate-700', active: 'bg-slate-100 text-slate-900' },
 };
 
@@ -71,10 +71,12 @@ export default function AppLayout() {
   const [featuresOpen, setFeaturesOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('ALL');
   const [notifications, setNotifications] = useState<any[]>([]);
+  const [notificationsLoading, setNotificationsLoading] = useState(false);
+  const [notificationsError, setNotificationsError] = useState(false);
   const location = useLocation();
   const navigate = useNavigate();
   const { user } = useAuth();
-  const unreadCount = notifications.filter(item => !['resolved', 'dismissed'].includes(item.status)).length;
+  const unreadCount = notifications.filter(item => !['resolved', 'dismissed'].includes(String(item.status || '').toLowerCase())).length;
   const allowedSections = new Set(roleAccess(user));
   const visibleNavItems = navItems.map(group => ({
     ...group,
@@ -91,12 +93,20 @@ export default function AppLayout() {
       return allowedSections.has('*') || allowedSections.has(permission);
     }),
   })).filter(group => group.items.length > 0);
+  const currentSection = visibleNavItems.find(group => group.items.some(item => location.pathname === item.path || (item.path !== '/dashboard' && location.pathname.startsWith(`${item.path}/`))))?.section;
 
   const refreshAlerts = async () => {
+    setNotificationsLoading(true);
+    setNotificationsError(false);
     try {
-      const response = await api.get('/alerts', { params: { limit: 10 } });
+      // Read enough recent alerts for the bell count to remain useful during busy shifts.
+      const response = await api.get('/alerts', { params: { limit: 50 } });
       setNotifications(Array.isArray(response.data?.data) ? response.data.data : []);
-    } catch { setNotifications([]); }
+    } catch {
+      setNotificationsError(true);
+    } finally {
+      setNotificationsLoading(false);
+    }
   };
 
   useEffect(() => {
@@ -115,14 +125,14 @@ export default function AppLayout() {
     <div className="flex h-screen bg-transparent">
 
       <main className="flex h-screen min-w-0 flex-1 flex-col overflow-hidden">
-        <header className="workspace-header relative z-50 flex min-h-[68px] shrink-0 items-center justify-between border-b border-slate-700 bg-[#102a43] px-4 text-slate-100 md:px-7">
+        <header className="workspace-header relative z-50 flex min-h-[68px] shrink-0 items-center justify-between border-b border-slate-200 bg-white px-4 text-slate-700 md:px-7">
           <div className="flex items-center gap-3">
             <button className="md:hidden p-2 -ml-2 text-slate-600 hover:bg-slate-100 rounded-lg" onClick={() => { if (!featuresOpen && location.pathname !== '/dashboard') navigate('/dashboard'); if (!featuresOpen) setActiveSection('ALL'); setFeaturesOpen(o => !o); }}>
               <Menu size={22} />
             </button>
-            <Link to="/dashboard" className="hidden items-center gap-3 font-bold tracking-[0.2em] text-white md:flex">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-cyan-300/20 bg-[#087f8c] text-white"><Snowflake size={20} strokeWidth={1.8} /></span>
-              <span className="text-[15px] tracking-[0.14em]">CHILLNET<small className="mt-0.5 block text-[9px] font-semibold tracking-[0.19em] text-cyan-100/65">COLD CHAIN OPERATIONS</small></span>
+            <Link to="/dashboard" className="hidden items-center gap-3 font-bold tracking-[0.2em] text-slate-900 md:flex">
+              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 text-white"><Snowflake size={20} strokeWidth={1.8} /></span>
+              <span className="text-[15px] tracking-[0.14em]">CHILLNET<small className="mt-0.5 block text-[9px] font-semibold tracking-[0.19em] text-slate-500">COLD CHAIN OPERATIONS</small></span>
             </Link>
           </div>
 
@@ -131,10 +141,12 @@ export default function AppLayout() {
             <div className="relative">
               <button
                 onClick={() => { setNotifOpen(o => !o); refreshAlerts(); }}
-                className="relative rounded-lg p-2 text-slate-300 transition-colors hover:bg-white/10 hover:text-white"
+                className="relative rounded-lg p-2 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900"
+                aria-label={unreadCount ? `Notifications, ${unreadCount} active alerts` : 'Notifications'}
+                aria-expanded={notifOpen}
               >
                 <Bell size={20} />
-                {unreadCount > 0 && <span className="absolute -right-0.5 -top-0.5 flex h-[17px] min-w-[17px] items-center justify-center rounded-full border-2 border-white bg-rose-600 px-1 text-[9px] font-bold text-white">{unreadCount > 9 ? '9+' : unreadCount}</span>}
+                {unreadCount > 0 && <span aria-hidden="true" className="absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full border-2 border-white bg-rose-600 px-1 text-[9px] font-bold leading-none text-white shadow-sm">{unreadCount > 99 ? '99+' : unreadCount}</span>}
               </button>
 
               {notifOpen && (
@@ -148,10 +160,12 @@ export default function AppLayout() {
                       </button>
                     </div>
                     <div className="max-h-80 overflow-y-auto">
+                      {notificationsLoading && <div className="px-4 py-5 text-center text-xs text-slate-500">Checking shipment alerts…</div>}
+                      {notificationsError && <div role="status" className="px-4 py-5 text-center text-xs text-rose-700">Alerts could not be loaded. Check your connection and try again.</div>}
                       {notifications.map(n => (
-                        <button type="button" key={n.id} onClick={() => openNotification(n)} className={`block w-full border-b border-slate-100 px-4 py-3 text-left transition-colors hover:bg-slate-50 ${!['resolved', 'dismissed'].includes(n.status) ? 'bg-cold-50/50' : ''}`}>
+                        <button type="button" key={n.id} onClick={() => openNotification(n)} className={`block w-full border-b border-slate-100 px-4 py-3 text-left transition-colors hover:bg-slate-50 ${!['resolved', 'dismissed'].includes(String(n.status || '').toLowerCase()) ? 'bg-blue-50/60' : ''}`}>
                           <div className="flex items-start gap-2">
-                            {!['resolved', 'dismissed'].includes(n.status) && <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-rose-500"></span>}
+                            {!['resolved', 'dismissed'].includes(String(n.status || '').toLowerCase()) && <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-rose-500"></span>}
                             <div className="flex-1 min-w-0">
                               <div className="text-sm font-medium text-slate-900">{n.title || n.alert_type || 'Shipment alert'}</div>
                               <div className="mt-0.5 text-xs text-slate-500">{n.shipment_code || 'Shipment'} · {n.severity || 'medium'} · {n.status || 'new'}</div>
@@ -161,7 +175,7 @@ export default function AppLayout() {
                           </div>
                         </button>
                       ))}
-                      {!notifications.length && <div className="px-4 py-10 text-center"><Bell className="mx-auto text-slate-300" size={22}/><p className="mt-2 text-sm font-medium text-slate-700">No active alerts</p><p className="mt-1 text-xs text-slate-500">New shipment alerts will appear here when attention is needed.</p></div>}
+                      {!notificationsLoading && !notificationsError && !notifications.length && <div className="px-4 py-10 text-center"><Bell className="mx-auto text-slate-300" size={22}/><p className="mt-2 text-sm font-medium text-slate-700">No shipment alerts yet</p><p className="mt-1 text-xs text-slate-500">New temperature and route alerts will appear here when detected.</p></div>}
                     </div>
                     <Link to="/alerts" onClick={() => setNotifOpen(false)} className="block text-center text-sm font-medium text-cold-600 py-2.5 hover:bg-cold-50 transition-colors">
                       View all alerts
@@ -172,13 +186,13 @@ export default function AppLayout() {
             </div>
 
             {/* User avatar + role */}
-            <div className="ml-1 flex items-center gap-2.5 border-l border-slate-600 pl-3">
-              <Link to="/profile" className="flex h-9 w-9 items-center justify-center rounded-full border border-cyan-200/20 bg-[#087f8c] text-sm font-semibold text-white" title="My Profile">
+            <div className="ml-1 flex items-center gap-2.5 border-l border-slate-200 pl-3">
+              <Link to="/profile" className="flex h-9 w-9 items-center justify-center rounded-full bg-blue-600 text-sm font-semibold text-white" title="My Profile">
                 {getInitials(user?.full_name || 'User')}
               </Link>
-              <div className="hidden sm:block">
-                <Link to="/profile" className="text-sm font-semibold leading-tight text-white hover:text-cyan-100">{user?.full_name || 'User'}</Link>
-                <span className="mt-0.5 inline-flex items-center rounded-md border border-cyan-300/20 bg-cyan-300/10 px-2 py-0.5 text-[10px] font-medium text-cyan-100">
+              <div className="hidden min-w-0 flex-col items-start sm:flex">
+                <Link to="/profile" className="text-sm font-semibold leading-tight text-slate-900 hover:text-blue-700">{user?.full_name || 'User'}</Link>
+                <span className="mt-0.5 inline-flex items-center rounded-md border border-slate-200 bg-slate-50 px-2 py-0.5 text-[10px] font-medium text-slate-600">
                   {user?.role_name || 'Member'}
                 </span>
               </div>
@@ -186,12 +200,12 @@ export default function AppLayout() {
           </div>
         </header>
 
-        <nav className="relative z-30 shrink-0 border-b border-[#28546d] bg-[#173b57] px-4 md:px-7">
+        <nav className="relative z-30 shrink-0 border-b border-slate-200 bg-white px-4 md:px-7">
           <div className="flex items-center gap-2 overflow-x-auto py-2">
-            <button onClick={() => { if (!featuresOpen && location.pathname !== '/dashboard') navigate('/dashboard'); if (!featuresOpen) setActiveSection('ALL'); setFeaturesOpen(o => !o); }} className={`flex shrink-0 items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${featuresOpen ? 'bg-[#087f8c] text-white' : 'bg-white/10 text-slate-100 hover:bg-white/15'}`}>
+            <button onClick={() => { if (!featuresOpen && location.pathname !== '/dashboard') navigate('/dashboard'); if (!featuresOpen) setActiveSection('ALL'); setFeaturesOpen(o => !o); }} className={`flex shrink-0 items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${featuresOpen ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}>
               <Menu size={17} /> All Features <ChevronDown size={15} className={`transition-transform ${featuresOpen ? 'rotate-180' : ''}`} />
             </button>
-            {visibleNavItems.map(group => <button key={group.section} onClick={() => { if (location.pathname !== '/dashboard') navigate('/dashboard'); setActiveSection(group.section); setFeaturesOpen(true); }} className={`shrink-0 rounded-lg px-3 py-2 text-xs font-semibold tracking-wide transition-colors hover:bg-white/10 ${activeSection === group.section ? sectionAccents[group.section].active : 'text-slate-300'}`}>{group.section}</button>)}
+            {visibleNavItems.map(group => <button type="button" key={group.section} onClick={() => { if (location.pathname !== '/dashboard') navigate('/dashboard'); setActiveSection(group.section); setFeaturesOpen(true); }} className={`shrink-0 rounded-lg px-3 py-2 text-xs font-semibold tracking-wide transition-colors hover:bg-slate-100 ${featuresOpen ? activeSection === group.section ? 'bg-blue-50 text-blue-800' : 'text-slate-500' : currentSection === group.section ? 'bg-blue-50 text-blue-800' : 'text-slate-500'}`}>{group.section}</button>)}
           </div>
           {featuresOpen && <div className="workspace-menu max-h-[58vh] overflow-y-auto rounded-b-xl border-t border-slate-100 bg-white px-4 py-5 md:px-7">
             <div className="grid grid-cols-1 gap-x-5 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
