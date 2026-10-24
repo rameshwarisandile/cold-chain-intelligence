@@ -125,13 +125,13 @@ export default function AppLayout() {
     <div className="flex h-screen bg-transparent">
 
       <main className="flex h-screen min-w-0 flex-1 flex-col overflow-hidden">
-        <header className="workspace-header relative z-50 flex min-h-[68px] shrink-0 items-center justify-between border-b border-slate-200 bg-white px-4 text-slate-700 md:px-7">
+        <header className="workspace-header relative z-50 flex min-h-[68px] shrink-0 items-center justify-between border-b border-blue-100/80 bg-white px-4 text-slate-700 md:px-7">
           <div className="flex items-center gap-3">
             <button className="md:hidden p-2 -ml-2 text-slate-600 hover:bg-slate-100 rounded-lg" onClick={() => { if (!featuresOpen && location.pathname !== '/dashboard') navigate('/dashboard'); if (!featuresOpen) setActiveSection('ALL'); setFeaturesOpen(o => !o); }}>
               <Menu size={22} />
             </button>
-            <Link to="/dashboard" className="hidden items-center gap-3 font-bold tracking-[0.2em] text-slate-900 md:flex">
-              <span className="flex h-9 w-9 items-center justify-center rounded-lg bg-blue-600 text-white"><Snowflake size={20} strokeWidth={1.8} /></span>
+            <Link to="/dashboard" className="workspace-brand hidden items-center gap-3 font-bold tracking-[0.2em] text-slate-900 md:flex">
+              <span className="workspace-brand-mark flex h-10 w-10 items-center justify-center rounded-xl text-white"><Snowflake size={21} strokeWidth={1.8} /></span>
               <span className="text-[15px] tracking-[0.14em]">CHILLNET<small className="mt-0.5 block text-[9px] font-semibold tracking-[0.19em] text-slate-500">COLD CHAIN OPERATIONS</small></span>
             </Link>
           </div>
@@ -200,16 +200,16 @@ export default function AppLayout() {
           </div>
         </header>
 
-        <nav className="relative z-30 shrink-0 border-b border-slate-200 bg-white px-4 md:px-7">
+        <nav className="workspace-nav relative z-30 shrink-0 border-b border-slate-200 bg-white px-4 md:px-7">
           <div className="flex items-center gap-2 overflow-x-auto py-2">
-            <button onClick={() => { if (!featuresOpen && location.pathname !== '/dashboard') navigate('/dashboard'); if (!featuresOpen) setActiveSection('ALL'); setFeaturesOpen(o => !o); }} className={`flex shrink-0 items-center gap-2 rounded-lg px-3.5 py-2 text-sm font-semibold transition-colors ${featuresOpen ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}>
-              <Menu size={17} /> All Features <ChevronDown size={15} className={`transition-transform ${featuresOpen ? 'rotate-180' : ''}`} />
+            <button onClick={() => { if (!featuresOpen && location.pathname !== '/dashboard') navigate('/dashboard'); if (!featuresOpen) setActiveSection('ALL'); setFeaturesOpen(o => !o); }} className={`all-features-trigger flex shrink-0 items-center gap-2 rounded-xl px-3.5 py-2 text-sm font-semibold transition-colors ${featuresOpen ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200'}`}>
+              <span className="all-features-trigger-icon"><Snowflake size={16} /></span> All Features <ChevronDown size={15} className={`transition-transform ${featuresOpen ? 'rotate-180' : ''}`} />
             </button>
             {visibleNavItems.map(group => <button type="button" key={group.section} onClick={() => { if (location.pathname !== '/dashboard') navigate('/dashboard'); setActiveSection(group.section); setFeaturesOpen(true); }} className={`shrink-0 rounded-lg px-3 py-2 text-xs font-semibold tracking-wide transition-colors hover:bg-slate-100 ${featuresOpen ? activeSection === group.section ? 'bg-blue-50 text-blue-800' : 'text-slate-500' : currentSection === group.section ? 'bg-blue-50 text-blue-800' : 'text-slate-500'}`}>{group.section}</button>)}
           </div>
-          {featuresOpen && <div className="workspace-menu max-h-[58vh] overflow-y-auto rounded-b-xl border-t border-slate-100 bg-white px-4 py-5 md:px-7">
-            <div className="grid grid-cols-1 gap-x-5 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
-              {visibleNavItems.filter(group => activeSection === 'ALL' || group.section === activeSection).map(group => { const accent = sectionAccents[group.section]; return <section key={group.section}><div className="mb-2 flex items-center gap-2"><span className={`h-1.5 w-1.5 rounded-full ${accent.dot}`}/><h3 className="text-[10px] font-bold tracking-[0.16em] text-slate-400">{group.section}</h3></div><div className="space-y-1">{group.items.map(item => { const Icon = item.icon; const active = location.pathname === item.path; return <Link key={item.path} to={item.path} onClick={() => setFeaturesOpen(false)} className={`flex items-center gap-3 rounded-lg px-2.5 py-2 transition-colors hover:bg-slate-50 ${active ? accent.active : 'text-slate-700'}`}><span className={`rounded-lg border p-2 ${active ? accent.icon : 'border-slate-200 bg-white text-slate-500'}`}><Icon size={17} strokeWidth={1.8}/></span><span className="text-sm font-medium">{item.label}</span></Link>; })}</div></section>; })}
+          {featuresOpen && <div className="workspace-menu max-h-[68vh] overflow-y-auto rounded-b-2xl border-t border-slate-100 bg-white px-4 py-5 md:px-7">
+            <div className={`feature-menu-grid grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4 ${activeSection !== 'ALL' ? 'feature-menu-grid-focused' : ''}`}>
+              {visibleNavItems.filter(group => activeSection === 'ALL' || group.section === activeSection).map(group => { const accent = sectionAccents[group.section]; return <section className={`feature-menu-section ${activeSection !== 'ALL' ? 'feature-menu-section-focused' : ''}`} key={group.section}><div className="feature-menu-section-title mb-2.5 flex items-center gap-2 px-2"><span className={`h-1.5 w-1.5 rounded-full ${accent.dot}`}/><h3 className="text-[10px] font-bold tracking-[0.16em] text-slate-500">{group.section}</h3></div><div className="feature-menu-items space-y-1">{group.items.map(item => { const Icon = item.icon; const active = location.pathname === item.path; return <Link key={item.path} to={item.path} onClick={() => setFeaturesOpen(false)} className={`feature-menu-link flex items-center gap-3 rounded-xl px-2.5 py-2 transition-colors ${active ? accent.active : 'text-slate-700'}`}><span className={`feature-menu-item-icon rounded-xl border p-2 ${active ? accent.icon : 'border-slate-200 bg-white text-slate-500'}`}><Icon size={17} strokeWidth={1.8}/></span><span className="text-sm font-medium">{item.label}</span></Link>; })}</div></section>; })}
             </div>
           </div>}
         </nav>

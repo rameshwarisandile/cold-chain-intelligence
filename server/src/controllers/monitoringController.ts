@@ -118,7 +118,7 @@ export const simulateTelemetry = async (req: AuthRequest, res: Response, next: N
     
     let nextVal = 5.0;
     if (lastReadingRows.length > 0) {
-      const lastVal = lastReadingRows[0].value;
+      const lastVal = Number(lastReadingRows[0].value);
       const variation = (Math.random() * 0.6) - 0.3; // -0.3 to 0.3
       nextVal = lastVal + variation;
     }

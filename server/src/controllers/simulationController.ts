@@ -42,22 +42,23 @@ export const triggerAnomalyScenario = async (req: AuthRequest, res: Response, ne
     
     const [[shipment]] = await pool.execute('SELECT temp_min, temp_max FROM shipments WHERE id = ?', [shipmentId]) as any;
     if (!shipment) return res.status(404).json({ success: false, message: 'Shipment not found' });
-    const spikeTemp = (shipment.temp_max || 8) + 0.6;
+    const safeMaximum = Number(shipment.temp_max ?? 8);
+    const spikeTemp = safeMaximum + 0.6;
     
     // Insert reading
-    await pool.execute('INSERT INTO temperature_readings (shipment_id, value, is_anomaly) VALUES (?, ?, true)', [shipmentId, spikeTemp]);
+    await pool.execute('INSERT INTO temperature_readings (shipment_id, value, is_anomaly, recorded_at) VALUES (?, ?, true, NOW())', [shipmentId, spikeTemp]);
     
     // Create anomaly
     const [anomResult] = await pool.execute(
       'INSERT INTO anomalies (shipment_id, metric_type, severity, observed_value, expected_value, deviation, confidence_score, description, status, detected_at) VALUES (?, "temperature", "critical", ?, ?, ?, 98, ?, "open", NOW())',
-      [shipmentId, spikeTemp, shipment.temp_max, spikeTemp - shipment.temp_max, `Temperature breach detected at ${spikeTemp.toFixed(1)}°C`]
+      [shipmentId, spikeTemp, safeMaximum, spikeTemp - safeMaximum, `Temperature breach detected at ${spikeTemp.toFixed(1)}°C`]
     );
     const anomalyId = (anomResult as any).insertId;
     
     // Create alert
     const [alertResult] = await pool.execute(
       'INSERT INTO alerts (shipment_id, alert_type, severity, title, description, triggered_value, threshold_value, status) VALUES (?, "temperature_breach", "critical", "Critical temperature breach", ?, ?, ?, "new")',
-      [shipmentId, `Critical temperature breach: ${spikeTemp.toFixed(1)}°C`, spikeTemp, shipment.temp_max]
+      [shipmentId, `Critical temperature breach: ${spikeTemp.toFixed(1)}°C`, spikeTemp, safeMaximum]
     );
     const alertId = (alertResult as any).insertId;
     

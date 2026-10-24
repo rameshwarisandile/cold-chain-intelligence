@@ -1,4 +1,5 @@
 import React from 'react';
+import { Snowflake } from 'lucide-react';
 
 interface PageHeaderProps {
   title: string;
@@ -19,15 +20,15 @@ const chipColors: Record<string, string> = {
 
 export const PageHeader: React.FC<PageHeaderProps> = ({ title, subtitle, icon: Icon, actions, statusChip }) => {
   return (
-    <div className="page-heading flex flex-col gap-4 border-b border-slate-200/80 pb-5 sm:flex-row sm:items-end sm:justify-between">
-      <div className="flex items-start gap-3">
+    <div className="page-heading page-heading-panel flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+      <div className="page-heading-main flex items-start gap-3">
         {Icon && (
           <div className="icon-tile mt-0.5 rounded-lg p-2.5">
             <Icon className="h-5 w-5" strokeWidth={1.8} />
           </div>
         )}
         <div className="min-w-0">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-blue-700">CHILLNET <span className="px-1 text-slate-300">/</span> Operations</p>
+          <p className="page-heading-breadcrumb inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-[0.16em]"><Snowflake className="h-3.5 w-3.5" strokeWidth={2} /> CHILLNET <span className="px-0.5 text-slate-300">/</span> Operations</p>
           <h1 className="mt-1.5 text-[1.7rem] font-bold tracking-tight text-slate-950 sm:text-3xl">{title}</h1>
           {subtitle && <p className="mt-1.5 max-w-3xl text-sm leading-6 text-slate-500">{subtitle}</p>}
         </div>

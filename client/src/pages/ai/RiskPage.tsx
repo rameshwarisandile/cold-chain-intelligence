@@ -7,8 +7,6 @@ import {
   Refrigerator, DoorOpen, Route, Clock, Target,
 } from 'lucide-react';
 import api from '../../utils/api';
-import { useAuth } from '../../contexts/AuthContext';
-import { mockRiskPrediction, mockRiskHistory, mockShipments, getFilteredDataForRole } from '../../data/mockData';
 import toast from 'react-hot-toast';
 import { PageHeader } from '../../components/common/PageHeader';
 
@@ -41,31 +39,37 @@ const getLevelBadge = (score: number) => {
 };
 
 export default function RiskPage() {
-  const { user } = useAuth();
-  const [shipments, setShipments] = useState<any[]>(mockShipments);
+  const [shipments, setShipments] = useState<any[]>([]);
   const [selectedShipment, setSelectedShipment] = useState('');
   const [loading, setLoading] = useState(false);
+  const [loadingShipments, setLoadingShipments] = useState(true);
+  const [loadingAssessment, setLoadingAssessment] = useState(false);
+  const [pageError, setPageError] = useState('');
   const [riskData, setRiskData] = useState<any>(null);
   const [history, setHistory] = useState<any[]>([]);
 
   useEffect(() => {
-    api.get('/shipments')
+    api.get('/shipments', { params: { limit: 500 } })
       .then(res => {
-        const list = res.data?.data;
-        if (Array.isArray(list) && list.length) setShipments(list);
+        const list = Array.isArray(res.data?.data) ? res.data.data : [];
+        setShipments(list);
+        setSelectedShipment(current => current && list.some((s: any) => String(s.id) === current) ? current : String(list[0]?.id || ''));
+        if (!list.length) setPageError('No shipments are available. Create a shipment before assessing risk.');
       })
-      .catch(() => { /* keep mock */ });
+      .catch((error: any) => setPageError(error.response?.data?.message || 'Could not load shipments. Check your connection and try again.'))
+      .finally(() => setLoadingShipments(false));
   }, []);
 
   // Load history for selected shipment on change
   useEffect(() => {
-    if (!selectedShipment) return;
-    api.get(`/risk/${selectedShipment}/history`)
-      .then(res => {
-        const list = res.data?.data;
-        setHistory(Array.isArray(list) && list.length ? list : mockRiskHistory);
-      })
-      .catch(() => setHistory(mockRiskHistory));
+    if (!selectedShipment) { setRiskData(null); setHistory([]); return; }
+    setRiskData(null);
+    setPageError('');
+    setLoadingAssessment(true);
+    Promise.all([api.get(`/risk/${selectedShipment}`), api.get(`/risk/${selectedShipment}/history`)]).then(([r, h]) => {
+      if (r.data?.data?.id || r.data?.data?.predicted_at) setRiskData(mapRiskData(r.data.data));
+      setHistory(Array.isArray(h.data?.data) ? h.data.data : []);
+    }).catch((error: any) => { setPageError(error.response?.data?.message || 'Could not load shipment risk data.'); setHistory([]); }).finally(() => setLoadingAssessment(false));
   }, [selectedShipment]);
 
   const calculateRisk = async () => {
@@ -75,36 +79,17 @@ export default function RiskPage() {
     }
     setLoading(true);
     try {
-      await api.post(`/risk/${selectedShipment}/calculate`);
-
-      // Fetch current risk score
-      let current = null;
-      try {
-        const res = await api.get(`/risk/${selectedShipment}`);
-        current = res.data?.data;
-      } catch { /* ignore */ }
-
-      if (current) {
-        setRiskData(mapRiskData(current));
-      } else {
-        setRiskData(mockRiskPrediction);
-      }
-
-      // Refresh history
-      try {
-        const histRes = await api.get(`/risk/${selectedShipment}/history`);
-        const histList = histRes.data?.data;
-        setHistory(Array.isArray(histList) && histList.length ? histList : mockRiskHistory);
-      } catch {
-        setHistory(mockRiskHistory);
-      }
+      const result = await api.post(`/risk/${selectedShipment}/calculate`);
+      if (!result.data?.data) throw new Error('Risk calculation returned no result.');
+      setRiskData(mapRiskData(result.data.data));
+      const histRes = await api.get(`/risk/${selectedShipment}/history`);
+      setHistory(Array.isArray(histRes.data?.data) ? histRes.data.data : []);
 
       toast.success('Risk assessment completed.');
-    } catch {
-      // Fallback to mock
-      setRiskData(mockRiskPrediction);
-      setHistory(mockRiskHistory);
-      toast.success('Risk assessment completed (demo results).');
+    } catch (error: any) {
+      const message = error.response?.data?.message || error.message || 'Risk assessment could not be calculated.';
+      setPageError(message);
+      toast.error(message);
     } finally {
       setLoading(false);
     }
